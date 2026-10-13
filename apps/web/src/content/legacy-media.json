@@ -1,0 +1,52 @@
+[
+  {
+    "id": "media-1",
+    "title": "Freshers Party",
+    "meta": "34 photos",
+    "kind": "party",
+    "ratio": "4/5",
+    "r": -2
+  },
+  {
+    "id": "media-2",
+    "title": "Week one",
+    "meta": "The gang",
+    "kind": "selfie",
+    "ratio": "1/1",
+    "r": 3
+  },
+  {
+    "id": "media-3",
+    "title": "Jamming Session",
+    "meta": "Video · 2:14",
+    "kind": "jam",
+    "ratio": "16/10",
+    "r": -1.5,
+    "video": true
+  },
+  {
+    "id": "media-4",
+    "title": "The circle",
+    "meta": "Coming soon",
+    "kind": "garba",
+    "ratio": "3/4",
+    "r": 2,
+    "soon": true
+  },
+  {
+    "id": "media-5",
+    "title": "IMPERIUM",
+    "meta": "Highlights",
+    "kind": "esports",
+    "ratio": "16/10",
+    "r": -3
+  },
+  {
+    "id": "media-6",
+    "title": "Cultural Night",
+    "meta": "21 photos",
+    "kind": "culture",
+    "ratio": "4/5",
+    "r": 1.5
+  }
+]

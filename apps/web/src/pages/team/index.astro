@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import site from '../../../../../config/site.json';
+import { eventArt } from '@rubaru/art';
+---
+
+<BaseLayout title="Meet the Team · Rubaru" description={site.description}>
+  <Navigation active="Community" />
+  <main id="main" class="site-content community-page" tabindex="-1">
+    <header class="community-header">
+      <div>
+        <p class="meta rb-eyebrow">Rubaru · IIIT Kalyani · Since 2026</p>
+        <h1 class="display-lg">STUDENT RUN.</h1>
+      </div>
+      <div
+        class="rb-evp-art community-art"
+        aria-hidden="true"
+        set:html={eventArt('connect', 480, 460, {})}
+      />
+    </header>
+    <div class="community-copy">
+      <p class="body-lg">Rubaru is an unofficial, student-led community of IIIT Kalyani.</p>
+      <p class="body rb-body">
+        Core team profiles are coming later. Names, roles and photographs will appear with each
+        person’s consent.
+      </p>
+      <a class="rb-btn rb-btn--primary" href="/join/">
+        Join Rubaru →
+      </a>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

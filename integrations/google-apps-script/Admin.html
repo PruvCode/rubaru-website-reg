@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base target="_top" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MAITRI · Registrations</title>
+    <style>
+      :root {
+        --cream: #fbf7ee;
+        --cream-2: #f4e8cf;
+        --forest: #0b352b;
+        --forest-2: #134236;
+        --mint: #dbe6df;
+        --ink: #061d18;
+        --muted: #465950;
+        --line: #061d1821;
+        --line-strong: #061d1894;
+        --accent: #b84f37;
+        --accent-ink: #8e3a26;
+        --accent-soft: #f4d0c0;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 14px/1.45 "Instrument Sans", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--cream-2); }
+      header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px 20px; background: var(--forest); color: var(--cream); }
+      header h1 { margin: 0; font-size: 18px; letter-spacing: 0.04em; }
+      header .who { font-size: 13px; opacity: 0.85; }
+      button, select, input, textarea { font: inherit; }
+      button { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--cream); color: var(--ink); cursor: pointer; }
+      button.primary { background: var(--forest); color: var(--cream); border-color: var(--forest); }
+      button.danger { color: var(--accent-ink); border-color: var(--accent); }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, tr:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      header button { background: transparent; color: var(--cream); border-color: #f4e8cf8c; }
+      main { padding: 16px 20px 32px; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+      .stat { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+      .stat b { display: block; font-size: 22px; }
+      .stat span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+      .filters input { flex: 1 1 240px; }
+      input, select, textarea { min-height: 36px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--cream); color: var(--ink); }
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; align-items: start; }
+      .table-wrap { overflow: auto; max-height: 560px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: 13px; }
+      th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+      th { position: sticky; top: 0; background: var(--mint); cursor: pointer; user-select: none; }
+      th[aria-sort="ascending"]::after { content: " ▲"; }
+      th[aria-sort="descending"]::after { content: " ▼"; }
+      tbody tr { cursor: pointer; }
+      tbody tr:hover, tbody tr[aria-selected="true"] { background: var(--cream-2); }
+      .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; background: var(--mint); }
+      .pill.PAID_CONFIRMED { background: var(--forest); color: var(--cream); }
+      .pill.REJECTED, .pill.CANCELLED { background: var(--accent-soft); color: var(--accent-ink); }
+      .pill.WAITLISTED { background: #eadab8; }
+      .flag { color: var(--accent-ink); font-weight: 700; }
+      aside { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: sticky; top: 8px; max-height: 820px; overflow: auto; }
+      aside h2 { margin: 0 0 4px; font-size: 17px; }
+      dl { display: grid; grid-template-columns: 130px 1fr; gap: 4px 10px; margin: 12px 0; font-size: 13px; }
+      dt { color: var(--muted); }
+      dd { margin: 0; word-break: break-word; }
+      .issues { background: var(--accent-soft); color: var(--accent-ink); padding: 8px 10px; border-radius: 10px; font-size: 13px; }
+      fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+      legend { font-weight: 700; padding: 0 4px; }
+      fieldset label { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
+      textarea { width: 100%; min-height: 60px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .history { list-style: none; padding: 0; margin: 0; font-size: 12px; }
+      .history li { border-top: 1px solid var(--line); padding: 6px 0; }
+      .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); max-width: 640px; padding: 12px 16px; border-radius: 12px; background: var(--forest); color: var(--cream); }
+      .toast.error { background: var(--accent-ink); }
+      .muted { color: var(--muted); }
+      .notes { white-space: pre-wrap; }
+      @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } aside { position: static; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>RUBARU: MAITRI · Registrations</h1>
+        <div class="who" id="who">Loading…</div>
+      </div>
+      <button type="button" id="refresh">Refresh</button>
+    </header>
+    <main>
+      <section class="stats" id="stats" aria-label="Summary"></section>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search name, email, registration number or ID" aria-label="Search registrations" />
+        <select id="fyear" aria-label="Year"><option value="">All years</option><option>First Year</option><option>Second Year</option></select>
+        <select id="fstatus" aria-label="Status">
+          <option value="">All statuses</option>
+          <option>SUBMITTED</option><option>ELIGIBILITY_PENDING</option><option>AWAITING_OFFLINE_PAYMENT</option><option>PAID_CONFIRMED</option><option>WAITLISTED</option><option>REJECTED</option><option>CANCELLED</option>
+        </select>
+        <select id="fwa" aria-label="WhatsApp group"><option value="">WhatsApp group: any</option><option>Yes</option><option>No</option></select>
+        <select id="fissue" aria-label="Issues"><option value="">Issues: any</option><option value="yes">With issues</option></select>
+      </div>
+      <p class="muted" id="count" aria-live="polite"></p>
+      <div class="layout">
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="head"></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <aside id="detail" aria-live="polite"><p class="muted">Select a registration to review it.</p></aside>
+      </div>
+    </main>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script>
+      var COLUMNS = [
+        ['id', 'ID'], ['name', 'Student'], ['email', 'Email'], ['number', 'Reg. no.'], ['year', 'Year'],
+        ['ticket', 'Ticket'], ['amount', 'Amount'], ['eligibility', 'Eligibility'], ['payment', 'Offline payment'],
+        ['phone', 'WhatsApp'], ['whatsapp', 'Group'], ['status', 'Status'], ['submittedAt', 'Registered'],
+      ];
+      var state = { data: null, selected: null, sort: 'submittedAt', dir: -1, busy: false };
+      function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        Object.keys(attrs || {}).forEach(function (k) {
+          if (k === 'text') node.textContent = attrs[k];
+          else if (k === 'on') Object.keys(attrs.on).forEach(function (e) { node.addEventListener(e, attrs.on[e]); });
+          else if (attrs[k] !== undefined && attrs[k] !== false) node.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+        });
+        [].concat(children || []).forEach(function (c) { if (c) node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+        return node;
+      }
+      function when(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        return isNaN(d) ? iso : d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
+      }
+      function ticket(r) { return r.assigned ? r.assigned + (r.assigned !== r.requested ? ' (asked ' + r.requested + ')' : '') : r.requested + ' (requested)'; }
+      function toast(message, error) {
+        var t = document.getElementById('toast');
+        t.textContent = message;
+        t.className = 'toast' + (error ? ' error' : '');
+        t.hidden = false;
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(function () { t.hidden = true; }, error ? 9000 : 4000);
+      }
+      function opId() {
+        return window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2, 10);
+      }
+      function call(name, arg) {
+        return new Promise(function (resolve, reject) {
+          var run = google.script.run.withSuccessHandler(resolve).withFailureHandler(function (e) { reject(e && e.message ? e : new Error(String(e))); });
+          arg === undefined ? run[name]() : run[name](arg);
+        });
+      }
+      function load() {
+        return call('adminData').then(function (json) {
+          state.data = JSON.parse(json);
+          render();
+        }).catch(function (e) {
+          document.getElementById('who').textContent = e.message;
+          toast(e.message, true);
+        });
+      }
+      function render() {
+        var d = state.data;
+        document.getElementById('who').textContent = 'Signed in as ' + d.me + (d.paused ? ' · REGISTRATION PAUSED' : '') + ' · Updated ' + when(d.inventory.updatedAt);
+        var s = d.stats, inv = d.inventory.years;
+        var cards = [
+          [s.submitted, 'Submitted'], [s.confirmed, 'Confirmed passes'], [s.firstYear, 'First Year requests'], [s.secondYear, 'Second Year requests'],
+          [inv.first.early.sold + '/' + inv.first.early.capacity, 'FY Early Bird sold'], [inv.first.regular.sold + '/' + inv.first.regular.capacity, 'FY Regular sold'],
+          [inv.second.early.sold + '/' + inv.second.early.capacity, 'SY Early Bird sold'], [inv.second.regular.sold + '/' + inv.second.regular.capacity, 'SY Regular sold'],
+          [inv.first.early.remaining + inv.first.regular.remaining + inv.second.early.remaining + inv.second.regular.remaining, 'Passes remaining'],
+          [s.eligibilityPending, 'Eligibility pending'], [s.awaitingPayment, 'Awaiting offline payment'], [s.rejected, 'Rejected'],
+          [s.waitlisted, 'Waitlisted'], [s.whatsappOptIn, 'WhatsApp group opt-ins'],
+        ];
+        var stats = document.getElementById('stats');
+        stats.replaceChildren.apply(stats, cards.map(function (c) { return el('div', { class: 'stat' }, [el('b', { text: String(c[0]) }), el('span', { text: c[1] })]); }));
+        var head = document.getElementById('head');
+        head.replaceChildren.apply(head, COLUMNS.map(function (c) {
+          return el('th', { scope: 'col', tabindex: '0', 'aria-sort': state.sort === c[0] ? (state.dir > 0 ? 'ascending' : 'descending') : undefined, text: c[1], on: {
+            click: function () { sortBy(c[0]); },
+            keydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(c[0]); } },
+          } });
+        }));
+        renderRows();
+        renderDetail();
+      }
+      function sortBy(key) { state.dir = state.sort === key ? -state.dir : 1; state.sort = key; render(); }
+      function visible() {
+        var q = document.getElementById('q').value.trim().toLowerCase();
+        var year = document.getElementById('fyear').value, status = document.getElementById('fstatus').value;
+        var wa = document.getElementById('fwa').value, issue = document.getElementById('fissue').value;
+        return state.data.registrations.filter(function (r) {
+          return (!q || [r.id, r.name, r.email, r.number, r.phone].join(' ').toLowerCase().indexOf(q) >= 0) &&
+            (!year || r.year === year) && (!status || r.status === status) && (!wa || r.whatsapp === wa) && (!issue || r.issues);
+        }).sort(function (a, b) {
+          var x = state.sort === 'ticket' ? ticket(a) : a[state.sort], y = state.sort === 'ticket' ? ticket(b) : b[state.sort];
+          return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'en', { numeric: true })) * state.dir;
+        });
+      }
+      function renderRows() {
+        var list = visible();
+        document.getElementById('count').textContent = list.length + ' of ' + state.data.registrations.length + ' registrations';
+        var rows = document.getElementById('rows');
+        rows.replaceChildren.apply(rows, list.map(function (r) {
+          var cells = {
+            id: r.id, name: r.name, email: r.email, number: r.number, year: r.year, ticket: ticket(r), amount: r.amount ? '₹' + r.amount : '',
+            eligibility: r.eligibility, payment: r.payment, phone: r.phone, whatsapp: r.whatsapp, status: null, submittedAt: when(r.submittedAt),
+          };
+          return el('tr', { tabindex: '0', 'data-id': r.id, 'aria-selected': state.selected === r.id ? 'true' : 'false', on: {
+            click: function () { select(r.id); },
+            keydown: function (e) { if (e.key === 'Enter') select(r.id); },
+          } }, COLUMNS.map(function (c) {
+            if (c[0] === 'status') return el('td', {}, [el('span', { class: 'pill ' + r.status, text: r.status }), r.issues ? el('span', { class: 'flag', title: r.issues, text: ' !' }) : null]);
+            return el('td', { text: String(cells[c[0]] == null ? '' : cells[c[0]]) });
+          }));
+        }));
+      }
+      function select(id) { state.selected = id; renderRows(); renderDetail(); }
+      function act(action, extra) {
+        if (state.busy) return;
+        state.busy = true;
+        renderDetail();
+        var request = Object.assign({ action: action, id: state.selected, opId: opId() }, extra || {});
+        call('adminAction', request).then(function (json) {
+          var result = JSON.parse(json);
+          toast(result.unchanged ? 'No change: already done.' : 'Saved: ' + action + ' ' + request.id + '.');
+          return load();
+        }).catch(function (e) { toast(e.message, true); })
+          .then(function () { state.busy = false; renderDetail(); });
+      }
+      function field(id) { var node = document.getElementById(id); return node ? node.value.trim() : ''; }
+      function renderDetail() {
+        var aside = document.getElementById('detail');
+        var r = state.data && state.data.registrations.filter(function (x) { return x.id === state.selected; })[0];
+        if (!r) { aside.replaceChildren(el('p', { class: 'muted', text: 'Select a registration to review it.' })); return; }
+        var b = state.busy, y = r.year === 'First Year' ? state.data.inventory.years.first : state.data.inventory.years.second;
+        var requested = /^early/i.test(r.requested) ? 'early' : 'regular';
+        var info = [['Status', r.status], ['Email', r.email], ['Reg. no.', r.number], ['Year', r.year], ['Branch', r.branch], ['Food', r.food],
+          ['Residence', r.residence], ['Ticket', ticket(r)], ['Amount', r.amount ? '₹' + r.amount : ''], ['Eligibility', r.eligibility],
+          ['Offline payment', r.payment], ['Pass', r.pass], ['WhatsApp', r.phone], ['WhatsApp group', r.whatsapp],
+          ['Registered', when(r.submittedAt)], ['Confirmed', r.confirmedAt ? when(r.confirmedAt) + ' by ' + r.confirmedBy : '']];
+        var tierSelect = el('select', { id: 'tier', 'aria-label': 'Ticket tier to allocate' }, ['early', 'regular'].map(function (t) {
+          return el('option', { value: t, selected: t === requested, text: (t === 'early' ? 'Early Bird' : 'Regular') + ' — ₹' + y[t].price + ' (' + y[t].remaining + ' left)' });
+        }));
+        var paid = el('input', { type: 'checkbox', id: 'paid', checked: r.payment === 'VERIFIED' });
+        var agreed = el('input', { type: 'checkbox', id: 'agreed' });
+        var history = state.data.audit.filter(function (a) { return a.id === r.id; }).reverse();
+        aside.replaceChildren(
+          el('h2', { text: r.name || '(no name)' }),
+          el('div', { class: 'muted', text: r.id }),
+          r.issues ? el('p', { class: 'issues', text: 'Check: ' + r.issues }) : null,
+          el('dl', {}, info.reduce(function (all, i) { return all.concat([el('dt', { text: i[0] }), el('dd', { text: String(i[1] || '—') })]); }, [])),
+          r.notes ? el('p', { class: 'notes', text: r.notes }) : null,
+          el('fieldset', {}, [
+            el('legend', { text: 'Eligibility' }),
+            el('div', { class: 'actions' }, [
+              el('button', { type: 'button', class: 'primary', disabled: b, text: 'Approve eligibility', on: { click: function () { act('approve', { note: field('note') }); } } }),
+              el('button', { type: 'button', disabled: b, text: 'Waitlist', on: { click: function () { act('waitlist', { note: field('note') }); } } }),
+            ]),
+          ]),
+          el('fieldset', {}, [
+            el('legend', { text: 'Confirm offline payment' }),
+            el('p', { class: 'muted', text: 'Only after you have verified the payment through the authorised collection process. A screenshot alone is not proof. Never ask for OTPs or UPI PINs.' }),
+            tierSelect,
+            el('label', {}, [paid, 'I verified this student’s offline payment of the amount for the selected tier.']),
+            el('label', {}, [agreed, 'The student agreed to the selected tier (required if it differs from their request).']),
+            el('div', { class: 'actions' }, [
+              el('button', { type: 'button', disabled: b, text: 'Mark payment verified', on: { click: function () { act('verifyPayment', { note: field('note') }); } } }),
+              el('button', { type: 'button', class: 'primary', disabled: b, text: 'Confirm offline payment', on: { click: function () {
+                act('confirm', { tier: document.getElementById('tier').value, paymentVerified: document.getElementById('paid').checked, studentAgreed: document.getElementById('agreed').checked, note: field('note') });
+              } } }),
+            ]),
+          ]),
+          el('fieldset', {}, [
+            el('legend', { text: 'Notes and other actions' }),
+            el('textarea', { id: 'note', 'aria-label': 'Note or reason', placeholder: 'Note or reason (required to reject or cancel)' }),
+            el('div', { class: 'actions' }, [
+              el('button', { type: 'button', disabled: b, text: 'Add note', on: { click: function () { act('note', { note: field('note') }); } } }),
+              el('button', { type: 'button', class: 'danger', disabled: b, text: 'Reject', on: { click: function () { act('reject', { note: field('note') }); } } }),
+              el('button', { type: 'button', class: 'danger', disabled: b, text: 'Cancel registration', on: { click: function () {
+                if (confirm('Cancel ' + r.id + '? A confirmed pass returns to inventory.')) act('cancel', { note: field('note') });
+              } } }),
+            ]),
+          ]),
+          el('h3', { text: 'History' }),
+          el('ul', { class: 'history' }, history.length ? history.map(function (a) {
+            return el('li', {}, [el('b', { text: a.action }), ' · ' + when(a.at) + ' · ' + a.actor, a.details ? el('div', { class: 'muted', text: a.details }) : null]);
+          }) : [el('li', { class: 'muted', text: 'No history yet.' })]),
+        );
+      }
+      ['q', 'fyear', 'fstatus', 'fwa', 'fissue'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', function () { if (state.data) renderRows(); });
+      });
+      document.getElementById('refresh').addEventListener('click', load);
+      // Auto-refresh, but never while an organiser is working in the detail panel.
+      setInterval(function () {
+        var aside = document.getElementById('detail');
+        if (!state.busy && document.visibilityState === 'visible' && !aside.contains(document.activeElement) && !field('note')) load();
+      }, 30000);
+      load();
+    </script>
+  </body>
+</html>

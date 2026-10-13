@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+---
+
+<BaseLayout
+  title="Disclaimer · Rubaru"
+  description="Rubaru and MAITRI are independently student-led and are not official IIIT Kalyani activities."
+>
+  <Navigation />
+  <main id="main" class="site-content information-page" tabindex="-1">
+    <p class="meta rb-eyebrow">Independent · Student-led</p>
+    <h1 class="display-md">Disclaimer</h1>
+    <div class="information-copy">
+      <p class="body-lg">
+        <strong>
+          RUBARU: MAITRI is an independently organized, student-led event. It is not an official
+          event of, affiliated with, sponsored by, or endorsed by IIIT Kalyani.
+        </strong>
+      </p>
+      <section>
+        <h2 class="heading-sm">Our community and institutional references</h2>
+        <p class="body">
+          Rubaru is an unofficial, student-led community of IIIT Kalyani. References to the
+          institute identify the campus community and eligible students; they do not imply
+          institutional approval or responsibility. Rubaru is not operated under the Student Council
+          or Cultural Committee and does not currently have a faculty coordinator.
+        </p>
+      </section>
+      <section>
+        <h2 class="heading-sm">Event operations and registration</h2>
+        <p class="body">
+          The event organizers are responsible for their own event operations and communications.
+          The published <a href="/events/freshers-party/terms/">MAITRI Terms &amp; Conditions</a>{' '}
+          govern registrations, payment issues and event participation, subject to applicable law.
+          Check the <a href="/events/freshers-party/">event page</a> for the approved schedule and
+          venue.
+        </p>
+      </section>
+      <section>
+        <h2 class="heading-sm">Questions or concerns</h2>
+        <p class="body">
+          Use the official email and Instagram profile listed on <a href="/contact/">Contact Us</a>.
+          Payment support is available at <a href="tel:+916366456243">6366456243</a>. Do not share
+          authentication credentials with anyone claiming to offer support.
+        </p>
+      </section>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

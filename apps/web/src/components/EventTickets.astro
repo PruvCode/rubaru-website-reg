@@ -1,0 +1,42 @@
+---
+import type { Event } from '@rubaru/contracts';
+const { event } = Astro.props as { event: Event };
+const money = (amount: number) =>
+  new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(amount / 100);
+---
+
+{event.tickets?.length && (
+  <div>
+    <div class="rb-contact-grid">
+      {event.tickets.map((ticket) => (
+        <div class="rb-glass" style="padding:24px;border-radius:var(--radius-card)">
+          <h3 class="heading-sm">{ticket.label}</h3>
+          <p class="heading-md">{money(ticket.early ?? ticket.regular)}</p>
+          {ticket.early ? (
+            <p class="body-sm">
+              Early bird · first {ticket.allocation} seats in this category. Then{' '}
+              {money(ticket.regular)}
+              {ticket.capacity ? ' · ' + ticket.capacity + ' seats in total' : ''}.
+            </p>
+          ) : (
+            <p class="body-sm">
+              Regular pass{ticket.capacity ? ' · ' + ticket.capacity + ' seats' : ''}.
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+    <p class="body-sm rb-body">
+      Limited passes. Early Bird goes to the first passes the organisers confirm in each year. A
+      registration is a request until the organisers verify your eligibility and your offline
+      payment; no payment is collected on this website. Voluntary cancellations and no-shows are
+      ordinarily non-refundable;
+      <a href={'/events/' + event.slug + '/terms/'}>exceptions and payment help</a> are described in
+      the terms.
+    </p>
+  </div>
+)}

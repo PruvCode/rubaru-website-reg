@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "useUnknownInCatchVariables": true,
+    "exactOptionalPropertyTypes": false,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "types": [],
+    "paths": {
+      "@rubaru/art": ["./packages/art/src/index.ts"],
+      "@rubaru/ui": ["./packages/ui/src/index.ts"],
+      "@rubaru/stage": ["./packages/stage/src/index.ts"],
+      "@rubaru/tokens": ["./packages/tokens/src/index.ts"],
+      "@rubaru/contracts": ["./packages/contracts/src/index.ts"]
+    },
+    "noEmit": true
+  }
+}

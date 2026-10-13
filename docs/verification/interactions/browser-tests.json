@@ -1,0 +1,1289 @@
+[
+  {
+    "file": "director.spec.ts",
+    "title": "T1 one wheel gesture completes exactly one stop",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 4771
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T2 input during transition is discarded without a queue",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 5586
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T3 trackpad inertia",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 6136
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T3c long inertia",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 7283
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T3b a fresh flick after settling is accepted",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 9282
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T4 desktop upward navigation reaches every previous stop",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 31849
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T10 desktop settled worlds have no overlapping visible layers",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 40514
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T4 mobile upward navigation reaches every previous stop",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 30655
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T10 mobile settled worlds have no overlapping visible layers",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 39632
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T5 reversal mid-transition completes the original move",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 4608
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T5b keys never queue; a later key goes back",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 7479
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T6 carousel drag and immediate wheel stay within Events",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 3284
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T6b horizontal wheel moves cards only",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2624
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T6c carousel arrows stay within Events",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2407
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T6d deliberate vertical wheel leaves Events",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 5819
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T7 swipe",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 4506
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T7b long swipe",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 4780
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T7c second swipe during a transition is ignored",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 5713
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T7e swipe down goes back",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 4231
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T7d sideways carousel swipe leaves the story held",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 3377
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T8 resizing a transition commits its target",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2858
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T8b crossing the mobile breakpoint preserves the stop",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2594
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "T9 reduced motion reaches every stop through short fades",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 11669
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "KEYS PageDown Space repeat suppression Home and End",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 13359
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "NAV Events cuts directly to the carousel",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2151
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "NAV Community goes to the community stop",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2441
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "NAV chapter rail selects the senior",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2316
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "FOOTER scrolling beyond the last stop hands off",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 3572
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "FOOTER return to the stage preserves the final stop",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 6815
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "FOOTER next deliberate upward gesture returns a stop",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 9061
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "LIGHTBOX browse locks story and Escape restores focus",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2326
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "HISTORY each stop supports back and forward",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 10670
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "LIFE ambient motion holds the same stop",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 4344
+  },
+  {
+    "file": "director.spec.ts",
+    "title": "LIFE reduced motion disables ambient life",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1492
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "cursor gives the held world depth without advancing the story",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2244
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "cursor resets during transitions and never queues narrative input",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 5749
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "cards, controls and character gaze react to the real pointer and remain clickable",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1541
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "pause propagates from events to home and registration, and resume restores feedback",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1333
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "changing OS reduced motion clears pointer feedback immediately",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 692
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "keyboard focus gets feedback and clears magnetic cursor movement",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 809
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "leaving the window clears the cursor and scenery offset",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1514
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "native mobile menu traps focus, ignores story keys and restores focus /",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 3083
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "native mobile menu traps focus, ignores story keys and restores focus /events/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1422
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "mobile homepage menu jumps to the live events chapter, then opens registration",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2947
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "homepage media chapter opens the dedicated gallery and back restores the stop",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2446
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "homepage menu preserves the approved About chapter destination",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2025
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "homepage menu preserves the approved Media chapter destination",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1988
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "homepage menu preserves the approved Community chapter destination",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1958
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "homepage menu preserves the approved Join Rubaru chapter destination",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1980
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "navigation from another page restores the About story chapter",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 646
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "navigation from another page restores the Community story chapter",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 769
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "navigation from another page restores the Join Rubaru story chapter",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 818
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "unsupplied Join the WhatsApp community gives an honest response without moving the story",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2291
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "unsupplied Instagram gives an honest response without moving the story",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2202
+  },
+  {
+    "file": "life.spec.ts",
+    "title": "does not create a fake cursor or magnetic targets",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 517
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "archive/media 1440 /events/archive/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2094
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "archive/media 1440 /events/jamming-session/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2316
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "archive/media 1440 /events/esports/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2228
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "archive/media 1440 /media/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1505
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "archive/media 1440 /media/?event=jamming-session",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1519
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "archive/media 390 /events/archive/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2056
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "archive/media 390 /events/jamming-session/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2235
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "archive/media 390 /events/esports/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2244
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "archive/media 390 /media/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1495
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "archive/media 390 /media/?event=jamming-session",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1477
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "native media dialog keyboard deep links and restored focus 1440",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1073
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "native media dialog keyboard deep links and restored focus 390",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1164
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "gallery tiles balance into separate columns 1440",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 230
+  },
+  {
+    "file": "media.spec.ts",
+    "title": "gallery tiles balance into separate columns 390",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 240
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 3607
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /events/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 3327
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /events/freshers-party/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 3209
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /events/garba-night/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1232
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /events/next/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1084
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /events/jamming-session/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2036
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /events/esports/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2004
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /events/archive/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1613
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /media/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1209
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /events/freshers-party/register/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1472
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /events/garba-night/register/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1458
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /payment/status/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1541
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /403/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1042
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 1440 /404.html",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1026
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2651
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /events/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2837
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /events/freshers-party/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 3145
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /events/garba-night/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1217
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /events/next/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1150
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /events/jamming-session/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1981
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /events/esports/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2054
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /events/archive/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1730
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /media/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1334
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /events/freshers-party/register/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1714
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /events/garba-night/register/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1579
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /payment/status/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1646
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /403/",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1045
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "route 390 /404.html",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 980
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "every homepage stop has zero duplicate IDs and console errors",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 17362
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "SSR shells are adopted rather than replaced",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1077
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "opening world renders without JS 1440",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 411
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "opening world renders without JS 390",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 382
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "pause motion persists across reload",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2281
+  },
+  {
+    "file": "pages.spec.ts",
+    "title": "mobile menu supports keyboard and Escape",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 354
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 1440 details",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2016
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 1440 review",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2242
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 1440 waiting",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2217
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 1440 confirmed",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2105
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 1440 failed",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1960
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 1440 dismissed",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2030
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 1440 fee",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1990
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 1440 free",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2243
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 1440 closed",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2074
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 1440 expired",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1998
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 390 details",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1967
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 390 review",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2025
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 390 waiting",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2151
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 390 confirmed",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2053
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 390 failed",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1998
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 390 dismissed",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1896
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 390 fee",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2050
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 390 free",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 2034
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 390 closed",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1897
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment state 390 expired",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1869
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment reduced and paused motion 1440",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 681
+  },
+  {
+    "file": "payment-states.spec.ts",
+    "title": "payment reduced and paused motion 390",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 609
+  },
+  {
+    "file": "payments.spec.ts",
+    "title": "unannounced fee disables registration",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 302
+  },
+  {
+    "file": "payments.spec.ts",
+    "title": "invalid fields focus the first accessible error",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 492
+  },
+  {
+    "file": "payments.spec.ts",
+    "title": "free event confirms directly",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1105
+  },
+  {
+    "file": "payments.spec.ts",
+    "title": "mock checkout paid",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1101
+  },
+  {
+    "file": "payments.spec.ts",
+    "title": "mock checkout failed",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1165
+  },
+  {
+    "file": "payments.spec.ts",
+    "title": "mock checkout dismissed",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1310
+  },
+  {
+    "file": "payments.spec.ts",
+    "title": "mock checkout timeout",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1066
+  },
+  {
+    "file": "payments.spec.ts",
+    "title": "failed checkout retries a fresh order without a second registration",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1587
+  },
+  {
+    "file": "payments.spec.ts",
+    "title": "review edit updates attendee on the existing registration and uses the server price",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1105
+  },
+  {
+    "file": "payments.spec.ts",
+    "title": "pending status refresh resumes the same order and restores editable details",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 1808
+  },
+  {
+    "file": "visual.spec.ts",
+    "title": "13 stop parity d",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 42115
+  },
+  {
+    "file": "visual.spec.ts",
+    "title": "13 stop parity m",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 36343
+  },
+  {
+    "file": "visual.spec.ts",
+    "title": "60 transition frame parity d",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 98812
+  },
+  {
+    "file": "visual.spec.ts",
+    "title": "60 transition frame parity m",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 73487
+  },
+  {
+    "file": "visual.spec.ts",
+    "title": "event illustration parity 1440",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 995
+  },
+  {
+    "file": "visual.spec.ts",
+    "title": "event illustration parity 390",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 835
+  },
+  {
+    "file": "visual.spec.ts",
+    "title": "approved homepage unchanged d",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 22779
+  },
+  {
+    "file": "visual.spec.ts",
+    "title": "approved homepage unchanged m",
+    "status": "expected",
+    "outcomes": [
+      "passed"
+    ],
+    "durationMs": 18986
+  }
+]

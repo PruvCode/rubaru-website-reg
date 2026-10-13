@@ -1,0 +1,135 @@
+---
+import type { Event } from '@rubaru/contracts';
+import { eventArt } from '@rubaru/art';
+import { Button, EventCard, StatusPill } from '@rubaru/ui';
+import MediaGallery from './MediaGallery.astro';
+interface Props {
+  event: Event;
+  next?: Event;
+  media: any[];
+  events: Event[];
+}
+const { event: e, next, media, events } = Astro.props;
+const movie = e.archive?.aftermovie;
+const facts = [
+  ['Date', e.date],
+  ['Venue', e.venue],
+].filter(([, v]) => v && v !== '????');
+let n = 0;
+const num = () => String(++n).padStart(2, '0');
+---
+
+<header class="rb-evp-hero">
+  <div>
+    <div class="rb-evp-crumb meta">
+      <a href="/events/">Events</a>
+      <span>/</span>
+      <a href="/events/archive/">Archive</a>
+      <span>/</span>
+      <span>{e.title}</span>
+    </div>
+    <Fragment set:html={StatusPill('memories')} />
+    <h1 class="rb-evp-title display-lg">
+      {e.lines.map((l, i) => (
+        <Fragment>
+          {i > 0 && <br />}
+          {l}
+        </Fragment>
+      ))}
+    </h1>
+    {e.archive?.recap && <p class="body-lg rb-body">{e.archive.recap}</p>}
+    {facts.length > 0 && (
+      <dl class="rb-evp-facts">
+        {facts.map(([k, v]) => (
+          <div>
+            <dt class="meta">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    <div class="rb-ctas">
+      {movie && (
+        <Fragment
+          set:html={Button({ label: 'Watch the aftermovie', icon: 'play', href: '#aftermovie' })}
+        />
+      )}
+      <Fragment
+        set:html={Button({
+          label: 'All photos',
+          variant: 'outline',
+          href: '/media/?event=' + e.slug,
+        })}
+      />
+    </div>
+  </div>
+  <div class="rb-evp-art" aria-hidden="true" set:html={eventArt(e.art, 640, 560, { gy: 0.8 })} />
+</header>
+{movie && (
+  <section id="aftermovie" class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">Aftermovie</h2>
+    </div>
+    <div>
+      <a class="movie-poster rb-glass" data-rb-video={movie.url} href={movie.url}>
+        {movie.poster && (
+          <img src={movie.poster} alt="" width="960" height="540" loading="lazy" decoding="async" />
+        )}
+        <span class="rb-btn rb-btn--primary">Play aftermovie</span>
+      </a>
+    </div>
+  </section>
+)}
+<section class="rb-evp-sec">
+  <div>
+    <p class="meta rb-eyebrow">{num()}</p>
+    <h2 class="heading-lg">Photos</h2>
+    <a class="body-sm" href={'/media/?event=' + e.slug}>
+      See all photos →
+    </a>
+  </div>
+  <MediaGallery items={media.filter((m) => m.event === e.slug)} events={events} strip />
+</section>
+{e.archive?.highlights?.length && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">Highlights</h2>
+    </div>
+    <ul class="rb-sched">
+      {e.archive.highlights.map((h, i) => (
+        <li>
+          <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+          <span class="heading-sm">{h.title}</span>
+          {h.note && <span class="body-sm rb-body">{h.note}</span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+{next && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">Next up</h2>
+    </div>
+    <div class="archive-next">
+      <Fragment set:html={EventCard({ event: { ...next, href: '/events/' + next.slug + '/' } })} />
+    </div>
+  </section>
+)}
+
+{movie && <script>
+  import { video } from '../lib/media-gallery';
+  document.querySelectorAll<HTMLAnchorElement>('[data-rb-video]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      try {
+        a.replaceWith(video(a.dataset.rbVideo!));
+      } catch {
+        location.assign(a.href);
+      }
+    }),
+  );
+</script>}

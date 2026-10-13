@@ -1,0 +1,3665 @@
+{
+ "stmts": [
+  {
+   "i": 0,
+   "file": "01-core.js",
+   "names": [
+    "HEX"
+   ],
+   "kind": "FirstStatement",
+   "start": 0,
+   "end": 974,
+   "uses": []
+  },
+  {
+   "i": 1,
+   "file": "01-core.js",
+   "names": [
+    "CFG"
+   ],
+   "kind": "FirstStatement",
+   "start": 974,
+   "end": 1022,
+   "uses": []
+  },
+  {
+   "i": 2,
+   "file": "01-core.js",
+   "names": [
+    "col"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 1022,
+   "end": 1377,
+   "uses": [
+    "CFG",
+    "HEX"
+   ]
+  },
+  {
+   "i": 3,
+   "file": "01-core.js",
+   "names": [
+    "nf"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 1377,
+   "end": 1428,
+   "uses": []
+  },
+  {
+   "i": 4,
+   "file": "01-core.js",
+   "names": [
+    "F"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 1428,
+   "end": 1521,
+   "uses": [
+    "col"
+   ]
+  },
+  {
+   "i": 5,
+   "file": "01-core.js",
+   "names": [
+    "ST"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 1521,
+   "end": 1707,
+   "uses": [
+    "col",
+    "nf"
+   ]
+  },
+  {
+   "i": 6,
+   "file": "01-core.js",
+   "names": [
+    "path"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 1707,
+   "end": 1789,
+   "uses": [
+    "F"
+   ]
+  },
+  {
+   "i": 7,
+   "file": "01-core.js",
+   "names": [
+    "circ"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 1789,
+   "end": 1921,
+   "uses": [
+    "nf",
+    "F"
+   ]
+  },
+  {
+   "i": 8,
+   "file": "01-core.js",
+   "names": [
+    "ell"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 1921,
+   "end": 2080,
+   "uses": [
+    "nf",
+    "F"
+   ]
+  },
+  {
+   "i": 9,
+   "file": "01-core.js",
+   "names": [
+    "rect"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 2080,
+   "end": 2281,
+   "uses": [
+    "nf",
+    "F"
+   ]
+  },
+  {
+   "i": 10,
+   "file": "01-core.js",
+   "names": [
+    "pline"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 2281,
+   "end": 2464,
+   "uses": [
+    "nf",
+    "ST"
+   ]
+  },
+  {
+   "i": 11,
+   "file": "01-core.js",
+   "names": [
+    "grp"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 2464,
+   "end": 2591,
+   "uses": []
+  },
+  {
+   "i": 12,
+   "file": "01-core.js",
+   "names": [
+    "svgDoc"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 2591,
+   "end": 2743,
+   "uses": []
+  },
+  {
+   "i": 13,
+   "file": "01-core.js",
+   "names": [
+    "rad"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 2743,
+   "end": 2789,
+   "uses": []
+  },
+  {
+   "i": 14,
+   "file": "01-core.js",
+   "names": [
+    "rot"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 2789,
+   "end": 2985,
+   "uses": [
+    "rad"
+   ]
+  },
+  {
+   "i": 15,
+   "file": "01-core.js",
+   "names": [
+    "add"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 2985,
+   "end": 3043,
+   "uses": []
+  },
+  {
+   "i": 16,
+   "file": "01-core.js",
+   "names": [
+    "limbEnd"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 3043,
+   "end": 3207,
+   "uses": [
+    "rad"
+   ]
+  },
+  {
+   "i": 17,
+   "file": "01-core.js",
+   "names": [
+    "esc"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 3207,
+   "end": 3353,
+   "uses": []
+  },
+  {
+   "i": 18,
+   "file": "01-core.js",
+   "names": [
+    "uid"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 3353,
+   "end": 3417,
+   "uses": [
+    "CFG"
+   ]
+  },
+  {
+   "i": 19,
+   "file": "01-core.js",
+   "names": [
+    "star4"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 3417,
+   "end": 4108,
+   "uses": [
+    "nf",
+    "path"
+   ]
+  },
+  {
+   "i": 20,
+   "file": "01-core.js",
+   "names": [
+    "ICON"
+   ],
+   "kind": "FirstStatement",
+   "start": 4108,
+   "end": 5385,
+   "uses": []
+  },
+  {
+   "i": 21,
+   "file": "01-core.js",
+   "names": [
+    "icon"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 5385,
+   "end": 5707,
+   "uses": [
+    "ICON"
+   ]
+  },
+  {
+   "i": 22,
+   "file": "02-cast.js",
+   "names": [
+    "BASE"
+   ],
+   "kind": "FirstStatement",
+   "start": 5707,
+   "end": 6352,
+   "uses": []
+  },
+  {
+   "i": 23,
+   "file": "02-cast.js",
+   "names": [
+    "hp"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 6352,
+   "end": 6460,
+   "uses": [
+    "path"
+   ]
+  },
+  {
+   "i": 24,
+   "file": "02-cast.js",
+   "names": [
+    "HAIR2"
+   ],
+   "kind": "FirstStatement",
+   "start": 6460,
+   "end": 15798,
+   "uses": [
+    "nf",
+    "hp",
+    "ST",
+    "circ",
+    "ell",
+    "path",
+    "rect",
+    "CFG"
+   ]
+  },
+  {
+   "i": 25,
+   "file": "02-cast.js",
+   "names": [
+    "CAST2"
+   ],
+   "kind": "FirstStatement",
+   "start": 15798,
+   "end": 23123,
+   "uses": []
+  },
+  {
+   "i": 26,
+   "file": "02-cast.js",
+   "names": [
+    "POSES2"
+   ],
+   "kind": "FirstStatement",
+   "start": 23123,
+   "end": 32969,
+   "uses": []
+  },
+  {
+   "i": 27,
+   "file": "02-cast.js",
+   "names": [
+    "ROLE_POSES"
+   ],
+   "kind": "FirstStatement",
+   "start": 32969,
+   "end": 33799,
+   "uses": []
+  },
+  {
+   "i": 28,
+   "file": "02-cast.js",
+   "names": [
+    "WALK2"
+   ],
+   "kind": "FirstStatement",
+   "start": 33799,
+   "end": 35073,
+   "uses": []
+  },
+  {
+   "i": 29,
+   "file": "02-cast.js",
+   "names": [
+    "walkPoseV2"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 35073,
+   "end": 36201,
+   "uses": [
+    "WALK2"
+   ]
+  },
+  {
+   "i": 30,
+   "file": "02-cast.js",
+   "names": [
+    "taper"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 36201,
+   "end": 38512,
+   "uses": [
+    "nf",
+    "path"
+   ]
+  },
+  {
+   "i": 31,
+   "file": "02-cast.js",
+   "names": [
+    "hand2"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 38512,
+   "end": 39430,
+   "uses": [
+    "grp",
+    "nf",
+    "rect",
+    "ST",
+    "ell",
+    "path"
+   ]
+  },
+  {
+   "i": 32,
+   "file": "02-cast.js",
+   "names": [
+    "lerpP"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 39430,
+   "end": 39519,
+   "uses": []
+  },
+  {
+   "i": 33,
+   "file": "02-cast.js",
+   "names": [
+    "band"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 39519,
+   "end": 39874,
+   "uses": [
+    "path",
+    "nf"
+   ]
+  },
+  {
+   "i": 34,
+   "file": "02-cast.js",
+   "names": [
+    "torso2"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 39874,
+   "end": 48361,
+   "uses": [
+    "nf",
+    "path",
+    "rect",
+    "circ",
+    "ST",
+    "star4",
+    "pline"
+   ]
+  },
+  {
+   "i": 35,
+   "file": "02-cast.js",
+   "names": [
+    "face2"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 48361,
+   "end": 53317,
+   "uses": [
+    "FACE0",
+    "nf",
+    "ST",
+    "ell",
+    "circ",
+    "path"
+   ]
+  },
+  {
+   "i": 36,
+   "file": "02-cast.js",
+   "names": [
+    "FACE0"
+   ],
+   "kind": "FirstStatement",
+   "start": 53317,
+   "end": 53508,
+   "uses": []
+  },
+  {
+   "i": 37,
+   "file": "02-cast.js",
+   "names": [
+    "headShape"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 53508,
+   "end": 55522,
+   "uses": [
+    "nf"
+   ]
+  },
+  {
+   "i": 38,
+   "file": "02-cast.js",
+   "names": [
+    "head2"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 55522,
+   "end": 57098,
+   "uses": [
+    "HAIR2",
+    "FACE0",
+    "CFG",
+    "ell",
+    "path",
+    "headShape",
+    "nf",
+    "face2"
+   ]
+  },
+  {
+   "i": 39,
+   "file": "02-cast.js",
+   "names": [
+    "accBehind"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 57098,
+   "end": 59022,
+   "uses": [
+    "rect",
+    "star4",
+    "grp",
+    "circ",
+    "path"
+   ]
+  },
+  {
+   "i": 40,
+   "file": "02-cast.js",
+   "names": [
+    "accOver"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 59022,
+   "end": 63431,
+   "uses": [
+    "pline",
+    "grp",
+    "nf",
+    "rect",
+    "star4",
+    "circ",
+    "path",
+    "ell"
+   ]
+  },
+  {
+   "i": 41,
+   "file": "02-cast.js",
+   "names": [
+    "accNeck"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 63431,
+   "end": 64148,
+   "uses": [
+    "path",
+    "pline",
+    "rect"
+   ]
+  },
+  {
+   "i": 42,
+   "file": "02-cast.js",
+   "names": [
+    "held2"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 64148,
+   "end": 65500,
+   "uses": [
+    "grp",
+    "nf",
+    "dandiyaStick",
+    "rect",
+    "star4",
+    "circ"
+   ]
+  },
+  {
+   "i": 43,
+   "file": "02-cast.js",
+   "names": [
+    "figureV2"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 65500,
+   "end": 76542,
+   "uses": [
+    "CAST2",
+    "POSES2",
+    "CFG",
+    "col",
+    "BASE",
+    "rad",
+    "limbEnd",
+    "add",
+    "rot",
+    "nf",
+    "taper",
+    "lerpP",
+    "rect",
+    "ST",
+    "band",
+    "shoe2",
+    "hand2",
+    "grp",
+    "accBehind",
+    "torso2",
+    "accOver",
+    "accNeck",
+    "guitarShape",
+    "head2",
+    "circ",
+    "held2",
+    "packHanging"
+   ]
+  },
+  {
+   "i": 44,
+   "file": "02-cast.js",
+   "names": [
+    "packHanging"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 76542,
+   "end": 77258,
+   "uses": [
+    "grp",
+    "nf",
+    "pline",
+    "rect",
+    "star4"
+   ]
+  },
+  {
+   "i": 45,
+   "file": "02-cast.js",
+   "names": [
+    "packDown"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 77258,
+   "end": 77818,
+   "uses": [
+    "grp",
+    "nf",
+    "ell",
+    "rect",
+    "pline",
+    "star4"
+   ]
+  },
+  {
+   "i": 46,
+   "file": "02-cast.js",
+   "names": [
+    "shoe2"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 77818,
+   "end": 79488,
+   "uses": [
+    "path",
+    "nf",
+    "rect",
+    "grp",
+    "BASE",
+    "CFG",
+    "ST",
+    "ell"
+   ]
+  },
+  {
+   "i": 47,
+   "file": "02-cast.js",
+   "names": [
+    "figureSVGV2"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 79488,
+   "end": 79874,
+   "uses": [
+    "footShadow",
+    "figureV2",
+    "svgDoc"
+   ]
+  },
+  {
+   "i": 48,
+   "file": "02-cast.js",
+   "names": [
+    "footShadow"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 79874,
+   "end": 79982,
+   "uses": [
+    "ell"
+   ]
+  },
+  {
+   "i": 49,
+   "file": "02-cast.js",
+   "names": [
+    "dandiyaStick"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 79982,
+   "end": 80177,
+   "uses": [
+    "rect"
+   ]
+  },
+  {
+   "i": 50,
+   "file": "02-cast.js",
+   "names": [
+    "guitarShape"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 80177,
+   "end": 80584,
+   "uses": [
+    "grp",
+    "rect",
+    "circ",
+    "path"
+   ]
+  },
+  {
+   "i": 51,
+   "file": "02-cast.js",
+   "names": [
+    "CAST",
+    "POSES",
+    "HAIR"
+   ],
+   "kind": "FirstStatement",
+   "start": 80584,
+   "end": 80707,
+   "uses": [
+    "CAST2",
+    "POSES2",
+    "HAIR2"
+   ]
+  },
+  {
+   "i": 52,
+   "file": "02-rig.js",
+   "names": [
+    "capD"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 80707,
+   "end": 81948,
+   "uses": [
+    "nf"
+   ]
+  },
+  {
+   "i": 53,
+   "file": "02-rig.js",
+   "names": [
+    "capShadeD"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 81948,
+   "end": 82368,
+   "uses": [
+    "nf"
+   ]
+  },
+  {
+   "i": 54,
+   "file": "02-rig.js",
+   "names": [
+    "swellD"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 82368,
+   "end": 82986,
+   "uses": [
+    "nf"
+   ]
+  },
+  {
+   "i": 55,
+   "file": "02-rig.js",
+   "names": [
+    "segm"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 82986,
+   "end": 83648,
+   "uses": [
+    "swellD",
+    "capD",
+    "path",
+    "CFG",
+    "capShadeD",
+    "nf",
+    "ST"
+   ]
+  },
+  {
+   "i": 56,
+   "file": "02-rig.js",
+   "names": [
+    "bandL"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 83648,
+   "end": 83751,
+   "uses": [
+    "rect"
+   ]
+  },
+  {
+   "i": 57,
+   "file": "02-rig.js",
+   "names": [
+    "handsMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 83751,
+   "end": 85910,
+   "uses": [
+    "CFG",
+    "path",
+    "nf",
+    "grp",
+    "ell",
+    "col",
+    "ST",
+    "rect"
+   ]
+  },
+  {
+   "i": 58,
+   "file": "02-rig.js",
+   "names": [
+    "handKind"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 85910,
+   "end": 86054,
+   "uses": []
+  },
+  {
+   "i": 59,
+   "file": "02-rig.js",
+   "names": [
+    "armUpperMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 86054,
+   "end": 86533,
+   "uses": [
+    "BASE",
+    "segm",
+    "bandL"
+   ]
+  },
+  {
+   "i": 60,
+   "file": "02-rig.js",
+   "names": [
+    "armForeMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 86533,
+   "end": 87799,
+   "uses": [
+    "BASE",
+    "segm",
+    "bandL",
+    "CFG"
+   ]
+  },
+  {
+   "i": 61,
+   "file": "02-rig.js",
+   "names": [
+    "thighMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 87799,
+   "end": 88316,
+   "uses": [
+    "BASE",
+    "segm",
+    "rect",
+    "CFG",
+    "nf",
+    "ST"
+   ]
+  },
+  {
+   "i": 62,
+   "file": "02-rig.js",
+   "names": [
+    "shinMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 88316,
+   "end": 89172,
+   "uses": [
+    "BASE",
+    "segm",
+    "bandL",
+    "CFG",
+    "nf",
+    "ST"
+   ]
+  },
+  {
+   "i": 63,
+   "file": "02-rig.js",
+   "names": [
+    "footMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 89172,
+   "end": 91415,
+   "uses": [
+    "path",
+    "nf",
+    "CFG",
+    "ST",
+    "ell",
+    "rect",
+    "grp"
+   ]
+  },
+  {
+   "i": 64,
+   "file": "02-rig.js",
+   "names": [
+    "packMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 91415,
+   "end": 93691,
+   "uses": [
+    "BASE",
+    "CFG",
+    "star4",
+    "rect",
+    "pline",
+    "ell"
+   ]
+  },
+  {
+   "i": 65,
+   "file": "02-rig.js",
+   "names": [
+    "strapsMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 93691,
+   "end": 94685,
+   "uses": [
+    "BASE",
+    "pline",
+    "CFG",
+    "rect"
+   ]
+  },
+  {
+   "i": 66,
+   "file": "02-rig.js",
+   "names": [
+    "packHangMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 94685,
+   "end": 95438,
+   "uses": [
+    "pline",
+    "rect",
+    "star4",
+    "CFG"
+   ]
+  },
+  {
+   "i": 67,
+   "file": "02-rig.js",
+   "names": [
+    "lanyardMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 95438,
+   "end": 96316,
+   "uses": [
+    "BASE",
+    "pline",
+    "CFG",
+    "rect",
+    "star4"
+   ]
+  },
+  {
+   "i": 68,
+   "file": "02-rig.js",
+   "names": [
+    "cam2Markup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 96316,
+   "end": 97102,
+   "uses": [
+    "BASE",
+    "CFG",
+    "pline",
+    "rect",
+    "circ"
+   ]
+  },
+  {
+   "i": 69,
+   "file": "02-rig.js",
+   "names": [
+    "headVariantMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 97102,
+   "end": 97994,
+   "uses": [
+    "FACE0",
+    "CFG",
+    "head2",
+    "path",
+    "nf",
+    "cheekInsert",
+    "face2"
+   ]
+  },
+  {
+   "i": 70,
+   "file": "02-rig.js",
+   "names": [
+    "cheekInsert"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 97994,
+   "end": 98433,
+   "uses": []
+  },
+  {
+   "i": 71,
+   "file": "02-rig.js",
+   "names": [
+    "VIEW_YAW"
+   ],
+   "kind": "FirstStatement",
+   "start": 98433,
+   "end": 99057,
+   "uses": []
+  },
+  {
+   "i": 72,
+   "file": "02-rig.js",
+   "names": [
+    "rigSolve"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 99057,
+   "end": 104902,
+   "uses": [
+    "BASE",
+    "rad",
+    "lerp",
+    "clamp",
+    "limbEnd",
+    "add",
+    "rot",
+    "handKind",
+    "VIEW_YAW"
+   ]
+  },
+  {
+   "i": 73,
+   "file": "02-rig.js",
+   "names": [
+    "segXf"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 104902,
+   "end": 105318,
+   "uses": [
+    "nf"
+   ]
+  },
+  {
+   "i": 74,
+   "file": "02-rig.js",
+   "names": [
+    "footXf"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 105318,
+   "end": 105654,
+   "uses": [
+    "nf",
+    "BASE"
+   ]
+  },
+  {
+   "i": 75,
+   "file": "02-rig.js",
+   "names": [
+    "rigXf"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 105654,
+   "end": 107183,
+   "uses": [
+    "nf",
+    "segXf",
+    "footXf"
+   ]
+  },
+  {
+   "i": 76,
+   "file": "02-rig.js",
+   "names": [
+    "holdMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 107183,
+   "end": 107908,
+   "uses": [
+    "grp",
+    "nf",
+    "rect",
+    "CFG",
+    "circ",
+    "guitarShape",
+    "held2"
+   ]
+  },
+  {
+   "i": 77,
+   "file": "02-rig.js",
+   "names": [
+    "shadowMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 107908,
+   "end": 108415,
+   "uses": [
+    "ell",
+    "nf"
+   ]
+  },
+  {
+   "i": 78,
+   "file": "02-rig.js",
+   "names": [
+    "rigOrder"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 108415,
+   "end": 109211,
+   "uses": []
+  },
+  {
+   "i": 79,
+   "file": "02-rig.js",
+   "names": [
+    "rigViewParts"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 109211,
+   "end": 112965,
+   "uses": [
+    "BASE",
+    "packMarkup",
+    "grp",
+    "rect",
+    "strapsMarkup",
+    "packHangMarkup",
+    "accBehind",
+    "armForeMarkup",
+    "armUpperMarkup",
+    "handsMarkup",
+    "shinMarkup",
+    "thighMarkup",
+    "footMarkup",
+    "CFG",
+    "torso2",
+    "accOver",
+    "lanyardMarkup",
+    "cam2Markup",
+    "accNeck",
+    "headVariantMarkup"
+   ]
+  },
+  {
+   "i": 80,
+   "file": "02-rig.js",
+   "names": [
+    "rigStatic"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 112965,
+   "end": 115708,
+   "uses": [
+    "rigViewParts",
+    "rigXf",
+    "rigOrder",
+    "nf",
+    "holdMarkup",
+    "shadowMarkup"
+   ]
+  },
+  {
+   "i": 81,
+   "file": "02-rig.js",
+   "names": [
+    "figure2"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 115708,
+   "end": 116685,
+   "uses": [
+    "CAST2",
+    "POSES2",
+    "CFG",
+    "col",
+    "rigSolve",
+    "rigStatic",
+    "grp",
+    "nf"
+   ]
+  },
+  {
+   "i": 82,
+   "file": "02-rig.js",
+   "names": [
+    "figureSVG2"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 116685,
+   "end": 117088,
+   "uses": [
+    "footShadow",
+    "figure2",
+    "svgDoc"
+   ]
+  },
+  {
+   "i": 83,
+   "file": "02-rig.js",
+   "names": [
+    "figure",
+    "figureSVG"
+   ],
+   "kind": "FirstStatement",
+   "start": 117088,
+   "end": 117136,
+   "uses": [
+    "figure2",
+    "figureSVG2"
+   ]
+  },
+  {
+   "i": 84,
+   "file": "02-rig.js",
+   "names": [
+    "WALK_BETA"
+   ],
+   "kind": "FirstStatement",
+   "start": 117136,
+   "end": 117642,
+   "uses": []
+  },
+  {
+   "i": 85,
+   "file": "02-rig.js",
+   "names": [
+    "walkGeom"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 117642,
+   "end": 117978,
+   "uses": [
+    "CAST2",
+    "WALK2",
+    "BASE",
+    "rad"
+   ]
+  },
+  {
+   "i": 86,
+   "file": "02-rig.js",
+   "names": [
+    "walkCycle"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 117978,
+   "end": 118118,
+   "uses": [
+    "walkGeom",
+    "WALK_BETA"
+   ]
+  },
+  {
+   "i": 87,
+   "file": "02-rig.js",
+   "names": [
+    "ik2"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 118118,
+   "end": 118537,
+   "uses": [
+    "limbEnd"
+   ]
+  },
+  {
+   "i": 88,
+   "file": "02-rig.js",
+   "names": [
+    "walkAt"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 118537,
+   "end": 120758,
+   "uses": [
+    "walkGeom",
+    "WALK_BETA",
+    "lerp",
+    "ik2"
+   ]
+  },
+  {
+   "i": 89,
+   "file": "02-rig.js",
+   "names": [
+    "backWalkAt"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 120758,
+   "end": 121590,
+   "uses": [
+    "WALK2"
+   ]
+  },
+  {
+   "i": 90,
+   "file": "02-rig.js",
+   "names": [
+    "frontWalkAt"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 121590,
+   "end": 122288,
+   "uses": [
+    "backWalkAt",
+    "WALK2"
+   ]
+  },
+  {
+   "i": 91,
+   "file": "02-rig.js",
+   "names": [
+    "walkPose"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 122288,
+   "end": 122492,
+   "uses": [
+    "walkAt"
+   ]
+  },
+  {
+   "i": 92,
+   "file": "03-world.js",
+   "names": [
+    "PROPS"
+   ],
+   "kind": "FirstStatement",
+   "start": 122492,
+   "end": 128080,
+   "uses": [
+    "grp",
+    "rect",
+    "circ",
+    "path",
+    "pline",
+    "star4",
+    "ST"
+   ]
+  },
+  {
+   "i": 93,
+   "file": "03-world.js",
+   "names": [
+    "prop"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 128080,
+   "end": 128386,
+   "uses": [
+    "PROPS",
+    "grp",
+    "nf"
+   ]
+  },
+  {
+   "i": 94,
+   "file": "03-world.js",
+   "names": [
+    "propSVG"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 128386,
+   "end": 128548,
+   "uses": [
+    "svgDoc",
+    "prop"
+   ]
+  },
+  {
+   "i": 95,
+   "file": "03-world.js",
+   "names": [
+    "stringLights"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 128548,
+   "end": 129171,
+   "uses": [
+    "ST",
+    "circ"
+   ]
+  },
+  {
+   "i": 96,
+   "file": "03-world.js",
+   "names": [
+    "bunting"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 129171,
+   "end": 129872,
+   "uses": [
+    "ST",
+    "path",
+    "nf"
+   ]
+  },
+  {
+   "i": 97,
+   "file": "03-world.js",
+   "names": [
+    "celShadow"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 129872,
+   "end": 130580,
+   "uses": [
+    "path",
+    "nf"
+   ]
+  },
+  {
+   "i": 98,
+   "file": "03-world.js",
+   "names": [
+    "building"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 130580,
+   "end": 132921,
+   "uses": [
+    "CFG",
+    "clamp",
+    "celShadow",
+    "path",
+    "rect",
+    "grp"
+   ]
+  },
+  {
+   "i": 99,
+   "file": "03-world.js",
+   "names": [
+    "celBlob"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 132921,
+   "end": 133838,
+   "uses": [
+    "uid",
+    "CFG",
+    "circ",
+    "nf"
+   ]
+  },
+  {
+   "i": 100,
+   "file": "03-world.js",
+   "names": [
+    "tree"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 133838,
+   "end": 134499,
+   "uses": [
+    "CFG",
+    "ell",
+    "rect",
+    "celBlob",
+    "pixelEdge",
+    "grp",
+    "nf"
+   ]
+  },
+  {
+   "i": 101,
+   "file": "03-world.js",
+   "names": [
+    "bush"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 134499,
+   "end": 134998,
+   "uses": [
+    "CFG",
+    "ell",
+    "celBlob",
+    "nf"
+   ]
+  },
+  {
+   "i": 102,
+   "file": "03-world.js",
+   "names": [
+    "lamp"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 134998,
+   "end": 135202,
+   "uses": [
+    "rect"
+   ]
+  },
+  {
+   "i": 103,
+   "file": "03-world.js",
+   "names": [
+    "gateParts"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 135202,
+   "end": 136673,
+   "uses": [
+    "rect",
+    "col",
+    "esc",
+    "star4"
+   ]
+  },
+  {
+   "i": 104,
+   "file": "03-world.js",
+   "names": [
+    "haloSVG"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 136673,
+   "end": 137199,
+   "uses": [
+    "uid",
+    "col"
+   ]
+  },
+  {
+   "i": 105,
+   "file": "03-world.js",
+   "names": [
+    "discSVG"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 137199,
+   "end": 137275,
+   "uses": [
+    "circ"
+   ]
+  },
+  {
+   "i": 106,
+   "file": "03-world.js",
+   "names": [
+    "ringsSVG"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 137275,
+   "end": 137462,
+   "uses": [
+    "ST"
+   ]
+  },
+  {
+   "i": 107,
+   "file": "03-world.js",
+   "names": [
+    "rng"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 137462,
+   "end": 138006,
+   "uses": []
+  },
+  {
+   "i": 108,
+   "file": "03-world.js",
+   "names": [
+    "pixels"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 138006,
+   "end": 138557,
+   "uses": [
+    "rng",
+    "rect",
+    "grp"
+   ]
+  },
+  {
+   "i": 109,
+   "file": "03-world.js",
+   "names": [
+    "pixelEdge"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 138557,
+   "end": 139269,
+   "uses": [
+    "rng",
+    "rad",
+    "rect",
+    "grp"
+   ]
+  },
+  {
+   "i": 110,
+   "file": "03-world.js",
+   "names": [
+    "pixelDissolve"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 139269,
+   "end": 139661,
+   "uses": [
+    "rng",
+    "col"
+   ]
+  },
+  {
+   "i": 111,
+   "file": "03-world.js",
+   "names": [
+    "setDissolve"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 139661,
+   "end": 139960,
+   "uses": []
+  },
+  {
+   "i": 112,
+   "file": "04-ui.js",
+   "names": [
+    "ASSETS"
+   ],
+   "kind": "FirstStatement",
+   "start": 139960,
+   "end": 140440,
+   "uses": []
+  },
+  {
+   "i": 113,
+   "file": "04-ui.js",
+   "names": [
+    "BRAND_LINE"
+   ],
+   "kind": "FirstStatement",
+   "start": 140440,
+   "end": 140493,
+   "uses": []
+  },
+  {
+   "i": 114,
+   "file": "04-ui.js",
+   "names": [
+    "Logo"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 140493,
+   "end": 140710,
+   "uses": [
+    "ASSETS"
+   ]
+  },
+  {
+   "i": 115,
+   "file": "04-ui.js",
+   "names": [
+    "BrandLine"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 140710,
+   "end": 140997,
+   "uses": [
+    "BRAND_LINE"
+   ]
+  },
+  {
+   "i": 116,
+   "file": "04-ui.js",
+   "names": [
+    "Button"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 140997,
+   "end": 141640,
+   "uses": [
+    "esc",
+    "icon"
+   ]
+  },
+  {
+   "i": 117,
+   "file": "04-ui.js",
+   "names": [
+    "IconButton"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 141640,
+   "end": 141940,
+   "uses": [
+    "esc",
+    "icon"
+   ]
+  },
+  {
+   "i": 118,
+   "file": "04-ui.js",
+   "names": [
+    "STATUS"
+   ],
+   "kind": "FirstStatement",
+   "start": 141940,
+   "end": 142127,
+   "uses": []
+  },
+  {
+   "i": 119,
+   "file": "04-ui.js",
+   "names": [
+    "StatusPill"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 142127,
+   "end": 142498,
+   "uses": [
+    "esc",
+    "STATUS",
+    "icon"
+   ]
+  },
+  {
+   "i": 120,
+   "file": "04-ui.js",
+   "names": [
+    "GlassCard"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 142498,
+   "end": 143136,
+   "uses": [
+    "esc"
+   ]
+  },
+  {
+   "i": 121,
+   "file": "04-ui.js",
+   "names": [
+    "Chip"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 143136,
+   "end": 143460,
+   "uses": [
+    "icon",
+    "esc"
+   ]
+  },
+  {
+   "i": 122,
+   "file": "04-ui.js",
+   "names": [
+    "SectionHeader"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 143460,
+   "end": 143810,
+   "uses": [
+    "esc"
+   ]
+  },
+  {
+   "i": 123,
+   "file": "04-ui.js",
+   "names": [
+    "Navbar"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 143810,
+   "end": 144807,
+   "uses": [
+    "ASSETS",
+    "esc",
+    "Button",
+    "icon"
+   ]
+  },
+  {
+   "i": 124,
+   "file": "04-ui.js",
+   "names": [
+    "MobileMenu"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 144807,
+   "end": 145255,
+   "uses": [
+    "Button",
+    "BrandLine"
+   ]
+  },
+  {
+   "i": 125,
+   "file": "04-ui.js",
+   "names": [
+    "EVENTS"
+   ],
+   "kind": "FirstStatement",
+   "start": 145255,
+   "end": 146262,
+   "uses": []
+  },
+  {
+   "i": 126,
+   "file": "04-ui.js",
+   "names": [
+    "ARCHIVE"
+   ],
+   "kind": "FirstStatement",
+   "start": 146262,
+   "end": 146537,
+   "uses": []
+  },
+  {
+   "i": 127,
+   "file": "04-ui.js",
+   "names": [
+    "partyWorld"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 146537,
+   "end": 149246,
+   "uses": [
+    "rect",
+    "haloSVG",
+    "ringsSVG",
+    "stringLights",
+    "grp",
+    "nf",
+    "path",
+    "prop",
+    "star4",
+    "footShadow",
+    "figure",
+    "DANCE",
+    "poseObj",
+    "puppetSVG",
+    "uid",
+    "pixels"
+   ]
+  },
+  {
+   "i": 128,
+   "file": "04-ui.js",
+   "names": [
+    "garbaWorld"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 149246,
+   "end": 150452,
+   "uses": [
+    "rect",
+    "ringsSVG",
+    "haloSVG",
+    "bunting",
+    "ell",
+    "pixels",
+    "ROLE_POSES",
+    "figure"
+   ]
+  },
+  {
+   "i": 129,
+   "file": "04-ui.js",
+   "names": [
+    "garbaRing"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 150452,
+   "end": 150901,
+   "uses": []
+  },
+  {
+   "i": 130,
+   "file": "04-ui.js",
+   "names": [
+    "eventArt"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 150901,
+   "end": 155454,
+   "uses": [
+    "partyWorld",
+    "garbaWorld",
+    "ROLE_POSES",
+    "nf",
+    "puppetSVG",
+    "uid",
+    "prop",
+    "garbaRing",
+    "rect",
+    "ringsSVG",
+    "col",
+    "figure",
+    "star4",
+    "haloSVG",
+    "svgDoc"
+   ]
+  },
+  {
+   "i": 131,
+   "file": "04-ui.js",
+   "names": [
+    "EventCard"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 155454,
+   "end": 157333,
+   "uses": [
+    "EVENTS",
+    "esc",
+    "eventArt",
+    "pixels",
+    "StatusPill",
+    "Button"
+   ]
+  },
+  {
+   "i": 132,
+   "file": "04-ui.js",
+   "names": [
+    "EventCarousel"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 157333,
+   "end": 158331,
+   "uses": [
+    "EVENTS",
+    "EventCard",
+    "IconButton"
+   ]
+  },
+  {
+   "i": 133,
+   "file": "04-ui.js",
+   "names": [
+    "MEDIA"
+   ],
+   "kind": "FirstStatement",
+   "start": 158331,
+   "end": 158913,
+   "uses": []
+  },
+  {
+   "i": 134,
+   "file": "04-ui.js",
+   "names": [
+    "selfieArt"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 158913,
+   "end": 159422,
+   "uses": [
+    "rect",
+    "haloSVG",
+    "figure",
+    "svgDoc"
+   ]
+  },
+  {
+   "i": 135,
+   "file": "04-ui.js",
+   "names": [
+    "MediaCard"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 159422,
+   "end": 160287,
+   "uses": [
+    "MEDIA",
+    "selfieArt",
+    "eventArt",
+    "icon",
+    "esc"
+   ]
+  },
+  {
+   "i": 136,
+   "file": "04-ui.js",
+   "names": [
+    "MediaWall"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 160287,
+   "end": 160639,
+   "uses": [
+    "MEDIA",
+    "MediaCard"
+   ]
+  },
+  {
+   "i": 137,
+   "file": "04-ui.js",
+   "names": [
+    "Footer"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 160639,
+   "end": 161837,
+   "uses": [
+    "BrandLine",
+    "Logo",
+    "icon"
+   ]
+  },
+  {
+   "i": 138,
+   "file": "04-ui.js",
+   "names": [
+    "reactify"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 161837,
+   "end": 162278,
+   "uses": [
+    "ROOT_W"
+   ]
+  },
+  {
+   "i": 139,
+   "file": "04-ui.js",
+   "names": [
+    "ROOT_W"
+   ],
+   "kind": "FirstStatement",
+   "start": 162278,
+   "end": 162336,
+   "uses": []
+  },
+  {
+   "i": 140,
+   "file": "05-stage.js",
+   "names": [
+    "clamp"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 162336,
+   "end": 163183,
+   "uses": []
+  },
+  {
+   "i": 141,
+   "file": "05-stage.js",
+   "names": [
+    "seg"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 163183,
+   "end": 163248,
+   "uses": [
+    "clamp"
+   ]
+  },
+  {
+   "i": 142,
+   "file": "05-stage.js",
+   "names": [
+    "lerp"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 163248,
+   "end": 163299,
+   "uses": []
+  },
+  {
+   "i": 143,
+   "file": "05-stage.js",
+   "names": [
+    "ease"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 163299,
+   "end": 163386,
+   "uses": []
+  },
+  {
+   "i": 144,
+   "file": "05-stage.js",
+   "names": [
+    "eo"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 163386,
+   "end": 163436,
+   "uses": []
+  },
+  {
+   "i": 145,
+   "file": "05-stage.js",
+   "names": [
+    "$l"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 163436,
+   "end": 163512,
+   "uses": []
+  },
+  {
+   "i": 146,
+   "file": "05-stage.js",
+   "names": [
+    "$all"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 163512,
+   "end": 163604,
+   "uses": []
+  },
+  {
+   "i": 147,
+   "file": "05-stage.js",
+   "names": [
+    "setT"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 163604,
+   "end": 164040,
+   "uses": [
+    "nf"
+   ]
+  },
+  {
+   "i": 148,
+   "file": "05-stage.js",
+   "names": [
+    "L"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 164040,
+   "end": 164224,
+   "uses": []
+  },
+  {
+   "i": 149,
+   "file": "05-stage.js",
+   "names": [
+    "svgL"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 164224,
+   "end": 164380,
+   "uses": []
+  },
+  {
+   "i": 150,
+   "file": "05-stage.js",
+   "names": [
+    "gridLines"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 164380,
+   "end": 164732,
+   "uses": [
+    "nf"
+   ]
+  },
+  {
+   "i": 151,
+   "file": "05-stage.js",
+   "names": [
+    "typeBlock"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 164732,
+   "end": 165025,
+   "uses": []
+  },
+  {
+   "i": 152,
+   "file": "05-stage.js",
+   "names": [
+    "revealLines"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 165025,
+   "end": 165318,
+   "uses": [
+    "$all",
+    "eo",
+    "seg",
+    "nf"
+   ]
+  },
+  {
+   "i": 153,
+   "file": "05-stage.js",
+   "names": [
+    "abs"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 165318,
+   "end": 165468,
+   "uses": []
+  },
+  {
+   "i": 154,
+   "file": "05-stage.js",
+   "names": [
+    "blob"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 165468,
+   "end": 165704,
+   "uses": [
+    "col"
+   ]
+  },
+  {
+   "i": 155,
+   "file": "05-stage.js",
+   "names": [
+    "flip"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 165704,
+   "end": 165997,
+   "uses": []
+  },
+  {
+   "i": 156,
+   "file": "05-stage.js",
+   "names": [
+    "setFlip"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 165997,
+   "end": 166217,
+   "uses": []
+  },
+  {
+   "i": 157,
+   "file": "05-stage.js",
+   "names": [
+    "stepQ"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 166217,
+   "end": 166343,
+   "uses": [
+    "clamp"
+   ]
+  },
+  {
+   "i": 158,
+   "file": "05-stage.js",
+   "names": [
+    "bump"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 166343,
+   "end": 166481,
+   "uses": [
+    "seg"
+   ]
+  },
+  {
+   "i": 159,
+   "file": "05-stage.js",
+   "names": [
+    "actor"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 166481,
+   "end": 166726,
+   "uses": [
+    "nf"
+   ]
+  },
+  {
+   "i": 160,
+   "file": "05-stage.js",
+   "names": [
+    "place"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 166726,
+   "end": 167061,
+   "uses": [
+    "nf"
+   ]
+  },
+  {
+   "i": 161,
+   "file": "05-stage.js",
+   "names": [
+    "walkFlip"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 167061,
+   "end": 167424,
+   "uses": [
+    "flip",
+    "footShadow",
+    "figure",
+    "walkPose"
+   ]
+  },
+  {
+   "i": 162,
+   "file": "05-stage.js",
+   "names": [
+    "poseFlip"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 167424,
+   "end": 167830,
+   "uses": [
+    "flip",
+    "footShadow",
+    "figure"
+   ]
+  },
+  {
+   "i": 163,
+   "file": "05-stage.js",
+   "names": [
+    "STAGE"
+   ],
+   "kind": "FirstStatement",
+   "start": 167830,
+   "end": 168238,
+   "uses": []
+  },
+  {
+   "i": 164,
+   "file": "05-stage.js",
+   "names": [
+    "cyc"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 168238,
+   "end": 168656,
+   "uses": [
+    "STAGE",
+    "restStride"
+   ]
+  },
+  {
+   "i": 165,
+   "file": "05-stage.js",
+   "names": [
+    "restStride"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 168656,
+   "end": 168836,
+   "uses": []
+  },
+  {
+   "i": 166,
+   "file": "05-stage.js",
+   "names": [
+    "stepF"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 168836,
+   "end": 169100,
+   "uses": [
+    "STAGE",
+    "restStride"
+   ]
+  },
+  {
+   "i": 167,
+   "file": "05-stage.js",
+   "names": [
+    "wipeFrom"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 169100,
+   "end": 169293,
+   "uses": [
+    "nf"
+   ]
+  },
+  {
+   "i": 168,
+   "file": "05-stage.js",
+   "names": [
+    "campus"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 169293,
+   "end": 172464,
+   "uses": [
+    "rect",
+    "path",
+    "pline",
+    "building",
+    "tree",
+    "bush",
+    "walkPose",
+    "figure",
+    "POSES",
+    "gateParts",
+    "uid"
+   ]
+  },
+  {
+   "i": 169,
+   "file": "05-stage.js",
+   "names": [
+    "foliage"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 172464,
+   "end": 173031,
+   "uses": [
+    "ell",
+    "pixelEdge",
+    "grp",
+    "nf"
+   ]
+  },
+  {
+   "i": 170,
+   "file": "05-stage.js",
+   "names": [
+    "stepsBand"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 173031,
+   "end": 173379,
+   "uses": [
+    "rect"
+   ]
+  },
+  {
+   "i": 171,
+   "file": "05-stage.js",
+   "names": [
+    "pxCloud"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 173379,
+   "end": 173621,
+   "uses": [
+    "pixels"
+   ]
+  },
+  {
+   "i": 172,
+   "file": "05-stage.js",
+   "names": [
+    "lampLit"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 173621,
+   "end": 174634,
+   "uses": [
+    "CFG",
+    "nf",
+    "ell",
+    "haloSVG",
+    "rect"
+   ]
+  },
+  {
+   "i": 173,
+   "file": "05-stage.js",
+   "names": [
+    "rustle"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 174634,
+   "end": 175446,
+   "uses": [
+    "$all",
+    "nf"
+   ]
+  },
+  {
+   "i": 174,
+   "file": "05-stage.js",
+   "names": [
+    "lampsOn"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 175446,
+   "end": 175878,
+   "uses": [
+    "$all",
+    "clamp",
+    "seg"
+   ]
+  },
+  {
+   "i": 175,
+   "file": "05-stage.js",
+   "names": [
+    "nightSky"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 175878,
+   "end": 176481,
+   "uses": [
+    "rect",
+    "haloSVG",
+    "ringsSVG",
+    "pixels"
+   ]
+  },
+  {
+   "i": 176,
+   "file": "05-zperform.js",
+   "names": [
+    "PUP_HEADS"
+   ],
+   "kind": "FirstStatement",
+   "start": 176481,
+   "end": 177255,
+   "uses": []
+  },
+  {
+   "i": 177,
+   "file": "05-zperform.js",
+   "names": [
+    "puppetSVG"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 177255,
+   "end": 178608,
+   "uses": [
+    "CAST2",
+    "CFG",
+    "col",
+    "PUP_HEADS",
+    "rigViewParts",
+    "rigOrder",
+    "nf"
+   ]
+  },
+  {
+   "i": 178,
+   "file": "05-zperform.js",
+   "names": [
+    "Puppet"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 178608,
+   "end": 179998,
+   "uses": [
+    "CAST2",
+    "hashStr",
+    "$all"
+   ]
+  },
+  {
+   "i": 179,
+   "file": "05-zperform.js",
+   "names": [
+    "nearestHead"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 179998,
+   "end": 180276,
+   "uses": []
+  },
+  {
+   "i": 180,
+   "file": "05-zperform.js",
+   "names": [
+    "hashStr"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 180276,
+   "end": 180445,
+   "uses": []
+  },
+  {
+   "i": 181,
+   "file": "05-zperform.js",
+   "names": [
+    "setAttrC"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 180445,
+   "end": 180570,
+   "uses": []
+  },
+  {
+   "i": 182,
+   "file": "05-zperform.js",
+   "names": [
+    "setDispC"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 180570,
+   "end": 180716,
+   "uses": []
+  },
+  {
+   "i": 183,
+   "file": "05-zperform.js",
+   "names": [],
+   "kind": "ExpressionStatement",
+   "start": 180716,
+   "end": 181168,
+   "uses": [
+    "Puppet",
+    "nf"
+   ]
+  },
+  {
+   "i": 184,
+   "file": "05-zperform.js",
+   "names": [],
+   "kind": "ExpressionStatement",
+   "start": 181168,
+   "end": 181388,
+   "uses": [
+    "Puppet",
+    "STAGE",
+    "lifeOffsets"
+   ]
+  },
+  {
+   "i": 185,
+   "file": "05-zperform.js",
+   "names": [],
+   "kind": "ExpressionStatement",
+   "start": 181388,
+   "end": 185534,
+   "uses": [
+    "Puppet",
+    "rigSolve",
+    "rigXf",
+    "setAttrC",
+    "setDispC",
+    "nf",
+    "nearestHead",
+    "face2",
+    "rigOrder",
+    "holdMarkup",
+    "shadowMarkup"
+   ]
+  },
+  {
+   "i": 186,
+   "file": "05-zperform.js",
+   "names": [
+    "pups"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 185534,
+   "end": 185812,
+   "uses": [
+    "$all",
+    "Puppet"
+   ]
+  },
+  {
+   "i": 187,
+   "file": "05-zperform.js",
+   "names": [
+    "EASES"
+   ],
+   "kind": "FirstStatement",
+   "start": 185812,
+   "end": 186939,
+   "uses": [
+    "cruiseE"
+   ]
+  },
+  {
+   "i": 188,
+   "file": "05-zperform.js",
+   "names": [
+    "cruiseE"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 186939,
+   "end": 187311,
+   "uses": []
+  },
+  {
+   "i": 189,
+   "file": "05-zperform.js",
+   "names": [
+    "cl01"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 187311,
+   "end": 187366,
+   "uses": []
+  },
+  {
+   "i": 190,
+   "file": "05-zperform.js",
+   "names": [
+    "poseObj"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 187366,
+   "end": 187472,
+   "uses": [
+    "POSES2"
+   ]
+  },
+  {
+   "i": 191,
+   "file": "05-zperform.js",
+   "names": [
+    "lookOf"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 187472,
+   "end": 187772,
+   "uses": [
+    "VIEW_YAW"
+   ]
+  },
+  {
+   "i": 192,
+   "file": "05-zperform.js",
+   "names": [
+    "lerpArr"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 187772,
+   "end": 187853,
+   "uses": [
+    "lerp"
+   ]
+  },
+  {
+   "i": 193,
+   "file": "05-zperform.js",
+   "names": [
+    "lerpPose"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 187853,
+   "end": 190232,
+   "uses": [
+    "poseObj",
+    "cl01",
+    "lerp",
+    "lerpArr",
+    "lookOf"
+   ]
+  },
+  {
+   "i": 194,
+   "file": "05-zperform.js",
+   "names": [
+    "withP"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 190232,
+   "end": 190421,
+   "uses": []
+  },
+  {
+   "i": 195,
+   "file": "05-zperform.js",
+   "names": [
+    "resolveTrack"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 190421,
+   "end": 191716,
+   "uses": []
+  },
+  {
+   "i": 196,
+   "file": "05-zperform.js",
+   "names": [
+    "standFor"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 191716,
+   "end": 191861,
+   "uses": []
+  },
+  {
+   "i": 197,
+   "file": "05-zperform.js",
+   "names": [
+    "walkSeg"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 191861,
+   "end": 193772,
+   "uses": [
+    "poseObj",
+    "standFor",
+    "lerp",
+    "walkCycle",
+    "backWalkAt",
+    "frontWalkAt",
+    "walkAt",
+    "EASES",
+    "cl01",
+    "lerpPose",
+    "curveAt"
+   ]
+  },
+  {
+   "i": 198,
+   "file": "05-zperform.js",
+   "names": [
+    "curveAt"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 193772,
+   "end": 194113,
+   "uses": [
+    "lerp",
+    "EASES"
+   ]
+  },
+  {
+   "i": 199,
+   "file": "05-zperform.js",
+   "names": [
+    "act"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 194113,
+   "end": 195921,
+   "uses": [
+    "resolveTrack",
+    "actKey",
+    "cl01",
+    "EASES",
+    "lerp",
+    "walkSeg",
+    "lerpPose",
+    "standFor",
+    "lookOf",
+    "poseObj",
+    "withP"
+   ]
+  },
+  {
+   "i": 200,
+   "file": "05-zperform.js",
+   "names": [
+    "actKey"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 195921,
+   "end": 196434,
+   "uses": [
+    "poseObj",
+    "standFor",
+    "withP"
+   ]
+  },
+  {
+   "i": 201,
+   "file": "05-zperform.js",
+   "names": [
+    "perform"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 196434,
+   "end": 197451,
+   "uses": [
+    "pups",
+    "act",
+    "withP",
+    "clamp"
+   ]
+  },
+  {
+   "i": 202,
+   "file": "05-zperform.js",
+   "names": [
+    "walkerSVG"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 197451,
+   "end": 197730,
+   "uses": [
+    "puppetSVG"
+   ]
+  },
+  {
+   "i": 203,
+   "file": "05-zperform.js",
+   "names": [
+    "walkerAt"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 197730,
+   "end": 198119,
+   "uses": [
+    "pups",
+    "walkCycle",
+    "backWalkAt",
+    "walkAt"
+   ]
+  },
+  {
+   "i": 204,
+   "file": "05-zperform.js",
+   "names": [
+    "LIFE"
+   ],
+   "kind": "FirstStatement",
+   "start": 198119,
+   "end": 198525,
+   "uses": []
+  },
+  {
+   "i": 205,
+   "file": "05-zperform.js",
+   "names": [
+    "bumpT"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 198525,
+   "end": 198607,
+   "uses": []
+  },
+  {
+   "i": 206,
+   "file": "05-zperform.js",
+   "names": [
+    "lifeAmp"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 198607,
+   "end": 198811,
+   "uses": [
+    "STAGE",
+    "EASES",
+    "cl01",
+    "LIFE"
+   ]
+  },
+  {
+   "i": 207,
+   "file": "05-zperform.js",
+   "names": [
+    "lifeRest"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 198811,
+   "end": 198963,
+   "uses": [
+    "STAGE",
+    "LIFE"
+   ]
+  },
+  {
+   "i": 208,
+   "file": "05-zperform.js",
+   "names": [
+    "lifeBusy"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 198963,
+   "end": 199083,
+   "uses": [
+    "LIFE",
+    "STAGE",
+    "lifeAmp"
+   ]
+  },
+  {
+   "i": 209,
+   "file": "05-zperform.js",
+   "names": [
+    "lifeOffsets"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 199083,
+   "end": 201632,
+   "uses": [
+    "STAGE",
+    "withP",
+    "lifeAmp",
+    "bumpT",
+    "lookOf",
+    "EASES",
+    "LIFE"
+   ]
+  },
+  {
+   "i": 210,
+   "file": "05-zperform.js",
+   "names": [
+    "lifeLoop"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 201632,
+   "end": 202441,
+   "uses": [
+    "STAGE",
+    "lifeOffsets"
+   ]
+  },
+  {
+   "i": 211,
+   "file": "05-zperform.js",
+   "names": [
+    "DANCE"
+   ],
+   "kind": "FirstStatement",
+   "start": 202441,
+   "end": 202978,
+   "uses": []
+  },
+  {
+   "i": 212,
+   "file": "05-zperform.js",
+   "names": [
+    "mirrorPose"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 202978,
+   "end": 203279,
+   "uses": [
+    "poseObj",
+    "withP"
+   ]
+  },
+  {
+   "i": 213,
+   "file": "05-zperform.js",
+   "names": [
+    "cardPose"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 203279,
+   "end": 203407,
+   "uses": [
+    "mirrorPose",
+    "poseObj"
+   ]
+  },
+  {
+   "i": 214,
+   "file": "05-zperform.js",
+   "names": [
+    "cardPerformers"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 203407,
+   "end": 205273,
+   "uses": [
+    "$all",
+    "Puppet",
+    "cardPose",
+    "EASES",
+    "lerpPose",
+    "withP",
+    "STAGE",
+    "lifeOffsets"
+   ]
+  },
+  {
+   "i": 215,
+   "file": "05-zperform.js",
+   "names": [],
+   "kind": "ExpressionStatement",
+   "start": 205273,
+   "end": 208543,
+   "uses": [
+    "POSES2"
+   ]
+  },
+  {
+   "i": 216,
+   "file": "06-worlds.js",
+   "names": [
+    "WORLD_LEN"
+   ],
+   "kind": "FirstStatement",
+   "start": 208543,
+   "end": 209352,
+   "uses": []
+  },
+  {
+   "i": 217,
+   "file": "06-worlds.js",
+   "names": [
+    "worldGate"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 209352,
+   "end": 216451,
+   "uses": [
+    "campus",
+    "puppetSVG",
+    "gridLines",
+    "blob",
+    "svgL",
+    "haloSVG",
+    "ringsSVG",
+    "star4",
+    "walkerSVG",
+    "abs",
+    "typeBlock",
+    "SectionHeader",
+    "Button",
+    "BrandLine",
+    "Chip",
+    "icon",
+    "foliage",
+    "L",
+    "pixelEdge",
+    "pixels",
+    "pixelDissolve",
+    "WORLD_LEN",
+    "ease",
+    "seg",
+    "setT",
+    "$l",
+    "perform",
+    "walkerAt",
+    "setDissolve"
+   ]
+  },
+  {
+   "i": 218,
+   "file": "06-worlds.js",
+   "names": [
+    "worldQuad"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 216451,
+   "end": 236856,
+   "uses": [
+    "ease",
+    "seg",
+    "rect",
+    "pline",
+    "building",
+    "tree",
+    "lampLit",
+    "bush",
+    "walkerSVG",
+    "actor",
+    "puppetSVG",
+    "gridLines",
+    "svgL",
+    "haloSVG",
+    "ringsSVG",
+    "nightSky",
+    "pixels",
+    "abs",
+    "typeBlock",
+    "SectionHeader",
+    "ST",
+    "GlassCard",
+    "L",
+    "pixelDissolve",
+    "setT",
+    "WORLD_LEN",
+    "setDissolve",
+    "$l",
+    "nf",
+    "lerp",
+    "walkerAt",
+    "wipeFrom",
+    "place",
+    "clamp",
+    "revealLines",
+    "perform",
+    "rustle",
+    "lampsOn"
+   ]
+  },
+  {
+   "i": 219,
+   "file": "06-worlds.js",
+   "names": [
+    "worldFest"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 236856,
+   "end": 252681,
+   "uses": [
+    "path",
+    "star4",
+    "rect",
+    "stringLights",
+    "ST",
+    "puppetSVG",
+    "walkerSVG",
+    "EASES",
+    "seg",
+    "ease",
+    "pline",
+    "prop",
+    "pxCloud",
+    "actor",
+    "grp",
+    "dandiyaStick",
+    "nf",
+    "EventCarousel",
+    "EVENTS",
+    "ARCHIVE",
+    "abs",
+    "typeBlock",
+    "SectionHeader",
+    "L",
+    "svgL",
+    "nightSky",
+    "pixelDissolve",
+    "clamp",
+    "WORLD_LEN",
+    "cardPerformers",
+    "setT",
+    "$l",
+    "perform",
+    "lerp",
+    "walkerAt",
+    "revealLines",
+    "eo",
+    "stepQ",
+    "place",
+    "pups",
+    "walkCycle",
+    "setDissolve"
+   ]
+  },
+  {
+   "i": 220,
+   "file": "06-worlds.js",
+   "names": [
+    "worldSteps"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 252681,
+   "end": 277018,
+   "uses": [
+    "campus",
+    "puppetSVG",
+    "actor",
+    "packDown",
+    "esc",
+    "MediaCard",
+    "gridLines",
+    "blob",
+    "svgL",
+    "haloSVG",
+    "ringsSVG",
+    "rect",
+    "lampLit",
+    "bush",
+    "tree",
+    "stepsBand",
+    "star4",
+    "abs",
+    "typeBlock",
+    "SectionHeader",
+    "Button",
+    "BrandLine",
+    "L",
+    "pixelEdge",
+    "pixelDissolve",
+    "setT",
+    "WORLD_LEN",
+    "setDissolve",
+    "seg",
+    "perform",
+    "ease",
+    "$l",
+    "lerp",
+    "nf",
+    "rustle",
+    "place",
+    "eo",
+    "revealLines",
+    "bump",
+    "ST"
+   ]
+  },
+  {
+   "i": 221,
+   "file": "07-page.js",
+   "names": [
+    "SCENES"
+   ],
+   "kind": "FirstStatement",
+   "start": 277018,
+   "end": 277199,
+   "uses": [
+    "worldGate",
+    "worldQuad",
+    "worldFest",
+    "worldSteps"
+   ]
+  },
+  {
+   "i": 222,
+   "file": "07-page.js",
+   "names": [
+    "STORY"
+   ],
+   "kind": "FirstStatement",
+   "start": 277199,
+   "end": 277248,
+   "uses": []
+  },
+  {
+   "i": 223,
+   "file": "07-page.js",
+   "names": [
+    "WORLD_NAMES"
+   ],
+   "kind": "FirstStatement",
+   "start": 277248,
+   "end": 277463,
+   "uses": []
+  },
+  {
+   "i": 224,
+   "file": "07-page.js",
+   "names": [
+    "BEATS"
+   ],
+   "kind": "FirstStatement",
+   "start": 277463,
+   "end": 279308,
+   "uses": []
+  },
+  {
+   "i": 225,
+   "file": "07-page.js",
+   "names": [
+    "MOTION"
+   ],
+   "kind": "FirstStatement",
+   "start": 279308,
+   "end": 283363,
+   "uses": []
+  },
+  {
+   "i": 226,
+   "file": "07-page.js",
+   "names": [
+    "sceneDOM"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 283363,
+   "end": 283817,
+   "uses": [
+    "SCENES"
+   ]
+  },
+  {
+   "i": 227,
+   "file": "07-page.js",
+   "names": [
+    "mountScene"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 283817,
+   "end": 284167,
+   "uses": [
+    "sceneDOM",
+    "MOTION",
+    "initCarousels"
+   ]
+  },
+  {
+   "i": 228,
+   "file": "07-page.js",
+   "names": [
+    "mountSceneCard"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 284167,
+   "end": 286860,
+   "uses": [
+    "MOTION",
+    "SCENES",
+    "WORLD_NAMES",
+    "BEATS",
+    "STOPS",
+    "nf",
+    "mountScene"
+   ]
+  },
+  {
+   "i": 229,
+   "file": "07-page.js",
+   "names": [
+    "initCarousels"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 286860,
+   "end": 288609,
+   "uses": [
+    "$all",
+    "nf"
+   ]
+  },
+  {
+   "i": 230,
+   "file": "07-page.js",
+   "names": [
+    "EVENT_DETAIL"
+   ],
+   "kind": "FirstStatement",
+   "start": 288609,
+   "end": 289495,
+   "uses": []
+  },
+  {
+   "i": 231,
+   "file": "07-page.js",
+   "names": [
+    "EventPage"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 289495,
+   "end": 295430,
+   "uses": [
+    "EVENTS",
+    "EVENT_DETAIL",
+    "Navbar",
+    "esc",
+    "StatusPill",
+    "Button",
+    "eventArt",
+    "icon",
+    "MEDIA",
+    "MediaCard",
+    "Footer"
+   ]
+  },
+  {
+   "i": 232,
+   "file": "08-director.js",
+   "names": [
+    "CHAPTERS"
+   ],
+   "kind": "FirstStatement",
+   "start": 295430,
+   "end": 296906,
+   "uses": []
+  },
+  {
+   "i": 233,
+   "file": "08-director.js",
+   "names": [
+    "STOPS"
+   ],
+   "kind": "FirstStatement",
+   "start": 296906,
+   "end": 298201,
+   "uses": []
+  },
+  {
+   "i": 234,
+   "file": "08-director.js",
+   "names": [
+    "TRANSITIONS"
+   ],
+   "kind": "FirstStatement",
+   "start": 298201,
+   "end": 299997,
+   "uses": []
+  },
+  {
+   "i": 235,
+   "file": "08-director.js",
+   "names": [
+    "EASE"
+   ],
+   "kind": "FirstStatement",
+   "start": 299997,
+   "end": 300237,
+   "uses": []
+  },
+  {
+   "i": 236,
+   "file": "08-director.js",
+   "names": [
+    "INPUT"
+   ],
+   "kind": "FirstStatement",
+   "start": 300237,
+   "end": 300588,
+   "uses": []
+  },
+  {
+   "i": 237,
+   "file": "08-director.js",
+   "names": [
+    "ANCHORS"
+   ],
+   "kind": "FirstStatement",
+   "start": 300588,
+   "end": 300751,
+   "uses": []
+  },
+  {
+   "i": 238,
+   "file": "08-director.js",
+   "names": [
+    "stopIndex"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 300751,
+   "end": 300862,
+   "uses": [
+    "STOPS"
+   ]
+  },
+  {
+   "i": 239,
+   "file": "08-director.js",
+   "names": [
+    "chapterStop"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 300862,
+   "end": 300974,
+   "uses": [
+    "STOPS"
+   ]
+  },
+  {
+   "i": 240,
+   "file": "08-director.js",
+   "names": [
+    "transitionSegs"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 300974,
+   "end": 301748,
+   "uses": [
+    "TRANSITIONS",
+    "INPUT"
+   ]
+  },
+  {
+   "i": 241,
+   "file": "08-director.js",
+   "names": [
+    "Timeline"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 301748,
+   "end": 302881,
+   "uses": [
+    "lerp",
+    "EASE",
+    "clamp"
+   ]
+  },
+  {
+   "i": 242,
+   "file": "08-director.js",
+   "names": [
+    "cutCover"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 302881,
+   "end": 303565,
+   "uses": [
+    "rng"
+   ]
+  },
+  {
+   "i": 243,
+   "file": "08-director.js",
+   "names": [
+    "mountHomepage"
+   ],
+   "kind": "FunctionDeclaration",
+   "start": 303565,
+   "end": 327223,
+   "uses": [
+    "STORY",
+    "SCENES",
+    "stopIndex",
+    "CHAPTERS",
+    "esc",
+    "icon",
+    "Navbar",
+    "Footer",
+    "$all",
+    "nf",
+    "cutCover",
+    "STAGE",
+    "STOPS",
+    "INPUT",
+    "lifeRest",
+    "lifeBusy",
+    "Timeline",
+    "transitionSegs",
+    "clamp",
+    "IconButton",
+    "ANCHORS",
+    "chapterStop",
+    "initCarousels",
+    "lifeLoop",
+    "TRANSITIONS",
+    "lerp",
+    "EASE"
+   ]
+  }
+ ],
+ "writes": []
+}

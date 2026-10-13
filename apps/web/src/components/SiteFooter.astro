@@ -1,0 +1,11 @@
+---
+import { Footer, setContent } from '@rubaru/ui';
+import { assets } from '../lib/content';
+setContent({ assets });
+const html = Footer({})
+  .replaceAll('href="#events"', 'href="/events/"')
+  .replaceAll('href="#media"', 'href="/media/"')
+  .replaceAll('href="#community"', 'href="/team/"');
+---
+
+<Fragment set:html={html} />

@@ -1,0 +1,72 @@
+---
+import { figure, footShadow, svgDoc, star4, rect, ST } from '@rubaru/art';
+const states = {
+  details: [
+    ['senior', 's-hey'],
+    ['fresher', 'f-wave-shy'],
+  ],
+  review: [['senior', 's-point']],
+  waiting: [['gamer', 'g-phone']],
+  confirmed: [
+    ['fresher', 'f-dance'],
+    ['dancer', 'd-twirl'],
+    ['gamer', 'g-cheer'],
+    ['lens', 'p-shoot'],
+  ],
+  failed: [
+    ['senior', 's-arm-around'],
+    ['fresher', 'f-hesitate'],
+  ],
+  dismissed: [['fresher', 'f-look']],
+  fee: [['muse', 'm-strum']],
+  closed: [['senior', 's-stop']],
+  expired: [['senior', 's-stop']],
+};
+function art(cast: string[][], state: string) {
+  let body = '<path d="M20,262H400"' + ST('cream-300', 2) + '/>';
+  cast.forEach(([c, pose], i) => {
+    const x = 210 + (i - (cast.length - 1) / 2) * (cast.length > 2 ? 85 : 130);
+    body +=
+      footShadow(x, 260, 22) +
+      figure(c, {
+        pose,
+        x,
+        y: 260,
+        s: 0.9,
+        facing: c === 'senior' && state === 'failed' ? 1 : 1,
+        noPack: state === 'confirmed',
+      });
+  });
+  if (state === 'confirmed')
+    body +=
+      '<g class="payment-pixels">' +
+      [0, 1, 2, 3, 4, 5, 6, 7]
+        .map((i) =>
+          rect(
+            45 + i * 45,
+            28 + (i % 3) * 18,
+            8,
+            8,
+            0,
+            ['mustard-300', 'terracotta-500', 'forest-600'][i % 3],
+          ),
+        )
+        .join('') +
+      star4(370, 100, 12, 'mustard-500') +
+      '</g>';
+  return svgDoc('0 0 420 285', body, ' width="420" height="285" aria-hidden="true"');
+}
+/** `only` renders one scene (the registration page shows the welcome pair). */
+const { only } = Astro.props as { only?: keyof typeof states };
+---
+
+{Object.entries(states)
+  .filter(([state]) => !only || state === only)
+  .map(([state, cast]) => (
+    <div
+      data-cast={state}
+      class:list={['payment-character', state === 'waiting' && 'is-breathing']}
+      aria-hidden="true"
+      set:html={art(cast, state)}
+    />
+  ))}

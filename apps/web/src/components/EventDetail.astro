@@ -1,0 +1,314 @@
+---
+import type { Event, MediaContent } from '@rubaru/contracts';
+import { registrationHref } from '@rubaru/contracts';
+import { publicStatus } from '../lib/content';
+import { eventArt, icon } from '@rubaru/art';
+import { StatusPill, Button, MediaCard } from '@rubaru/ui';
+import EventTickets from './EventTickets.astro';
+interface Props {
+  event: Event;
+  media: MediaContent[];
+}
+const { event: e, media } = Astro.props;
+const ended = ['ended', 'memories'].includes(e.status);
+const href = registrationHref(e);
+const status = publicStatus(e);
+const selling = status === 'open' || status === 'closing';
+const facts = [
+  ['Date', e.date],
+  ['Time', e.time],
+  ['Venue', e.venue],
+  ['Dress code', e.dressCode],
+  ...(!ended ? [['Registration closes', e.deadline]] : []),
+].filter(([, v]) => v && v !== '????');
+const mediaItems = (ids: string[]) =>
+  ids.map((id) => media.find((m) => m.id === id)).filter((m): m is MediaContent => !!m);
+let section = 0;
+const num = () => String(++section).padStart(2, '0');
+---
+
+<header class="rb-evp-hero">
+  <div>
+    <div class="rb-evp-crumb meta">
+      <a href="/events/">Events</a>
+      <span>/</span>
+      <span>{e.title}</span>
+    </div>
+    <span data-registration-pill>
+      <Fragment set:html={StatusPill(status)} />
+    </span>
+    {e.category && <span class="meta rb-evp-category">{e.category}</span>}
+    <h1 class="rb-evp-title display-lg">
+      {e.lines.map((line, i) => (
+        <Fragment>
+          {i > 0 && <br />}
+          {line}
+        </Fragment>
+      ))}
+    </h1>
+    {(e.blurb || ended) && (
+      <p class="body-lg rb-body" style="max-width:520px;margin:0">
+        {e.blurb ||
+          'It happened. Here is everything we kept: the photos, the aftermovie and the people in them.'}
+      </p>
+    )}
+    {facts.length > 0 && (
+      <dl class="rb-evp-facts">
+        {facts.map(([k, v]) => (
+          <div>
+            <dt class="meta">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    <div class="rb-ctas">
+      {e.venueMap && (
+        <a class="body-sm" href={e.venueMap} target="_blank" rel="noopener noreferrer">
+          Get directions ↗
+        </a>
+      )}
+      {href && <Fragment set:html={Button({ label: 'Register', variant: 'accent', href })} />}{' '}
+      {e.aftermovie && (
+        <Fragment
+          set:html={Button({ label: 'Watch the aftermovie', icon: 'play', href: e.aftermovie })}
+        />
+      )}{' '}
+      {ended && (
+        <Fragment
+          set:html={Button({ label: 'Open the archive', variant: 'outline', href: '/media/' })}
+        />
+      )}
+    </div>
+  </div>
+  <div class="rb-evp-art" aria-hidden="true" set:html={eventArt(e.art, 640, 560, { gy: 0.8 })} />
+</header>
+{e.about?.length && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">About</h2>
+    </div>
+    <div>
+      {e.about.map((p, i) => (
+        <p class:list={['rb-about-text', i === 0 ? 'body-lg' : 'body rb-body']}>{p}</p>
+      ))}
+    </div>
+  </section>
+)}
+{e.tickets?.length && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">Passes</h2>
+    </div>
+    <EventTickets event={e} />
+  </section>
+)}
+{e.eligibility && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">Who can join</h2>
+    </div>
+    <p class="body-lg rb-body">{e.eligibility}</p>
+  </section>
+)}
+{(e.terms || e.disclaimer) && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">Terms &amp; refunds</h2>
+    </div>
+    <div>
+      {e.disclaimer && <p class="body-lg rb-body">{e.disclaimer}</p>}
+      {e.terms && (
+        <p class="body rb-body">
+          Voluntary cancellations and no-shows after successful payment are ordinarily
+          non-refundable, subject to applicable law and disclosed exceptions. Please read the{' '}
+          <a href={'/events/' + e.slug + '/terms/'}>Terms &amp; Conditions</a> before you register.
+          Read the <a href="/privacy-policy/">Privacy Policy</a> and
+          <a href="/disclaimer/">Disclaimer</a>. For payment problems, visit{' '}
+          <a href="/contact/">Contact Us</a> or call
+          <a href="tel:+916366456243">6366456243</a>.
+        </p>
+      )}
+    </div>
+  </section>
+)}
+{[
+  ['What’s happening', e.activities],
+  ['Your pass includes', e.inclusions],
+  ['Before you arrive', e.entry],
+  ['Event rules', e.rules],
+].map(
+  ([title, items]) =>
+    Array.isArray(items) &&
+    items.length > 0 && (
+      <section class="rb-evp-sec">
+        <div>
+          <p class="meta rb-eyebrow">{num()}</p>
+          <h2 class="heading-lg">{title}</h2>
+        </div>
+        <ul class="rb-sched">
+          {items
+            .filter((item) => typeof item === 'string' && item.trim())
+            .map((item, i) => (
+              <li>
+                <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+                <span class="body">{item}</span>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ),
+)}
+{e.schedule?.length && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">Schedule</h2>
+    </div>
+    <ul class="rb-sched">
+      {e.schedule.map((s) => (
+        <li>
+          <span class="meta">{s.time}</span>
+          <span class="heading-sm">{s.title}</span>
+          <span class="body-sm rb-body">{s.note}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+{e.faq?.length && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">FAQ</h2>
+    </div>
+    <div class="rb-faq">
+      {e.faq.map((f, i) => (
+        <details open={i === 0}>
+          <summary>
+            <span class="heading-sm">{f.q}</span>
+            <Fragment set:html={icon('plus', 20)} />
+          </summary>
+          <p class="body">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+)}
+{e.aftermovie && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">Aftermovie</h2>
+    </div>
+    <a class="body" href={e.aftermovie}>
+      Watch the aftermovie
+    </a>
+  </section>
+)}
+{(e.lastTime || e.photos)?.length && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">{ended ? 'Photos' : 'Last time'}</h2>
+      <p class="body-sm rb-body" style="margin-top:12px">
+        {ended ? 'Tagged by the media team. Spot yourself.' : 'Photos from the previous edition.'}
+      </p>
+    </div>
+    <div class="rb-evp-strip">
+      {mediaItems(e.lastTime || e.photos || []).map((m) => (
+        <a
+          href={'/media/#' + m.id}
+          aria-label={'View ' + m.title}
+          set:html={MediaCard({ item: m, rot: 0, style: '--ratio:4/5' })}
+        />
+      ))}
+    </div>
+  </section>
+)}
+{e.highlights?.length && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">Highlights</h2>
+    </div>
+    <ul class="rb-sched">
+      {e.highlights.map((h, i) => (
+        <li>
+          <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+          <span class="heading-sm">{h.title}</span>
+          <span class="body-sm rb-body">{h.note}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+{e.contacts?.length && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">Contact</h2>
+    </div>
+    <div class="rb-contact-grid">
+      {e.contacts.map((c) => (
+        <div class="rb-glass" style="padding:20px;border-radius:var(--radius-card)">
+          <p class="meta" style="margin:0 0 8px;color:var(--ink-muted)">
+            {c.role}
+          </p>
+          <p class="heading-sm" style="margin:0">
+            {c.href ? <a href={c.href}>{c.value}</a> : c.value}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+{href && !ended && (
+  <Fragment>
+    <div
+      class="rb-evp-cta rb-glass rb-glass--strong"
+      data-counter-url={e.registration.type === 'website' ? e.registration.endpoint : undefined}
+    >
+      <div class="rb-sticky-info">
+        <span data-registration-pill>
+          <Fragment set:html={StatusPill(status)} />
+        </span>
+        {e.deadline && (
+          <span class="body-sm rb-deadline">
+            {selling ? 'Closes ' + e.deadline : 'Registration opens soon'}
+          </span>
+        )}
+      </div>
+      {selling && (
+        <span data-register-cta>
+          <Fragment
+            set:html={Button({ label: 'Register now', variant: 'accent', size: 'sm', href })}
+          />
+        </span>
+      )}
+    </div>
+    <div style="height:32px" />
+  </Fragment>
+)}
+{selling && <script>
+  // The organisers' live inventory wins over the build: a full or paused registration closes the page.
+  import { StatusPill } from '@rubaru/ui';
+  import { fetchCounts } from '../lib/counters';
+  const holder = document.querySelector<HTMLElement>('[data-counter-url]');
+  if (holder)
+    fetchCounts(holder.dataset.counterUrl!).then((counts) => {
+      const years = counts && Object.values(counts.years);
+      if (!years || years.some((y) => y.open)) return;
+      const label = years.every((y) => y.soldOut) ? 'Sold out' : 'Registration closed';
+      for (const pill of document.querySelectorAll('[data-registration-pill]'))
+        pill.innerHTML = StatusPill({ status: 'soon', label });
+      for (const cta of document.querySelectorAll('[data-register-cta]')) cta.remove();
+      for (const note of document.querySelectorAll('.rb-evp-cta .rb-deadline'))
+        note.textContent =
+          label === 'Sold out' ? 'All passes are allocated' : 'Registration is not open right now';
+    });
+</script>}

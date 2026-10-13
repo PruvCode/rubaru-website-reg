@@ -1,0 +1,15 @@
+{
+  "name": "@rubaru/contracts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "dependencies": {
+    "valibot": "1.5.0"
+  }
+}

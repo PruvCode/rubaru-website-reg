@@ -1,0 +1,244 @@
+01-cor HEX <-  || by: col
+01-cor CFG <-  || by: HAIR2 armForeMarkup building bush cam2Markup celBlob col figure2 figureV2 footMarkup handsMarkup head2 headVariantMarkup holdMarkup lampLit lanyardMarkup packHangMarkup packMarkup puppetSVG rigViewParts segm shinMarkup shoe2 strapsMarkup thighMarkup tree uid
+01-cor col <- CFG HEX || by: F ST blob eventArt figure2 figureV2 gateParts haloSVG handsMarkup pixelDissolve puppetSVG
+01-cor nf <-  || by: #183 #185 HAIR2 ST accOver actor band bunting bush capD capShadeD celBlob celShadow circ ell eventArt face2 figure2 figureV2 foliage footMarkup footXf gridLines hand2 handsMarkup head2 headShape headVariantMarkup held2 holdMarkup initCarousels lampLit mountHomepage mountSceneCard packDown packHanging partyWorld place pline prop puppetSVG rect revealLines rigStatic rigXf rustle segXf segm setT shadowMarkup shinMarkup shoe2 star4 swellD taper thighMarkup torso2 tree wipeFrom worldFest worldQuad worldSteps
+01-cor F <- col || by: circ ell path rect
+01-cor ST <- col nf || by: HAIR2 PROPS bunting face2 figureV2 footMarkup hand2 handsMarkup pline ringsSVG segm shinMarkup shoe2 stringLights thighMarkup torso2 worldFest worldQuad worldSteps
+01-cor path <- F || by: HAIR2 PROPS accBehind accNeck accOver band building bunting campus celShadow face2 footMarkup guitarShape hand2 handsMarkup head2 headVariantMarkup hp partyWorld segm shoe2 star4 taper torso2 worldFest
+01-cor circ <- F nf || by: HAIR2 PROPS accBehind accOver cam2Markup celBlob discSVG face2 figureV2 guitarShape held2 holdMarkup stringLights torso2
+01-cor ell <- F nf || by: HAIR2 accOver bush face2 foliage footMarkup footShadow garbaWorld hand2 handsMarkup head2 lampLit packDown packMarkup shadowMarkup shoe2 tree
+01-cor rect <- F nf || by: HAIR2 PROPS accBehind accNeck accOver bandL building cam2Markup campus dandiyaStick eventArt figureV2 footMarkup garbaWorld gateParts guitarShape hand2 handsMarkup held2 holdMarkup lamp lampLit lanyardMarkup nightSky packDown packHangMarkup packHanging packMarkup partyWorld pixelEdge pixels rigViewParts selfieArt shoe2 stepsBand strapsMarkup thighMarkup torso2 tree worldFest worldQuad worldSteps
+01-cor pline <- ST nf || by: PROPS accNeck accOver cam2Markup campus lanyardMarkup packDown packHangMarkup packHanging packMarkup strapsMarkup torso2 worldFest worldQuad
+01-cor grp <-  || by: PROPS accBehind accOver building figure2 figureV2 foliage footMarkup guitarShape hand2 handsMarkup held2 holdMarkup packDown packHanging partyWorld pixelEdge pixels prop rigViewParts shoe2 tree worldFest
+01-cor svgDoc <-  || by: eventArt figureSVG2 figureSVGV2 propSVG selfieArt
+01-cor rad <-  || by: figureV2 limbEnd pixelEdge rigSolve rot walkGeom
+01-cor rot <- rad || by: figureV2 rigSolve
+01-cor add <-  || by: figureV2 rigSolve
+01-cor limbEnd <- rad || by: figureV2 ik2 rigSolve
+01-cor esc <-  || by: Button Chip EventCard EventPage GlassCard IconButton MediaCard Navbar SectionHeader StatusPill gateParts mountHomepage worldSteps
+01-cor uid <- CFG || by: campus celBlob eventArt haloSVG partyWorld
+01-cor star4 <- nf path || by: PROPS accBehind accOver eventArt gateParts held2 lanyardMarkup packDown packHangMarkup packHanging packMarkup partyWorld torso2 worldFest worldGate worldSteps
+01-cor ICON <-  || by: icon
+01-cor icon <- ICON || by: Button Chip EventPage Footer IconButton MediaCard Navbar StatusPill mountHomepage worldGate
+02-cas BASE <-  || by: armForeMarkup armUpperMarkup cam2Markup figureV2 footXf lanyardMarkup packMarkup rigSolve rigViewParts shinMarkup shoe2 strapsMarkup thighMarkup walkGeom
+02-cas hp <- path || by: HAIR2
+02-cas HAIR2 <- CFG ST circ ell hp nf path rect || by: CAST head2
+02-cas CAST2 <-  || by: CAST Puppet figure2 figureV2 puppetSVG walkGeom
+02-cas POSES2 <-  || by: #215 CAST figure2 figureV2 poseObj
+02-cas ROLE_POSES <-  || by: eventArt garbaWorld
+02-cas WALK2 <-  || by: backWalkAt frontWalkAt walkGeom walkPoseV2
+02-cas walkPoseV2 <- WALK2 || by: 
+02-cas taper <- nf path || by: figureV2
+02-cas hand2 <- ST ell grp nf path rect || by: figureV2
+02-cas lerpP <-  || by: figureV2
+02-cas band <- nf path || by: figureV2
+02-cas torso2 <- ST circ nf path pline rect star4 || by: figureV2 rigViewParts
+02-cas face2 <- FACE0 ST circ ell nf path || by: #185 head2 headVariantMarkup
+02-cas FACE0 <-  || by: face2 head2 headVariantMarkup
+02-cas headShape <- nf || by: head2
+02-cas head2 <- CFG FACE0 HAIR2 ell face2 headShape nf path || by: figureV2 headVariantMarkup
+02-cas accBehind <- circ grp path rect star4 || by: figureV2 rigViewParts
+02-cas accOver <- circ ell grp nf path pline rect star4 || by: figureV2 rigViewParts
+02-cas accNeck <- path pline rect || by: figureV2 rigViewParts
+02-cas held2 <- circ dandiyaStick grp nf rect star4 || by: figureV2 holdMarkup
+02-cas figureV2 <- BASE CAST2 CFG POSES2 ST accBehind accNeck accOver add band circ col grp guitarShape hand2 head2 held2 lerpP limbEnd nf packHanging rad rect rot shoe2 taper torso2 || by: figureSVGV2
+02-cas packHanging <- grp nf pline rect star4 || by: figureV2
+02-cas packDown <- ell grp nf pline rect star4 || by: worldSteps
+02-cas shoe2 <- BASE CFG ST ell grp nf path rect || by: figureV2
+02-cas figureSVGV2 <- figureV2 footShadow svgDoc || by: 
+02-cas footShadow <- ell || by: figureSVG2 figureSVGV2 partyWorld poseFlip walkFlip
+02-cas dandiyaStick <- rect || by: held2 worldFest
+02-cas guitarShape <- circ grp path rect || by: figureV2 holdMarkup
+02-cas CAST,POSES,HAIR <- CAST2 HAIR2 POSES2 || by: 
+02-rig capD <- nf || by: segm
+02-rig capShadeD <- nf || by: segm
+02-rig swellD <- nf || by: segm
+02-rig segm <- CFG ST capD capShadeD nf path swellD || by: armForeMarkup armUpperMarkup shinMarkup thighMarkup
+02-rig bandL <- rect || by: armForeMarkup armUpperMarkup shinMarkup
+02-rig handsMarkup <- CFG ST col ell grp nf path rect || by: rigViewParts
+02-rig handKind <-  || by: rigSolve
+02-rig armUpperMarkup <- BASE bandL segm || by: rigViewParts
+02-rig armForeMarkup <- BASE CFG bandL segm || by: rigViewParts
+02-rig thighMarkup <- BASE CFG ST nf rect segm || by: rigViewParts
+02-rig shinMarkup <- BASE CFG ST bandL nf segm || by: rigViewParts
+02-rig footMarkup <- CFG ST ell grp nf path rect || by: rigViewParts
+02-rig packMarkup <- BASE CFG ell pline rect star4 || by: rigViewParts
+02-rig strapsMarkup <- BASE CFG pline rect || by: rigViewParts
+02-rig packHangMarkup <- CFG pline rect star4 || by: rigViewParts
+02-rig lanyardMarkup <- BASE CFG pline rect star4 || by: rigViewParts
+02-rig cam2Markup <- BASE CFG circ pline rect || by: rigViewParts
+02-rig headVariantMarkup <- CFG FACE0 cheekInsert face2 head2 nf path || by: rigViewParts
+02-rig cheekInsert <-  || by: headVariantMarkup
+02-rig VIEW_YAW <-  || by: lookOf rigSolve
+02-rig rigSolve <- BASE VIEW_YAW add clamp handKind lerp limbEnd rad rot || by: #185 figure2
+02-rig segXf <- nf || by: rigXf
+02-rig footXf <- BASE nf || by: rigXf
+02-rig rigXf <- footXf nf segXf || by: #185 rigStatic
+02-rig holdMarkup <- CFG circ grp guitarShape held2 nf rect || by: #185 rigStatic
+02-rig shadowMarkup <- ell nf || by: #185 rigStatic
+02-rig rigOrder <-  || by: #185 puppetSVG rigStatic
+02-rig rigViewParts <- BASE CFG accBehind accNeck accOver armForeMarkup armUpperMarkup cam2Markup footMarkup grp handsMarkup headVariantMarkup lanyardMarkup packHangMarkup packMarkup rect shinMarkup strapsMarkup thighMarkup torso2 || by: puppetSVG rigStatic
+02-rig rigStatic <- holdMarkup nf rigOrder rigViewParts rigXf shadowMarkup || by: figure2
+02-rig figure2 <- CAST2 CFG POSES2 col grp nf rigSolve rigStatic || by: figure figureSVG2
+02-rig figureSVG2 <- figure2 footShadow svgDoc || by: figure
+02-rig figure,figureSVG <- figure2 figureSVG2 || by: campus eventArt garbaWorld partyWorld poseFlip selfieArt walkFlip
+02-rig WALK_BETA <-  || by: walkAt walkCycle
+02-rig walkGeom <- BASE CAST2 WALK2 rad || by: walkAt walkCycle
+02-rig walkCycle <- WALK_BETA walkGeom || by: walkSeg walkerAt worldFest
+02-rig ik2 <- limbEnd || by: walkAt
+02-rig walkAt <- WALK_BETA ik2 lerp walkGeom || by: walkPose walkSeg walkerAt
+02-rig backWalkAt <- WALK2 || by: frontWalkAt walkSeg walkerAt
+02-rig frontWalkAt <- WALK2 backWalkAt || by: walkSeg
+02-rig walkPose <- walkAt || by: campus walkFlip
+03-wor PROPS <- ST circ grp path pline rect star4 || by: prop
+03-wor prop <- PROPS grp nf || by: eventArt partyWorld propSVG worldFest
+03-wor propSVG <- prop svgDoc || by: 
+03-wor stringLights <- ST circ || by: partyWorld worldFest
+03-wor bunting <- ST nf path || by: garbaWorld
+03-wor celShadow <- nf path || by: building
+03-wor building <- CFG celShadow clamp grp path rect || by: campus worldQuad
+03-wor celBlob <- CFG circ nf uid || by: bush tree
+03-wor tree <- CFG celBlob ell grp nf pixelEdge rect || by: campus worldQuad worldSteps
+03-wor bush <- CFG celBlob ell nf || by: campus worldQuad worldSteps
+03-wor lamp <- rect || by: 
+03-wor gateParts <- col esc rect star4 || by: campus
+03-wor haloSVG <- col uid || by: eventArt garbaWorld lampLit nightSky partyWorld selfieArt worldGate worldQuad worldSteps
+03-wor discSVG <- circ || by: 
+03-wor ringsSVG <- ST || by: eventArt garbaWorld nightSky partyWorld worldGate worldQuad worldSteps
+03-wor rng <-  || by: cutCover pixelDissolve pixelEdge pixels
+03-wor pixels <- grp rect rng || by: EventCard garbaWorld nightSky partyWorld pxCloud worldGate worldQuad
+03-wor pixelEdge <- grp rad rect rng || by: foliage tree worldGate worldSteps
+03-wor pixelDissolve <- col rng || by: worldFest worldGate worldQuad worldSteps
+03-wor setDissolve <-  || by: worldFest worldGate worldQuad worldSteps
+04-ui. ASSETS <-  || by: Logo Navbar
+04-ui. BRAND_LINE <-  || by: BrandLine
+04-ui. Logo <- ASSETS || by: Footer
+04-ui. BrandLine <- BRAND_LINE || by: Footer MobileMenu worldGate worldSteps
+04-ui. Button <- esc icon || by: EventCard EventPage MobileMenu Navbar worldGate worldSteps
+04-ui. IconButton <- esc icon || by: EventCarousel mountHomepage
+04-ui. STATUS <-  || by: StatusPill
+04-ui. StatusPill <- STATUS esc icon || by: EventCard EventPage
+04-ui. GlassCard <- esc || by: worldQuad
+04-ui. Chip <- esc icon || by: worldGate
+04-ui. SectionHeader <- esc || by: worldFest worldGate worldQuad worldSteps
+04-ui. Navbar <- ASSETS Button esc icon || by: EventPage mountHomepage
+04-ui. MobileMenu <- BrandLine Button || by: 
+04-ui. EVENTS <-  || by: EventCard EventCarousel EventPage worldFest
+04-ui. ARCHIVE <-  || by: worldFest
+04-ui. partyWorld <- DANCE figure footShadow grp haloSVG nf path pixels poseObj prop puppetSVG rect ringsSVG star4 stringLights uid || by: eventArt
+04-ui. garbaWorld <- ROLE_POSES bunting ell figure haloSVG pixels rect ringsSVG || by: eventArt
+04-ui. garbaRing <-  || by: eventArt
+04-ui. eventArt <- ROLE_POSES col figure garbaRing garbaWorld haloSVG nf partyWorld prop puppetSVG rect ringsSVG star4 svgDoc uid || by: EventCard EventPage MediaCard
+04-ui. EventCard <- Button EVENTS StatusPill esc eventArt pixels || by: EventCarousel
+04-ui. EventCarousel <- EVENTS EventCard IconButton || by: worldFest
+04-ui. MEDIA <-  || by: EventPage MediaCard MediaWall
+04-ui. selfieArt <- figure haloSVG rect svgDoc || by: MediaCard
+04-ui. MediaCard <- MEDIA esc eventArt icon selfieArt || by: EventPage MediaWall worldSteps
+04-ui. MediaWall <- MEDIA MediaCard || by: 
+04-ui. Footer <- BrandLine Logo icon || by: EventPage mountHomepage
+04-ui. reactify <- ROOT_W || by: 
+04-ui. ROOT_W <-  || by: reactify
+05-sta clamp <-  || by: Timeline building lampsOn mountHomepage perform rigSolve seg stepQ worldFest worldQuad
+05-sta seg <- clamp || by: bump lampsOn revealLines worldFest worldGate worldQuad worldSteps
+05-sta lerp <-  || by: Timeline act curveAt lerpArr lerpPose mountHomepage rigSolve walkAt walkSeg worldFest worldQuad worldSteps
+05-sta ease <-  || by: worldFest worldGate worldQuad worldSteps
+05-sta eo <-  || by: revealLines worldFest worldSteps
+05-sta $l <-  || by: worldFest worldGate worldQuad worldSteps
+05-sta $all <-  || by: Puppet cardPerformers initCarousels lampsOn mountHomepage pups revealLines rustle
+05-sta setT <- nf || by: worldFest worldGate worldQuad worldSteps
+05-sta L <-  || by: worldFest worldGate worldQuad worldSteps
+05-sta svgL <-  || by: worldFest worldGate worldQuad worldSteps
+05-sta gridLines <- nf || by: worldGate worldQuad worldSteps
+05-sta typeBlock <-  || by: worldFest worldGate worldQuad worldSteps
+05-sta revealLines <- $all eo nf seg || by: worldFest worldQuad worldSteps
+05-sta abs <-  || by: worldFest worldGate worldQuad worldSteps
+05-sta blob <- col || by: worldGate worldSteps
+05-sta flip <-  || by: poseFlip walkFlip
+05-sta setFlip <-  || by: 
+05-sta stepQ <- clamp || by: worldFest
+05-sta bump <- seg || by: worldSteps
+05-sta actor <- nf || by: worldFest worldQuad worldSteps
+05-sta place <- nf || by: worldFest worldQuad worldSteps
+05-sta walkFlip <- figure flip footShadow walkPose || by: 
+05-sta poseFlip <- figure flip footShadow || by: 
+05-sta STAGE <-  || by: #184 cardPerformers cyc lifeAmp lifeBusy lifeLoop lifeOffsets lifeRest mountHomepage stepF
+05-sta cyc <- STAGE restStride || by: 
+05-sta restStride <-  || by: cyc stepF
+05-sta stepF <- STAGE restStride || by: 
+05-sta wipeFrom <- nf || by: worldQuad
+05-sta campus <- POSES building bush figure gateParts path pline rect tree uid walkPose || by: worldGate worldSteps
+05-sta foliage <- ell grp nf pixelEdge || by: worldGate
+05-sta stepsBand <- rect || by: worldSteps
+05-sta pxCloud <- pixels || by: worldFest
+05-sta lampLit <- CFG ell haloSVG nf rect || by: worldQuad worldSteps
+05-sta rustle <- $all nf || by: worldQuad worldSteps
+05-sta lampsOn <- $all clamp seg || by: worldQuad
+05-sta nightSky <- haloSVG pixels rect ringsSVG || by: worldFest worldQuad
+05-zpe PUP_HEADS <-  || by: puppetSVG
+05-zpe puppetSVG <- CAST2 CFG PUP_HEADS col nf rigOrder rigViewParts || by: eventArt partyWorld walkerSVG worldFest worldGate worldQuad worldSteps
+05-zpe Puppet <- $all CAST2 hashStr || by: #183 #184 #185 cardPerformers pups
+05-zpe nearestHead <-  || by: #185
+05-zpe hashStr <-  || by: Puppet
+05-zpe setAttrC <-  || by: #185
+05-zpe setDispC <-  || by: #185
+05-zpe #183 <- Puppet nf || by: 
+05-zpe #184 <- Puppet STAGE lifeOffsets || by: 
+05-zpe #185 <- Puppet face2 holdMarkup nearestHead nf rigOrder rigSolve rigXf setAttrC setDispC shadowMarkup || by: 
+05-zpe pups <- $all Puppet || by: perform walkerAt worldFest
+05-zpe EASES <- cruiseE || by: act cardPerformers curveAt lifeAmp lifeOffsets walkSeg worldFest
+05-zpe cruiseE <-  || by: EASES
+05-zpe cl01 <-  || by: act lerpPose lifeAmp walkSeg
+05-zpe poseObj <- POSES2 || by: act actKey cardPose lerpPose mirrorPose partyWorld walkSeg
+05-zpe lookOf <- VIEW_YAW || by: act lerpPose lifeOffsets
+05-zpe lerpArr <- lerp || by: lerpPose
+05-zpe lerpPose <- cl01 lerp lerpArr lookOf poseObj || by: act cardPerformers walkSeg
+05-zpe withP <-  || by: act actKey cardPerformers lifeOffsets mirrorPose perform
+05-zpe resolveTrack <-  || by: act
+05-zpe standFor <-  || by: act actKey walkSeg
+05-zpe walkSeg <- EASES backWalkAt cl01 curveAt frontWalkAt lerp lerpPose poseObj standFor walkAt walkCycle || by: act
+05-zpe curveAt <- EASES lerp || by: walkSeg
+05-zpe act <- EASES actKey cl01 lerp lerpPose lookOf poseObj resolveTrack standFor walkSeg withP || by: perform
+05-zpe actKey <- poseObj standFor withP || by: act
+05-zpe perform <- act clamp pups withP || by: worldFest worldGate worldQuad worldSteps
+05-zpe walkerSVG <- puppetSVG || by: worldFest worldGate worldQuad
+05-zpe walkerAt <- backWalkAt pups walkAt walkCycle || by: worldFest worldGate worldQuad
+05-zpe LIFE <-  || by: lifeAmp lifeBusy lifeOffsets lifeRest
+05-zpe bumpT <-  || by: lifeOffsets
+05-zpe lifeAmp <- EASES LIFE STAGE cl01 || by: lifeBusy lifeOffsets
+05-zpe lifeRest <- LIFE STAGE || by: mountHomepage
+05-zpe lifeBusy <- LIFE STAGE lifeAmp || by: mountHomepage
+05-zpe lifeOffsets <- EASES LIFE STAGE bumpT lifeAmp lookOf withP || by: #184 cardPerformers lifeLoop
+05-zpe lifeLoop <- STAGE lifeOffsets || by: mountHomepage
+05-zpe DANCE <-  || by: partyWorld
+05-zpe mirrorPose <- poseObj withP || by: cardPose
+05-zpe cardPose <- mirrorPose poseObj || by: cardPerformers
+05-zpe cardPerformers <- $all EASES Puppet STAGE cardPose lerpPose lifeOffsets withP || by: worldFest
+05-zpe #215 <- POSES2 || by: 
+06-wor WORLD_LEN <-  || by: worldFest worldGate worldQuad worldSteps
+06-wor worldGate <- $l BrandLine Button Chip L SectionHeader WORLD_LEN abs blob campus ease foliage gridLines haloSVG icon perform pixelDissolve pixelEdge pixels puppetSVG ringsSVG seg setDissolve setT star4 svgL typeBlock walkerAt walkerSVG || by: SCENES
+06-wor worldQuad <- $l GlassCard L ST SectionHeader WORLD_LEN abs actor building bush clamp ease gridLines haloSVG lampLit lampsOn lerp nf nightSky perform pixelDissolve pixels place pline puppetSVG rect revealLines ringsSVG rustle seg setDissolve setT svgL tree typeBlock walkerAt walkerSVG wipeFrom || by: SCENES
+06-wor worldFest <- $l ARCHIVE EASES EVENTS EventCarousel L ST SectionHeader WORLD_LEN abs actor cardPerformers clamp dandiyaStick ease eo grp lerp nf nightSky path perform pixelDissolve place pline prop puppetSVG pups pxCloud rect revealLines seg setDissolve setT star4 stepQ stringLights svgL typeBlock walkCycle walkerAt walkerSVG || by: SCENES
+06-wor worldSteps <- $l BrandLine Button L MediaCard ST SectionHeader WORLD_LEN abs actor blob bump bush campus ease eo esc gridLines haloSVG lampLit lerp nf packDown perform pixelDissolve pixelEdge place puppetSVG rect revealLines ringsSVG rustle seg setDissolve setT star4 stepsBand svgL tree typeBlock || by: SCENES
+07-pag SCENES <- worldFest worldGate worldQuad worldSteps || by: mountHomepage mountSceneCard sceneDOM
+07-pag STORY <-  || by: mountHomepage
+07-pag WORLD_NAMES <-  || by: mountSceneCard
+07-pag BEATS <-  || by: mountSceneCard
+07-pag MOTION <-  || by: mountScene mountSceneCard
+07-pag sceneDOM <- SCENES || by: mountScene
+07-pag mountScene <- MOTION initCarousels sceneDOM || by: mountSceneCard
+07-pag mountSceneCard <- BEATS MOTION SCENES STOPS WORLD_NAMES mountScene nf || by: 
+07-pag initCarousels <- $all nf || by: mountHomepage mountScene
+07-pag EVENT_DETAIL <-  || by: EventPage
+07-pag EventPage <- Button EVENTS EVENT_DETAIL Footer MEDIA MediaCard Navbar StatusPill esc eventArt icon || by: 
+08-dir CHAPTERS <-  || by: mountHomepage
+08-dir STOPS <-  || by: chapterStop mountHomepage mountSceneCard stopIndex
+08-dir TRANSITIONS <-  || by: mountHomepage transitionSegs
+08-dir EASE <-  || by: Timeline mountHomepage
+08-dir INPUT <-  || by: mountHomepage transitionSegs
+08-dir ANCHORS <-  || by: mountHomepage
+08-dir stopIndex <- STOPS || by: mountHomepage
+08-dir chapterStop <- STOPS || by: mountHomepage
+08-dir transitionSegs <- INPUT TRANSITIONS || by: mountHomepage
+08-dir Timeline <- EASE clamp lerp || by: mountHomepage
+08-dir cutCover <- rng || by: mountHomepage
+08-dir mountHomepage <- $all ANCHORS CHAPTERS EASE Footer INPUT IconButton Navbar SCENES STAGE STOPS STORY TRANSITIONS Timeline chapterStop clamp cutCover esc icon initCarousels lerp lifeBusy lifeLoop lifeRest nf stopIndex transitionSegs || by: 

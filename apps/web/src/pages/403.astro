@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { siteContent } from '../lib/content';
+await siteContent();
+---
+
+<BaseLayout title="Access unavailable · Rubaru" noindex>
+  <Navigation />
+  <main id="main" class="site-content" tabindex="-1">
+    <p class="meta rb-eyebrow">403</p>
+    <h1 class="display-lg">
+      NOT
+      <br />
+      AVAILABLE.
+    </h1>
+    <p class="body-lg">This page is unavailable.</p>
+    <a class="rb-btn rb-btn--primary" href="/">
+      Back to Rubaru
+    </a>
+  </main>
+  <SiteFooter />
+</BaseLayout>

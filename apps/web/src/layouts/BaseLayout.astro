@@ -1,0 +1,84 @@
+---
+import '@rubaru/tokens/fonts.css';
+import '@rubaru/tokens/tokens.css';
+import '@rubaru/ui/styles/base.css';
+import '@rubaru/ui/styles/components.css';
+import '@rubaru/ui/styles/event-page.css';
+import '@rubaru/stage/styles/stage.css';
+import '../styles/site.css';
+import '../styles/life.css';
+import '../styles/community.css';
+import SiteMenu from '../components/SiteMenu.astro';
+import { assets, brandContent } from '../lib/content';
+import { setContent } from '@rubaru/ui';
+setContent(brandContent);
+interface Props {
+  title?: string;
+  description?: string;
+  home?: boolean;
+  noindex?: boolean;
+}
+const {
+  title = 'Rubaru · IIIT Kalyani',
+  description = 'Connect. Explore. Belong. Rubaru is an unofficial, student-led community of IIIT Kalyani.',
+  home = false,
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site || Astro.url.origin);
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Make the native navigation opt-in available before external styles load. -->
+    <style is:inline>
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(assets.badge, canonical)} />
+    <meta name="theme-color" content="#173b2b" />
+    <link rel="icon" type="image/png" href={assets.badgeSm} />
+    <link
+      rel="preload"
+      href="/fonts/InstrumentSans-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/InstrumentSans-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <slot name="head" />
+  </head>
+  <body id="top" class:list={{ 'story-page': home }}>
+    <a class="rb-skip" href="#main">
+      Skip to content
+    </a>
+    <slot />
+    {home && <SiteMenu home />}
+    <script>
+      import { initLife } from '../lib/life';
+      initLife();
+    </script>
+  </body>
+</html>

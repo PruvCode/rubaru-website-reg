@@ -1,0 +1,89 @@
+{
+  "measuredAt": "2026-10-09T18:14:21.666Z",
+  "browser": {
+    "startTime": "2026-10-09T17:52:53.569Z",
+    "duration": 1227576.062,
+    "expected": 81,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "unitTests": 36,
+  "directorTests": 34,
+  "routeViewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "productionRoutes": 14,
+  "visual": {
+    "parity-d": {
+      "count": 13,
+      "maxDiffPercent": 0.26666666666666666
+    },
+    "parity-m": {
+      "count": 13,
+      "maxDiffPercent": 0.9691335520719407
+    },
+    "frames-d": {
+      "count": 60,
+      "maxDiffPercent": 0.2736111111111111
+    },
+    "frames-m": {
+      "count": 60,
+      "maxDiffPercent": 1.0432616356786975
+    }
+  },
+  "size": [
+    {
+      "route": "/",
+      "bytes": 79212,
+      "limit": 129,
+      "files": [
+        "_astro\\index.astro_astro_type_script_index_0_lang.CWQ34c4x.js"
+      ]
+    },
+    {
+      "route": "events/freshers-party",
+      "bytes": 271,
+      "limit": 4,
+      "files": []
+    },
+    {
+      "route": "events/freshers-party/register",
+      "bytes": 22942,
+      "limit": 29,
+      "files": [
+        "_astro\\RegistrationForm.Cz82FQ6B.js",
+        "_astro\\hooks.module.B6Bl1fq7.js",
+        "_astro\\preact.module.BTqC4RwC.js",
+        "_astro\\jsxRuntime.module.Bsp6DgzF.js",
+        "_astro\\client.CXiNWrVC.js",
+        "_astro\\signals.module.Bz9jUdgZ.js"
+      ]
+    },
+    {
+      "route": "payment/status",
+      "bytes": 20633,
+      "limit": 29,
+      "files": [
+        "_astro\\PaymentStatus.qAfDbm0l.js",
+        "_astro\\hooks.module.B6Bl1fq7.js",
+        "_astro\\preact.module.BTqC4RwC.js",
+        "_astro\\jsxRuntime.module.Bsp6DgzF.js",
+        "_astro\\client.CXiNWrVC.js",
+        "_astro\\signals.module.Bz9jUdgZ.js"
+      ]
+    }
+  ],
+  "caveats": [
+    "Remote CI has not run: no Git remote supplied",
+    "Live Razorpay checkout/backend unverified",
+    "3x software-rendered frame timing misses architecture targets"
+  ]
+}

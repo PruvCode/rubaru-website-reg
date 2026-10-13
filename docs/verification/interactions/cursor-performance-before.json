@@ -1,0 +1,23 @@
+{
+  "method": "One 120-native-pointer-event sweep on /events/ per case, CDP 3x CPU throttle. Baseline suppresses the pointer adapter at capture phase; existing native hover/CSS still run. Not a physical-device FPS result.",
+  "results": [
+    {
+      "enabled": false,
+      "cpuThrottle": 3,
+      "nativePointerEvents": 120,
+      "scriptMs": 7.71,
+      "styleMs": 265.853,
+      "layoutMs": 59.07599999999999,
+      "taskMs": 1542.5500000000002
+    },
+    {
+      "enabled": true,
+      "cpuThrottle": 3,
+      "nativePointerEvents": 120,
+      "scriptMs": 110.861,
+      "styleMs": 9317.266,
+      "layoutMs": 97.13,
+      "taskMs": 12935.259
+    }
+  ]
+}

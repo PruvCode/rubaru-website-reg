@@ -1,0 +1,101 @@
+---
+import type { Event, RealMediaContent } from '@rubaru/contracts';
+interface Props {
+  items: RealMediaContent[];
+  events: Event[];
+  strip?: boolean;
+}
+import RealMediaCard from './RealMediaCard.astro';
+import MediaEmpty from './MediaEmpty.astro';
+import { jsonScript } from '../lib/content';
+import { mediaItem } from '../lib/media';
+import { Chip } from '@rubaru/ui';
+const { items, events, strip = false } = Astro.props;
+const data = items.map((m) => ({
+  ...mediaItem(m),
+  eventTitle: events.find((e) => e.slug === m.event)?.title || m.event,
+}));
+const filters = events.filter((e) => items.some((m) => m.event === e.slug));
+---
+
+<div data-media-gallery>
+  {!strip && (
+    <nav class="media-filters" aria-label="Filter media">
+      <a href="/media/" data-filter="" aria-current="page" set:html={Chip({ label: 'All' })} />
+      {filters.map((e) => (
+        <a
+          href={'/media/?event=' + e.slug}
+          data-filter={e.slug}
+          set:html={Chip({ label: e.title })}
+        />
+      ))}
+    </nav>
+  )}
+  <div class="media-filter-context">
+    <p class="body-sm rb-body" data-filter-label hidden></p>
+  </div>
+  {items.length > 0 ? (
+    <div class:list={{ 'real-media-wall': !strip, 'rb-evp-strip': strip }}>
+      {items.map((item, i) => (
+        <RealMediaCard
+          item={item}
+          eventTitle={events.find((e) => e.slug === item.event)?.title}
+          index={i}
+        />
+      ))}
+    </div>
+  ) : (
+    <MediaEmpty />
+  )}
+  <p class="rb-notice" data-filter-empty hidden>
+    Photos for this event are coming soon.
+  </p>
+  {
+    <Fragment>
+      <dialog
+        class="media-dialog rb-lightbox"
+        aria-labelledby="media-dialog-title"
+        data-theme="light"
+      >
+        <h2 class="rb-sr" id="media-dialog-title">
+          Media
+        </h2>
+        <figure class="rb-lb-card">
+          <div class="media-view rb-lb-img" data-view></div>
+          <figcaption>
+            <div class="rb-lb-caption">
+              <p class="body-sm" data-caption></p>
+              <span class="meta" data-count></span>
+            </div>
+            <div class="rb-lb-controls">
+              <button class="rb-iconbtn" data-prev aria-label="Previous photo">
+                ←
+              </button>
+              <button class="rb-iconbtn rb-iconbtn--solid" data-next aria-label="Next photo">
+                →
+              </button>
+              <button class="rb-iconbtn" data-close aria-label="Close media">
+                ×
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+      </dialog>
+      <script is:inline type="application/json" data-media-items set:html={jsonScript(data)} />
+    </Fragment>
+  }
+  <script
+    is:inline
+    type="application/json"
+    data-media-events
+    set:html={jsonScript(events.map((e) => ({ slug: e.slug, title: e.title })))}
+  />
+</div>
+<script>
+  import { mountMedia } from '../lib/media-gallery';
+  import { loadPublishedMedia } from '../lib/published-media';
+  document.querySelectorAll<HTMLElement>('[data-media-gallery]').forEach((root) => {
+    if (__RUBARU_FIXTURES__) mountMedia(root);
+    else void loadPublishedMedia(root).then(() => mountMedia(root));
+  });
+</script>

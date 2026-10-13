@@ -1,0 +1,48 @@
+{
+  "name": "rubaru-web",
+  "private": true,
+  "type": "module",
+  "description": "Rubaru, an unofficial community of IIIT Kalyani: website, animated story stage and the MAITRI Google Forms registration (offline payments).",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm tokens && pnpm --filter @rubaru/web dev",
+    "build": "pnpm tokens && pnpm --filter @rubaru/web build && pnpm check:publication",
+    "preview": "pnpm --filter @rubaru/web preview",
+    "tokens": "node packages/tokens/scripts/build.mjs",
+    "typecheck": "tsc -p packages/art && tsc -p packages/ui && tsc -p packages/contracts && tsc -p packages/tokens && tsc -p packages/stage && pnpm --filter @rubaru/web check && tsc -p apps/worker",
+    "lint": "biome check . && prettier --check \"apps/web/src/**/*.astro\"",
+    "format": "biome format --write . && prettier --write \"apps/web/src/**/*.astro\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "perf": "node scripts/perf.mjs",
+    "size": "node scripts/size.mjs && size-limit",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm size && pnpm e2e",
+    "build:fixtures": "pnpm tokens && node scripts/build-fixtures.mjs",
+    "check:publication": "node scripts/check-publication.mjs",
+    "verify:fast": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm size",
+    "check:worker": "node scripts/check-worker.mjs",
+    "deploy:preview": "pnpm build && pnpm --filter @rubaru/worker deploy:preview"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@size-limit/file": "14.2.0",
+    "@types/node": "24.13.3",
+    "happy-dom": "20.14.5",
+    "prettier": "3.8.1",
+    "prettier-plugin-astro": "1.1.0",
+    "size-limit": "14.2.0",
+    "typescript": "6.0.3",
+    "vitest": "4.0.3",
+    "@playwright/test": "1.64.0",
+    "@axe-core/playwright": "4.13.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "sharp": "0.35.5"
+    }
+  }
+}

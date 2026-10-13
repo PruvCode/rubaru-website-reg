@@ -1,0 +1,16 @@
+---
+import MediaGallery from './MediaGallery.astro';
+---
+
+<template id="featured-media-template">
+  <section class="featured-media" aria-labelledby="featured-media-title">
+    <p class="meta rb-eyebrow">Curated by Rubaru</p>
+    <h2 class="heading-lg" id="featured-media-title">
+      The stories we keep.
+    </h2>
+    <MediaGallery items={[]} events={[]} strip />
+    <a class="rb-btn rb-btn--outline" href="/media/">
+      See all media →
+    </a>
+  </section>
+</template>

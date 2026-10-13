@@ -1,0 +1,13 @@
+{
+  "title": "IMPERIUM — The Esports Tournament",
+  "category": "Esports tournament",
+  "lines": ["IMPERIUM"],
+  "status": "ended",
+  "date": "",
+  "art": "esports",
+  "blurb": "IMPERIUM — the RUBARU esports tournament.",
+  "registration": {
+    "type": "none"
+  },
+  "order": 3
+}

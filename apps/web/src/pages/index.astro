@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedMedia from '../components/FeaturedMedia.astro';
+import { siteContent, jsonScript } from '../lib/content';
+import { SCENES, STORY } from '@rubaru/stage';
+import { homeShell, FIT_SCRIPT } from '@rubaru/stage/shell';
+import { WORLD_THEME } from '../../../../packages/stage/src/worlds/lengths';
+const content = await siteContent();
+const shell = (mode: 'd' | 'm') =>
+  homeShell({
+    mode,
+    first: 0,
+    worlds: STORY.map((n, i) => ({
+      name: n,
+      theme: WORLD_THEME[n],
+      html: i === 0 ? SCENES[n as keyof typeof SCENES](mode === 'm').html : null,
+    })),
+  });
+---
+
+<BaseLayout home>
+  <script slot="head" is:inline set:html={FIT_SCRIPT} />
+  <main id="main" tabindex="-1">
+    <h1 class="sr-only">
+      Rubaru, an unofficial community of IIIT Kalyani: Connect. Explore. Belong.
+    </h1>
+    <div id="home" data-rb-home>
+      <div data-rb-ssr="d" set:html={shell('d')} />
+      <div data-rb-ssr="m" set:html={shell('m')} />
+    </div>
+    <div class="story-outline" data-story-fallback>
+      <p class="heading-lg">Connect. Explore. Belong.</p>
+      <p>
+        New here? Enter campus. Meet new people. A senior breaks the ice. Connect, explore events,
+        belong, and make memories. You came as strangers. You leave with stories.
+      </p>
+      <a href="/events/">Explore events</a> · <a href="/media/">View media</a>
+      <section>
+        <h2 class="heading-sm">CONNECT.</h2>
+        <p class="body">
+          Meet people. Ask questions. Find your circle. College feels different once you know
+          someone.
+        </p>
+      </section>
+      <section>
+        <h2 class="heading-sm">What's happening?</h2>
+        <p class="body">
+          Find the current{' '}
+          <a href="/events/freshers-party/">
+            RUBARU: MAITRI schedule, activities, ticket prices and entry information
+          </a>
+          .
+        </p>
+      </section>
+      <section>
+        <h2 class="heading-sm">Belong</h2>
+        <p class="body">
+          Rubaru is a way in to every circle on campus. You came as strangers. You leave with
+          stories.
+        </p>
+        <a
+          href="https://www.instagram.com/rubaru_iiitkalyani/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Follow Rubaru on Instagram ↗
+        </a>
+      </section>
+    </div>
+  </main>
+  <FeaturedMedia />
+  <script is:inline type="application/json" id="rb-content" set:html={jsonScript(content)} />
+  <script>
+    import { setContent } from '@rubaru/ui';
+    import { mountHomepage } from '@rubaru/stage';
+    import { mountFeatured } from '../lib/featured-media';
+    import { ANCHORS } from '../../../../packages/stage/src/director/stops';
+    const el = document.getElementById('home');
+    const content = document.getElementById('rb-content');
+    if (el && content) {
+      setContent(JSON.parse(content.textContent || '{}'));
+      const hash = location.hash.slice(1);
+      const fallback = () => {
+        document.documentElement.removeAttribute('data-story-ready');
+        document.documentElement.removeAttribute('data-rb-deep');
+        document.documentElement.setAttribute('data-story-failed', '');
+        (el as HTMLElement & { __rubaru?: { destroy(): void } }).__rubaru?.destroy();
+      };
+      window.addEventListener('error', fallback, { once: true });
+      try {
+        mountHomepage(el, {
+          start: ANCHORS[hash as keyof typeof ANCHORS] || hash,
+          quality: new URLSearchParams(location.search).get('quality'),
+        });
+        document.documentElement.setAttribute('data-story-ready', '');
+        if (!__RUBARU_FIXTURES__) void mountFeatured(el);
+      } catch {
+        fallback();
+      }
+    }
+  </script>
+</BaseLayout>

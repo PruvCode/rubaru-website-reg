@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { EventCard } from '@rubaru/ui';
+import { siteContent } from '../../lib/content';
+const { events } = await siteContent();
+---
+
+<BaseLayout title="Events · Rubaru">
+  <Navigation active="Events" />
+  <main id="main" class="site-content" tabindex="-1">
+    <p class="meta rb-eyebrow">Connect · Explore · Belong</p>
+    <h1 class="display-lg">
+      WHAT'S
+      <br />
+      HAPPENING?
+    </h1>
+    <div class="event-grid">
+      {events.map((event, i) => (
+        <Fragment set:html={EventCard({ event, index: String(i + 1).padStart(2, '0') })} />
+      ))}
+    </div>
+    <a class="rb-btn rb-btn--outline" href="/events/archive/">
+      Archive →
+    </a>
+  </main>
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,13 @@
+{
+  "name": "@rubaru/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p .",
+    "dev": "wrangler dev",
+    "deploy:preview": "node ../../scripts/check-worker.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.149.0"
+  }
+}

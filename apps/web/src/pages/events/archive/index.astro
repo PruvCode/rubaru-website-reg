@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navigation from '../../../components/Navigation.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { EventCard, SectionHeader } from '@rubaru/ui';
+import { siteContent } from '../../../lib/content';
+const { archive } = await siteContent();
+// Confirmed ISO timestamps sort newest first; incomplete dates keep the curated order.
+archive.sort((a, b) =>
+  a.startsAt && b.startsAt
+    ? Date.parse(b.startsAt) - Date.parse(a.startsAt)
+    : (a.order || 0) - (b.order || 0),
+);
+---
+
+<BaseLayout title="Event archive · Rubaru">
+  <Navigation active="Events" />
+  <main id="main" class="site-content archive-page" tabindex="-1">
+    <Fragment set:html={SectionHeader({ index: '01', label: 'The archive', total: '01' })} />
+    <h1 class="display-lg">
+      THE
+      <br />
+      STORIES STAY.
+    </h1>
+    {archive.length ? (
+      <div class="event-grid">
+        {archive.map((e, i) => (
+          <Fragment
+            set:html={EventCard({
+              event: {
+                ...e,
+                status: 'memories',
+                cta: 'View memories',
+                href: '/events/' + e.slug + '/',
+              },
+              index: String(i + 1).padStart(2, '0'),
+            })}
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="body-lg rb-notice">The archive is coming soon.</p>
+    )}
+  </main>
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,6 @@
+# Biome/Prettier require LF; keep it on every OS (Windows checkouts included).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.mp4 binary

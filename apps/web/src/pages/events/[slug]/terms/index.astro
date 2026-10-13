@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Navigation from '../../../../components/Navigation.astro';
+import SiteFooter from '../../../../components/SiteFooter.astro';
+import { siteContent } from '../../../../lib/content';
+export async function getStaticPaths() {
+  const { all } = await siteContent();
+  return all
+    .filter((e) => e.terms)
+    .map((event) => ({ params: { slug: event.slug }, props: { event } }));
+}
+const { event } = Astro.props;
+const terms = event.terms!;
+---
+
+<BaseLayout title={'Terms & Conditions · ' + event.title + ' · Rubaru'}>
+  <Navigation active="Events" />
+  <main id="main" class="site-content" tabindex="-1">
+    <div class="payment-page">
+      <a class="meta" href={'/events/' + event.slug + '/'}>
+        Back to {event.title}
+      </a>
+      <h1 class="display-md">{terms.title}</h1>
+      <p class="body-sm rb-body">Version {terms.version}</p>
+      <p class="body-sm">
+        <a href="/contact/">Contact &amp; payment support</a> ·{' '}
+        <a href="/privacy-policy/">Privacy Policy</a> · <a href="/disclaimer/">Disclaimer</a>
+      </p>
+      {terms.sections.map((s) => (
+        <section>
+          <h2 class="heading-sm">{s.heading}</h2>
+          <p class="body rb-body">{s.body}</p>
+        </section>
+      ))}
+      {terms.footer && (
+        <p class="body rb-body">
+          <em>{terms.footer}</em>
+        </p>
+      )}
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

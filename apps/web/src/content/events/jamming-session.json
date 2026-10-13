@@ -1,0 +1,14 @@
+{
+  "title": "Jamming Session",
+  "category": "Previous event",
+  "lines": ["Jamming", "Session"],
+  "status": "ended",
+  "date": "",
+  "art": "jam",
+  "blurb": "Singing, guitar, music, stand-up comedy, dance and open performances.",
+  "activities": ["Singing", "Guitar and music", "Stand-up comedy", "Dance", "Open performances"],
+  "registration": {
+    "type": "none"
+  },
+  "order": 4
+}

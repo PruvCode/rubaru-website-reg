@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import site from '../../../../../config/site.json';
+import { eventArt } from '@rubaru/art';
+---
+
+<BaseLayout title="Join Rubaru · Rubaru" description={site.description}>
+  <Navigation />
+  <main id="main" class="site-content community-page" tabindex="-1">
+    <header class="community-header">
+      <div>
+        <p class="meta rb-eyebrow">Rubaru · IIIT Kalyani · Since 2026</p>
+        <h1 class="display-lg">
+          APPLICATIONS
+          <br />
+          OPENING SOON.
+        </h1>
+      </div>
+      <div
+        class="rb-evp-art community-art"
+        aria-hidden="true"
+        set:html={eventArt('connect', 480, 460, {})}
+      />
+    </header>
+    <div class="community-copy">
+      <p class="body-lg">
+        Help plan and execute events, manage operations, and grow the Rubaru community.
+      </p>
+      <p class="body rb-body">
+        Organizing-team applications will open when recruitment officially begins.
+      </p>
+      <p class="meta">Applications are not open yet.</p>
+      <a class="rb-btn rb-btn--outline" href="/about/">
+        About Rubaru →
+      </a>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "story-1",
+    "title": "Week one",
+    "meta": "The laugh",
+    "kind": "connect",
+    "ratio": "4/5",
+    "r": 0
+  },
+  {
+    "id": "story-2",
+    "title": "Freshers Party",
+    "meta": "",
+    "kind": "party",
+    "ratio": "4/5",
+    "r": 0
+  },
+  {
+    "id": "story-3",
+    "title": "The circle",
+    "meta": "The circle",
+    "kind": "garba",
+    "ratio": "4/5",
+    "r": 0
+  },
+  {
+    "id": "story-4",
+    "title": "The gang",
+    "meta": "Arm round",
+    "kind": "gang",
+    "ratio": "4/5",
+    "r": 0
+  }
+]

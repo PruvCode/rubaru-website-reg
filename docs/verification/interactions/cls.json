@@ -1,0 +1,168 @@
+[
+  {
+    "file": "media-1440-%2Fevents%2Farchive%2F.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "media-1440-%2Fevents%2Fesports%2F.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "media-1440-%2Fevents%2Fjamming-session%2F.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "media-1440-%2Fmedia%2F%3Fevent%3Djamming-session.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "media-1440-%2Fmedia%2F.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "media-390-%2Fevents%2Farchive%2F.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "media-390-%2Fevents%2Fesports%2F.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "media-390-%2Fevents%2Fjamming-session%2F.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "media-390-%2Fmedia%2F%3Fevent%3Djamming-session.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "media-390-%2Fmedia%2F.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-closed-1440.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-closed-390.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-confirmed-1440.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-confirmed-390.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-details-1440.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-details-390.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-dismissed-1440.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-dismissed-390.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-expired-1440.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-expired-390.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-failed-1440.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-failed-390.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-fee-1440.json",
+    "score": 0.007691898148148149,
+    "shifts": [
+      {
+        "value": 0.007691898148148149,
+        "time": 176.5,
+        "sources": [
+          "<form class=\"rb-form\" novalidate=\"\"><div class=\"rb-field\"><label for=\"field-name\">Full name *</label><input id=\"field-name\" name=\"name\" required=\"\" autocomplete"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "payment-fee-390.json",
+    "score": 0.01625749646234361,
+    "shifts": [
+      {
+        "value": 0.01625749646234361,
+        "time": 112.7999999821186,
+        "sources": [
+          "<form class=\"rb-form\" novalidate=\"\"><div class=\"rb-field\"><label for=\"field-name\">Full name *</label><input id=\"field-name\" name=\"name\" required=\"\" autocomplete"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "payment-free-1440.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-free-390.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-review-1440.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-review-390.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-waiting-1440.json",
+    "score": 0,
+    "shifts": []
+  },
+  {
+    "file": "payment-waiting-390.json",
+    "score": 0,
+    "shifts": []
+  }
+]

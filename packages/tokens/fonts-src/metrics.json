@@ -1,0 +1,16 @@
+{
+  "sans": {
+    "local": "Arial",
+    "sizeAdjust": 102.54,
+    "ascent": 94.6,
+    "descent": 24.38,
+    "lineGap": 0.0
+  },
+  "serif": {
+    "local": "Times New Roman",
+    "sizeAdjust": 84.29,
+    "ascent": 117.45,
+    "descent": 36.78,
+    "lineGap": 0.0
+  }
+}

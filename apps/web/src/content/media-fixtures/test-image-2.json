@@ -1,0 +1,9 @@
+{
+  "id": "test-image-2",
+  "event": "jamming-session",
+  "kind": "photo",
+  "src": "src/assets/media/jamming-session/test-image-2.png",
+  "alt": "Test image 2 — not event photography",
+  "caption": "Test fixture only",
+  "ratio": "16/10"
+}

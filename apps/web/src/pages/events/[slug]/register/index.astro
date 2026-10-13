@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Navigation from '../../../../components/Navigation.astro';
+import SiteFooter from '../../../../components/SiteFooter.astro';
+import PaymentCharacters from '../../../../components/PaymentCharacters.astro';
+import MaitriRegistration, { type YearOption } from '../../../../components/MaitriRegistration';
+import { siteContent } from '../../../../lib/content';
+export async function getStaticPaths() {
+  const { all } = await siteContent();
+  return all
+    .filter((e) => e.registration.type === 'website')
+    .map((event) => ({ params: { slug: event.slug }, props: { event } }));
+}
+const { event } = Astro.props;
+if (event.registration.type !== 'website') throw new Error('Not a website registration');
+const { years: yearList, endpoint, googleClientId } = event.registration;
+// Prices and capacities come from the public ticket list, in the same order as the years.
+const years: YearOption[] = yearList.map((f, i) => {
+  const t = event.tickets?.[i];
+  if (!t?.early || !t.allocation || !t.capacity)
+    throw new Error(event.slug + ': tickets[' + i + '] needs early, allocation and capacity');
+  return {
+    year: f.year,
+    label: f.label,
+    numbers: f.numbers,
+    early: { price: t.early / 100, capacity: t.allocation },
+    regular: { price: t.regular / 100, capacity: t.capacity - t.allocation },
+  };
+});
+---
+
+<BaseLayout title={'Register · ' + event.title + ' · Rubaru'} noindex>
+  <Navigation active="Events" />
+  <main id="main" class="site-content" tabindex="-1">
+    <div class="payment-page maitri-page">
+      <a class="meta" href={'/events/' + event.slug + '/'}>
+        Back to {event.title}
+      </a>
+      <h1 class="display-md">REGISTER.</h1>
+      <div class="maitri-intro">
+        <div>
+          <p class="body-lg">{event.title}</p>
+          <p class="body-sm">
+            {[event.date, event.venue].filter(Boolean).join(' · ')}
+            {event.deadline && <> · Registration closes {event.deadline}</>}
+          </p>
+          <p class="body-sm">
+            Choose your academic year, sign in with your @iiitkalyani.ac.in Google account and fill
+            in the form on this page. Read the{' '}
+            <a href={'/events/' + event.slug + '/terms/'}>Terms &amp; Conditions</a>
+            and the <a href="/privacy-policy/">Privacy Policy</a> first.
+          </p>
+        </div>
+        <div class="maitri-cast" aria-hidden="true">
+          <PaymentCharacters only="details" />
+        </div>
+      </div>
+      <MaitriRegistration
+        years={years}
+        endpoint={endpoint}
+        googleClientId={googleClientId}
+        termsHref={'/events/' + event.slug + '/terms/'}
+        client:load
+      />
+      <section class="maitri-how" aria-labelledby="maitri-how">
+        <h2 class="heading-sm" id="maitri-how">
+          How registration works
+        </h2>
+        <ol class="body-sm">
+          <li>
+            Fill in the form for your year on this page. You will see your registration ID as soon
+            as your request is saved.
+          </li>
+          <li>The organisers verify your eligibility.</li>
+          <li>
+            Pay offline to an authorised organiser through the official event channels. Never share
+            OTPs, UPI PINs or passwords.
+          </li>
+          <li>
+            An organiser confirms your payment and allocates your pass. Only then is it counted as
+            sold. Submission alone does not guarantee availability.
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

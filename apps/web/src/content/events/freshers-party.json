@@ -1,0 +1,138 @@
+{
+  "title": "RUBARU: MAITRI",
+  "category": "Freshers Party",
+  "lines": ["RUBARU:", "MAITRI"],
+  "status": "open",
+  "art": "party",
+  "date": "Sunday, 25 October 2026",
+  "time": "12:00 PM–8:00 PM IST",
+  "venue": "UTSAV BANQUET HALL",
+  "startsAt": "2026-10-25T12:00:00+05:30",
+  "endsAt": "2026-10-25T20:00:00+05:30",
+  "deadline": "Friday, 23 October 2026 · 11:59 PM IST",
+  "blurb": "A new chapter. New friendships. One unforgettable celebration. RUBARU brings freshers together for MAITRI — a day of connections, music, memories and experiences.",
+  "about": [
+    "Maitri (मैत्री): the attitude of friendliness, goodwill, and warmth extended to others—even before a formal friendship exists.",
+    "More than just a fresher’s party, MAITRI is a warm welcome to a new chapter — where strangers become friends, moments turn into stories, and every individual becomes a part of something bigger."
+  ],
+  "venueMap": "https://maps.app.goo.gl/3KdE3whiuAV9pJeb8?g_st=iw",
+  "activities": [
+    "Music: melodies that set the mood and bring everyone together",
+    "Dance: feel the rhythm and celebrate every beat",
+    "Games & challenges to break the ice",
+    "DJ showcase",
+    "The MAITRI celebration: a grand welcome filled with friendship and joy"
+  ],
+  "inclusions": [
+    "Event entry",
+    "Unlimited buffet",
+    "Welcome mocktails",
+    "DJ showcase, music and dance"
+  ],
+  "eligibility": "Strictly for first-year (registration numbers 1613–1852) and second-year (1401–1612) students. Register through the form for your year with your @iiitkalyani.ac.in Google account.",
+  "entry": [
+    "Check-in starts at 12:00 PM.",
+    "Bring a valid college ID card and your registration confirmation. Both are mandatory.",
+    "Dress code: Your Style, Your Rules.",
+    "Mixed buffet with separate vegetarian and non-vegetarian sections."
+  ],
+  "rules": [
+    "Entry is restricted to registered first-year and second-year students.",
+    "Respect everyone. Harassment, bullying and ragging are prohibited.",
+    "Follow venue safety instructions and organisers’ directions.",
+    "Smoking, alcohol and other intoxicating substances are prohibited."
+  ],
+  "cta": "Register now",
+  "disclaimer": "RUBARU: MAITRI is an independently organized, student-led event. It is not an official event of, affiliated with, sponsored by, or endorsed by IIIT Kalyani.",
+  "dressCode": "Your Style, Your Rules",
+  "terms": {
+    "version": "maitri-2026-v3",
+    "title": "MAITRI BY RUBARU — TERMS & CONDITIONS",
+    "sections": [
+      {
+        "heading": "1. Unofficial Event",
+        "body": "RUBARU: MAITRI is an independently organized, student-led event. It is not an official event of, affiliated with, sponsored by, or endorsed by IIIT Kalyani."
+      },
+      {
+        "heading": "2. Registration",
+        "body": "Register through the form for your academic year on this website (First Year: 1613–1852; Second Year: 1401–1612) with your @iiitkalyani.ac.in Google account, and give accurate information. A submitted form is a registration request: your pass is confirmed only after the organisers verify your eligibility and your offline payment. Early Bird passes are limited; if your requested pass is no longer available when your payment is confirmed, the organisers will ask you before any change."
+      },
+      {
+        "heading": "3. Offline payment, cancellations and refunds",
+        "body": "No payment is collected on this website or in the registration forms. Payments are coordinated separately by authorised event organisers through the official event communication channels. A pass is confirmed only after an organiser verifies your payment and allocates your pass; a form submission or a payment screenshot alone does not confirm a ticket. Pay only authorised organisers, and never share OTPs, UPI PINs, passwords or card details. After confirmation, voluntary cancellations and no-shows are ordinarily non-refundable, subject to applicable law. Duplicate payments, incorrect amounts, unallocated passes and event cancellation are handled by the organisers. For help, call +91 6366456243 or email iiitkalyanifreshers@gmail.com with your registration ID."
+      },
+      {
+        "heading": "4. Code of Conduct",
+        "body": "All attendees must behave respectfully and responsibly. Harassment, discrimination, misconduct, or disruptive behaviour will not be tolerated and may result in removal from the event subject to applicable law and the disclosed refund exceptions."
+      },
+      {
+        "heading": "5. Event Guidelines",
+        "body": "Participants must follow the instructions of the organisers and comply with the venue's rules. The organisers reserve the right to deny entry or remove attendees who violate these guidelines."
+      },
+      {
+        "heading": "6. Personal Responsibility",
+        "body": "Attendees are responsible for their personal belongings and conduct during the event."
+      },
+      {
+        "heading": "7. Photography & Media",
+        "body": "Photographs and videos may be taken for event memories and promotional purposes. Attendees who do not wish to be featured should inform the organisers in advance."
+      },
+      {
+        "heading": "8. Acceptance of Terms",
+        "body": "By submitting the registration form, participants confirm that they have read, understood, and agreed to these Terms & Conditions."
+      },
+      {
+        "heading": "9. Registration data and privacy",
+        "body": "Registration details you enter on this website are stored in a private Google Sheet managed by the organisers, and are used to verify eligibility, confirm passes, coordinate offline payments and run the event. Your WhatsApp number is required: the organisers contact you on it to coordinate your offline payment. Joining the event WhatsApp group is optional and separate. Read the Privacy Policy for details. Privacy questions can be sent to iiitkalyanifreshers@gmail.com."
+      }
+    ],
+    "footer": "Organised by RUBARU — an unofficial, student-led community of IIIT Kalyani."
+  },
+  "tickets": [
+    {
+      "label": "First-year students",
+      "regular": 63900,
+      "capacity": 100,
+      "early": 48900,
+      "allocation": 25
+    },
+    {
+      "label": "Second-year students",
+      "regular": 83900,
+      "capacity": 75,
+      "early": 68900,
+      "allocation": 10
+    }
+  ],
+  "registration": {
+    "type": "website",
+    "closesAt": "2026-10-23T23:59:00+05:30",
+    "endpoint": null,
+    "googleClientId": null,
+    "adminUrl": null,
+    "years": [
+      {
+        "year": "first",
+        "label": "First Year",
+        "numbers": [1613, 1852]
+      },
+      {
+        "year": "second",
+        "label": "Second Year",
+        "numbers": [1401, 1612]
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "role": "Email",
+      "value": "iiitkalyanifreshers@gmail.com",
+      "href": "mailto:iiitkalyanifreshers@gmail.com"
+    },
+    {
+      "role": "Registration & payment help",
+      "value": "+91 6366456243",
+      "href": "tel:+916366456243"
+    }
+  ]
+}

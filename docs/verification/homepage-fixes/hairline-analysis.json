@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "before",
+    "w": 1858,
+    "rows": [
+      {
+        "y": 20,
+        "fraction": 0.8268251273344652,
+        "peak": 96
+      },
+      {
+        "y": 21,
+        "fraction": 0.833616298811545,
+        "peak": 82
+      },
+      {
+        "y": 77,
+        "fraction": 0.830220713073005,
+        "peak": 94
+      }
+    ]
+  },
+  {
+    "variant": "after",
+    "w": 1858,
+    "rows": []
+  },
+  {
+    "variant": "before",
+    "w": 390,
+    "rows": []
+  },
+  {
+    "variant": "after",
+    "w": 390,
+    "rows": []
+  }
+]

@@ -1,0 +1,111 @@
+[
+  {
+    "route": "/",
+    "bytes": 85011,
+    "limit": 129,
+    "files": [
+      "_astro\\MediaGallery.astro_astro_type_script_index_0_lang.C284Ja0M.js",
+      "_astro\\media-gallery.C3yLdHdq.js",
+      "_astro\\published-media.Bl4SpNrO.js",
+      "_astro\\index.astro_astro_type_script_index_0_lang.DN9NZB6q.js",
+      "_astro\\generated.CA9VuxEo.js",
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "events",
+    "bytes": 2435,
+    "limit": 4,
+    "files": [
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "events/coming-soon",
+    "bytes": 2435,
+    "limit": 4,
+    "files": [
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "about",
+    "bytes": 2435,
+    "limit": 4,
+    "files": [
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "history",
+    "bytes": 2435,
+    "limit": 4,
+    "files": [
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "team",
+    "bytes": 2435,
+    "limit": 4,
+    "files": [
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "join",
+    "bytes": 2435,
+    "limit": 4,
+    "files": [
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "events/archive",
+    "bytes": 2435,
+    "limit": 4,
+    "files": [
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "media",
+    "bytes": 5304,
+    "limit": 6,
+    "files": [
+      "_astro\\MediaGallery.astro_astro_type_script_index_0_lang.C284Ja0M.js",
+      "_astro\\media-gallery.C3yLdHdq.js",
+      "_astro\\published-media.Bl4SpNrO.js",
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "payment/status",
+    "bytes": 22722,
+    "limit": 29,
+    "files": [
+      "_astro\\PaymentStatus._m0c4XgU.js",
+      "_astro\\hooks.module.kyKeREIx.js",
+      "_astro\\preact.module.BTqC4RwC.js",
+      "_astro\\PaymentUI.3Z4jrt1L.js",
+      "_astro\\client.D3JE3zyA.js",
+      "_astro\\signals.module.WMyThIXH.js",
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "registration island (route withheld before reveal)",
+    "bytes": 26735,
+    "limit": 29,
+    "files": [
+      "_astro\\RegistrationForm.CEIt_0w2.js",
+      "_astro\\hooks.module.kyKeREIx.js",
+      "_astro\\preact.module.BTqC4RwC.js",
+      "_astro\\PaymentUI.3Z4jrt1L.js",
+      "_astro\\generated.CA9VuxEo.js",
+      "_astro\\client.D3JE3zyA.js",
+      "_astro\\signals.module.WMyThIXH.js",
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  }
+]

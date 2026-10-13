@@ -1,0 +1,35 @@
+{
+  "viewport": {
+    "width": 1858,
+    "height": 993
+  },
+  "oldCard": {
+    "x": 637,
+    "y": 63.515625,
+    "width": 584,
+    "height": 865.96875
+  },
+  "outlierRows": {
+    "original": [
+      20,
+      21,
+      77
+    ],
+    "blurDisabled": [
+      20,
+      21,
+      77
+    ],
+    "worldHidden": [
+      20,
+      21,
+      77
+    ]
+  },
+  "observation": "Detected rows align with the navbar boundaries. No full-width card-edge seam was reproduced in headless Chromium. The original modal lived inside the stage below navbar z-index 100; the native modal now covers it.",
+  "scan": {
+    "minimumChannelDeviation": 2,
+    "minimumRowFraction": 0.8,
+    "excludedCardShadow": 48
+  }
+}

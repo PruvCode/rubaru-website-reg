@@ -1,0 +1,44 @@
+{
+  "institution": "IIIT Kalyani",
+  "name": "Rubaru",
+  "founded": 2026,
+  "publication": {
+    "event": "revealed",
+    "archive": false,
+    "applications": false
+  },
+  "description": "Rubaru is an unofficial, student-led community of IIIT Kalyani that connects freshers with seniors, creates unforgettable campus experiences, and makes college feel like home.",
+  "promise": "Walk in as strangers. Leave with stories.",
+  "about": [
+    "College is more than classrooms, assignments, and exams. Yet for many freshers, those first few weeks can feel unfamiliar and overwhelming. Rubaru was created to bridge the gap between freshers and seniors, turning strangers into friends through experiences, events, and shared memories.",
+    "Because the best part of college isn’t just where you study — it’s the people you find along the way."
+  ],
+  "independence": "Rubaru is an unofficial, student-led community of IIIT Kalyani. It is independently organized and is not affiliated with, sponsored by, or endorsed by the institute. It is not operated under the Student Council or Cultural Committee and does not currently have a faculty coordinator.",
+  "activities": [
+    "Freshers Party and Welcome Events",
+    "Cultural Festivals",
+    "Esports and Gaming Tournaments",
+    "Open Mic, Jamming and Talent Shows",
+    "Senior–Fresher Mentorship and Interaction",
+    "Sports Tournaments",
+    "Campus Socials, Games and Meetups",
+    "Creative Competitions and Challenges"
+  ],
+  "history": [
+    {
+      "date": "8 September 2026",
+      "title": "Rubaru officially launches",
+      "description": "One idea. One community. Endless possibilities. Rubaru began its journey by bringing students together through Instagram to build a community driven by friendship, creativity and unforgettable experiences."
+    }
+  ],
+  "contacts": {
+    "email": "iiitkalyanifreshers@gmail.com",
+    "instagram": "https://www.instagram.com/rubaru_iiitkalyani/",
+    "whatsapp": null
+  },
+  "team": [],
+  "features": {
+    "admin": true,
+    "checkIn": false
+  }
+}

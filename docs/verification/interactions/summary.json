@@ -1,0 +1,217 @@
+{
+  "completedAt": "2026-10-10T05:56:36.338Z",
+  "sourceCommit": "d4d47c441f692d105975e87838a25e93f6d5791a",
+  "unitTests": 44,
+  "unitFiles": 5,
+  "browserTests": {
+    "startTime": "2026-10-10T05:42:47.346Z",
+    "duration": 787057.682,
+    "expected": 143,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "directorTests": 34,
+  "interactionTests": 21,
+  "axeSeriousCritical": 0,
+  "consoleErrors": 0,
+  "productionRoutes": 14,
+  "viewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "approvedStopDiffPercent": {
+    "d": 0.046064814814814815,
+    "m": 0.17013002794993318
+  },
+  "originalPrototypeDiffPercent": {
+    "parity-d": 0.3127314814814815,
+    "parity-m": 1.1392635800218738,
+    "frames-d": 0.3196759259259259,
+    "frames-m": 1.2155182889780047
+  },
+  "cls": {
+    "cases": 30,
+    "max": 0.01625749646234361,
+    "limit": 0.02
+  },
+  "size": [
+    {
+      "route": "/",
+      "bytes": 82082,
+      "limit": 129,
+      "files": [
+        "_astro\\index.astro_astro_type_script_index_0_lang.V0iug_Sw.js",
+        "_astro\\generated.CA9VuxEo.js",
+        "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.4RCPv3_c.js"
+      ]
+    },
+    {
+      "route": "events",
+      "bytes": 2314,
+      "limit": 5,
+      "files": [
+        "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.4RCPv3_c.js"
+      ]
+    },
+    {
+      "route": "events/freshers-party",
+      "bytes": 2314,
+      "limit": 5,
+      "files": [
+        "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.4RCPv3_c.js"
+      ]
+    },
+    {
+      "route": "events/garba-night",
+      "bytes": 2314,
+      "limit": 5,
+      "files": [
+        "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.4RCPv3_c.js"
+      ]
+    },
+    {
+      "route": "events/next",
+      "bytes": 2314,
+      "limit": 5,
+      "files": [
+        "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.4RCPv3_c.js"
+      ]
+    },
+    {
+      "route": "events/jamming-session",
+      "bytes": 4093,
+      "limit": 5,
+      "files": [
+        "_astro\\MediaGallery.astro_astro_type_script_index_0_lang.aDlmvGpP.js",
+        "_astro\\media-gallery.C2pVQIs1.js",
+        "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.4RCPv3_c.js"
+      ]
+    },
+    {
+      "route": "events/esports",
+      "bytes": 4093,
+      "limit": 5,
+      "files": [
+        "_astro\\MediaGallery.astro_astro_type_script_index_0_lang.aDlmvGpP.js",
+        "_astro\\media-gallery.C2pVQIs1.js",
+        "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.4RCPv3_c.js"
+      ]
+    },
+    {
+      "route": "events/archive",
+      "bytes": 2314,
+      "limit": 5,
+      "files": [
+        "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.4RCPv3_c.js"
+      ]
+    },
+    {
+      "route": "media",
+      "bytes": 4093,
+      "limit": 5,
+      "files": [
+        "_astro\\MediaGallery.astro_astro_type_script_index_0_lang.aDlmvGpP.js",
+        "_astro\\media-gallery.C2pVQIs1.js",
+        "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.4RCPv3_c.js"
+      ]
+    },
+    {
+      "route": "events/freshers-party/register",
+      "bytes": 29438,
+      "limit": 30,
+      "files": [
+        "_astro\\RegistrationForm.BXig7xV7.js",
+        "_astro\\hooks.module.kyKeREIx.js",
+        "_astro\\preact.module.BTqC4RwC.js",
+        "_astro\\PaymentUI.D-K_F7cP.js",
+        "_astro\\generated.CA9VuxEo.js",
+        "_astro\\client.D3JE3zyA.js",
+        "_astro\\signals.module.WMyThIXH.js",
+        "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.4RCPv3_c.js"
+      ]
+    },
+    {
+      "route": "events/garba-night/register",
+      "bytes": 29438,
+      "limit": 30,
+      "files": [
+        "_astro\\RegistrationForm.BXig7xV7.js",
+        "_astro\\hooks.module.kyKeREIx.js",
+        "_astro\\preact.module.BTqC4RwC.js",
+        "_astro\\PaymentUI.D-K_F7cP.js",
+        "_astro\\generated.CA9VuxEo.js",
+        "_astro\\client.D3JE3zyA.js",
+        "_astro\\signals.module.WMyThIXH.js",
+        "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.4RCPv3_c.js"
+      ]
+    },
+    {
+      "route": "payment/status",
+      "bytes": 25411,
+      "limit": 30,
+      "files": [
+        "_astro\\PaymentStatus.tMCdNWSB.js",
+        "_astro\\hooks.module.kyKeREIx.js",
+        "_astro\\preact.module.BTqC4RwC.js",
+        "_astro\\PaymentUI.D-K_F7cP.js",
+        "_astro\\client.D3JE3zyA.js",
+        "_astro\\signals.module.WMyThIXH.js",
+        "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.4RCPv3_c.js"
+      ]
+    }
+  ],
+  "cursorPerformance": {
+    "initial": {
+      "method": "One 120-native-pointer-event sweep on /events/ per case, CDP 3x CPU throttle. Baseline suppresses the pointer adapter at capture phase; existing native hover/CSS still run. Not a physical-device FPS result.",
+      "results": [
+        {
+          "enabled": false,
+          "cpuThrottle": 3,
+          "nativePointerEvents": 120,
+          "scriptMs": 7.71,
+          "styleMs": 265.853,
+          "layoutMs": 59.07599999999999,
+          "taskMs": 1542.5500000000002
+        },
+        {
+          "enabled": true,
+          "cpuThrottle": 3,
+          "nativePointerEvents": 120,
+          "scriptMs": 110.861,
+          "styleMs": 9317.266,
+          "layoutMs": 97.13,
+          "taskMs": 12935.259
+        }
+      ]
+    },
+    "optimized": {
+      "method": "One 120-native-pointer-event sweep on /events/ per case, CDP 3x CPU throttle. Baseline suppresses the pointer adapter at capture phase; existing native hover/CSS still run. Not a physical-device FPS result.",
+      "results": [
+        {
+          "enabled": false,
+          "cpuThrottle": 3,
+          "nativePointerEvents": 120,
+          "scriptMs": 3.499,
+          "styleMs": 69.18,
+          "layoutMs": 14.471,
+          "taskMs": 484.50600000000003
+        },
+        {
+          "enabled": true,
+          "cpuThrottle": 3,
+          "nativePointerEvents": 120,
+          "scriptMs": 75.578,
+          "styleMs": 572.9309999999999,
+          "layoutMs": 61.352,
+          "taskMs": 1786.821
+        }
+      ]
+    }
+  },
+  "screenshots": 6,
+  "fixtureAssetsInProduction": 0,
+  "remoteCI": "not run",
+  "liveGateway": "not exercised",
+  "deployment": "not performed"
+}

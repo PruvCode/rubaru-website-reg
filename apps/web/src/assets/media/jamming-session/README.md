@@ -1,0 +1,1 @@
+Abstract test images belong to the fixture build only. Replace with organiser-approved photos and content entries for publication.

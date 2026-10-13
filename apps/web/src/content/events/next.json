@@ -1,0 +1,15 @@
+{
+  "title": "Next Experience",
+  "lines": ["Next", "Experience"],
+  "status": "soon",
+  "date": "????",
+  "time": "????",
+  "venue": "????",
+  "cta": "Notify me",
+  "art": "mystery",
+  "blurb": "Something is being planned. You will hear it here first.",
+  "registration": {
+    "type": "none"
+  },
+  "order": 2
+}

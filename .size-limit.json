@@ -1,0 +1,8 @@
+[
+  {
+    "name": "Largest homepage entry",
+    "path": "apps/web/dist/_astro/index.astro_*.js",
+    "limit": "129 KB",
+    "gzip": true
+  }
+]

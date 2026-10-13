@@ -1,0 +1,60 @@
+name: Verify RUBARU
+permissions:
+  contents: read
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 20 * * *' # nightly full run (02:00 IST)
+jobs:
+  fast:
+    # Every push and PR: static checks, unit tests (including the Apps Script backend), build, budgets.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: No committed gateway keys or private keys
+        run: '! git grep -nE "rzp_(live|test)_[A-Za-z0-9]{12,}|cfsk_ma_(prod|test)_|BEGIN (RSA |EC )?PRIVATE KEY|AIza[0-9A-Za-z_-]{35}|\"type\": \"service_account\"" -- . ":!pnpm-lock.yaml"'
+      - run: pnpm audit --prod --audit-level low
+      - run: pnpm verify:fast
+  full:
+    # Every push, PR, manual and nightly run: the complete browser suite and performance checks.
+    needs: fast
+    # Windows: the approved visual baselines (design parity, lightbox) were captured on Windows
+    # Chromium; Linux font rasterisation differs by ~1% and would fail the pixel budgets.
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install chromium webkit
+      - run: pnpm build
+      - run: pnpm exec playwright test --workers=2
+      - name: Responsive WebKit checks
+        run: pnpm exec playwright test --config playwright-responsive.config.ts --project=webkit --workers=2 --fully-parallel
+      - run: pnpm perf
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rubaru-verification
+          path: |
+            test-results/
+            perf-results/
+            docs/verification/
+            apps/web/dist/

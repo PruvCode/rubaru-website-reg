@@ -1,0 +1,6 @@
+---
+import { MediaStates } from '@rubaru/ui';
+const { label = 'Photos are coming soon.' } = Astro.props;
+---
+
+<div class="media-empty" set:html={MediaStates({ label })} />

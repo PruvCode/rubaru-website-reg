@@ -1,0 +1,19 @@
+{
+  "name": "@rubaru/stage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./shell": "./src/director/shell.ts",
+    "./styles/*": "./styles/*"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "dependencies": {
+    "@rubaru/art": "workspace:*",
+    "@rubaru/ui": "workspace:*",
+    "@rubaru/tokens": "workspace:*"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "width": 390,
+  "height": 844,
+  "metrics": {
+    "card": {
+      "tag": "FIGURE",
+      "class": "rb-lb-card",
+      "rect": {
+        "x": 16,
+        "y": 142.25,
+        "w": 358,
+        "h": 559.5
+      },
+      "overflow": "clip",
+      "boxSizing": "border-box"
+    },
+    "img": {
+      "tag": "DIV",
+      "class": "rb-lb-img",
+      "rect": {
+        "x": 16,
+        "y": 142.25,
+        "w": 358,
+        "h": 447.5
+      },
+      "overflow": "clip",
+      "boxSizing": "content-box"
+    },
+    "caption": {
+      "tag": "FIGCAPTION",
+      "class": "",
+      "rect": {
+        "x": 16,
+        "y": 589.75,
+        "w": 358,
+        "h": 112
+      },
+      "overflow": "visible",
+      "boxSizing": "border-box"
+    },
+    "singleSVG": 1,
+    "preserveAspectRatio": "xMidYMid slice",
+    "modal": true,
+    "backdrop": "rgba(6, 29, 24, 0.93)",
+    "blur": "none",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "class": "rb-iconbtn rb-lb-prev",
+        "rect": {
+          "x": 121,
+          "y": 645.75,
+          "w": 44,
+          "h": 44
+        },
+        "overflow": "visible",
+        "boxSizing": "border-box"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "rb-iconbtn rb-iconbtn--solid rb-lb-next",
+        "rect": {
+          "x": 173,
+          "y": 645.75,
+          "w": 44,
+          "h": 44
+        },
+        "overflow": "visible",
+        "boxSizing": "border-box"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "rb-iconbtn rb-iconbtn--solid rb-lb-close",
+        "rect": {
+          "x": 225,
+          "y": 645.75,
+          "w": 44,
+          "h": 44
+        },
+        "overflow": "visible",
+        "boxSizing": "border-box"
+      }
+    ]
+  },
+  "errors": []
+}

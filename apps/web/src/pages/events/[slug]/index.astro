@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navigation from '../../../components/Navigation.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import ArchiveDetail from '../../../components/ArchiveDetail.astro';
+import EventDetail from '../../../components/EventDetail.astro';
+import { siteContent, jsonScript } from '../../../lib/content';
+export async function getStaticPaths() {
+  const c = await siteContent();
+  return c.all.map((event) => ({
+    params: { slug: event.slug },
+    props: {
+      event,
+      media: c.media,
+      realMedia: c.realMedia,
+      events: c.all,
+      next: c.events.find((e) => ['open', 'next', 'closing'].includes(e.status)),
+    },
+  }));
+}
+const { event, media, realMedia, events, next } = Astro.props;
+const structured =
+  event.startsAt && event.venue && event.venue !== '????'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Event',
+        name: event.title,
+        startDate: event.startsAt,
+        ...(event.endsAt ? { endDate: event.endsAt } : {}),
+        location: { '@type': 'Place', name: event.venue },
+        description: event.blurb,
+        url: Astro.url.href,
+      }
+    : null;
+---
+
+<BaseLayout title={event.title + ' · Rubaru'} description={event.blurb} noindex={event.unlisted}>
+  <script
+    slot="head"
+    is:inline
+    type="application/ld+json"
+    set:html={structured ? jsonScript(structured) : ''}
+  />
+  <div class="rb-evp">
+    <Navigation active="Events" />
+    <main id="main" tabindex="-1">
+      {['ended', 'memories'].includes(event.status) ? (
+        <ArchiveDetail event={event} next={next} media={realMedia} events={events} />
+      ) : (
+        <EventDetail event={event} media={media} />
+      )}
+    </main>
+    <SiteFooter />
+  </div>
+</BaseLayout>

@@ -1,0 +1,362 @@
+/**
+ * MAITRI Native Website Intake — TEST (Script C)
+ *
+ * A standalone, intake-only Apps Script web app. It accepts registration requests ONLY from the
+ * RUBARU website's Cloudflare Worker, which has already verified the student's Google sign-in.
+ * Each request is an HMAC-signed JSON envelope (doPost cannot read custom headers):
+ *
+ *   { "v": 1, "ts": <ms>, "nonce": "<uuid>", "payload": "<json string>", "sig": "<hex>" }
+ *   sig = hex(HMAC-SHA256(SIGNING_SECRET, "v1." + ts + "." + nonce + "." + payload))
+ *
+ * It appends one row to Script A's "Registrations" sheet (the exact 22-column schema below) and one
+ * row to "Audit". It never approves eligibility, verifies payment or allocates a ticket: those stay
+ * in Script A. Column B ("Form Response ID") holds "WEB-<request id>" for website registrations.
+ *
+ * Script properties (Project Settings → Script properties):
+ *   SHEET_ID          ID of the "MAITRI REGISTRATION TEST" spreadsheet (from its URL).
+ *   SIGNING_SECRET    Same value as the Worker secret SCRIPT_C_SIGNING_SECRET (64+ random characters).
+ *   REGISTRATION_OPEN "true" to accept requests; anything else refuses them (kill switch).
+ *
+ * Deploy: Deploy → New deployment → Web app → Execute as: Me → Who has access: Anyone.
+ * "Anyone" is required for the Worker to reach it; unsigned or stale requests are refused.
+ */
+
+/* ── Rules: a copy of config/maitri.json in the website repository (a unit test keeps them equal) ── */
+var INTAKE = {
+  event: 'RUBARU: MAITRI',
+  deadline: '2026-10-23T23:59:00+05:30',
+  termsVersion: 'maitri-2026-v3',
+  whatsappConsentVersion: 'maitri-whatsapp-v1',
+  eligibility: {
+    domain: 'iiitkalyani.ac.in',
+    confirmed: false,
+    localPart: '^[a-z][a-z.]*(\\d{2})(\\d{3})$',
+  },
+  years: {
+    FIRST: {
+      label: 'First Year',
+      registrationNumbers: [1613, 1852],
+      emailBatch: '26',
+      emailSerials: null,
+      tiers: {
+        EARLY: { label: 'Early Bird', price: 489, capacity: 25 },
+        REGULAR: { label: 'Regular', price: 639, capacity: 75 },
+      },
+    },
+    SECOND: {
+      label: 'Second Year',
+      registrationNumbers: [1401, 1612],
+      emailBatch: '25',
+      emailSerials: null,
+      tiers: {
+        EARLY: { label: 'Early Bird', price: 689, capacity: 10 },
+        REGULAR: { label: 'Regular', price: 839, capacity: 65 },
+      },
+    },
+  },
+};
+
+/** Script A's sheets. Script C refuses to write if the live headers differ in any way. */
+var REGISTRATION_HEADERS = [
+  'Registration ID',
+  'Form Response ID',
+  'Academic Year',
+  'Full Name',
+  'College Email',
+  'Registration Number',
+  'Branch',
+  'Food Preference',
+  'Residency',
+  'WhatsApp Number',
+  'WhatsApp Consent',
+  'Requested Tier',
+  'Assigned Tier',
+  'Ticket Amount INR',
+  'Eligibility Status',
+  'Payment Status',
+  'Registration Status',
+  'Submitted At',
+  'Confirmed At',
+  'Confirmed By',
+  'Consent Version',
+  'Consent At',
+];
+var AUDIT_HEADERS = ['Timestamp', 'Action', 'Registration ID', 'Actor', 'Details'];
+var COL = {};
+REGISTRATION_HEADERS.forEach(function (h, i) {
+  COL[h] = i;
+});
+
+var MAX_SKEW_MS = 5 * 60 * 1000;
+var NONCE_TTL_S = 15 * 60;
+var ATTEMPTS_PER_EMAIL = 10; // per 10 minutes
+
+/* ── Web app entry points ──────────────────────────────────────────────────────────────────── */
+
+function doPost(e) {
+  var out;
+  try {
+    out = intake_(e && e.postData ? e.postData.contents : '', Date.now());
+  } catch (err) {
+    console.error('intake_failed ' + (err && err.name ? err.name : 'Error'));
+    out = { ok: false, code: 'UNAVAILABLE' };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Health check only: no data. */
+function doGet() {
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, service: 'maitri-intake', version: 1 })).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ── Envelope authentication ───────────────────────────────────────────────────────────────── */
+
+function hex_(bytes) {
+  return bytes
+    .map(function (b) {
+      return ((b + 256) % 256).toString(16);
+    })
+    .map(function (h) {
+      return h.length === 1 ? '0' + h : h;
+    })
+    .join('');
+}
+function sameText_(a, b) {
+  if (a.length !== b.length) return false;
+  var diff = 0;
+  for (var i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+/** Returns the verified payload object, or a refusal. */
+function authenticate_(raw, now) {
+  var secret = PropertiesService.getScriptProperties().getProperty('SIGNING_SECRET');
+  if (!secret || secret.length < 32) {
+    console.error('not_configured SIGNING_SECRET');
+    return { refusal: { ok: false, code: 'UNAVAILABLE' } };
+  }
+  var env;
+  try {
+    env = JSON.parse(raw || '');
+  } catch (err) {
+    return { refusal: { ok: false, code: 'UNAUTHORIZED' } };
+  }
+  if (
+    !env ||
+    env.v !== 1 ||
+    typeof env.ts !== 'number' ||
+    typeof env.nonce !== 'string' ||
+    !/^[A-Za-z0-9-]{16,64}$/.test(env.nonce) ||
+    typeof env.payload !== 'string' ||
+    env.payload.length > 8192 ||
+    typeof env.sig !== 'string' ||
+    !/^[a-f0-9]{64}$/.test(env.sig)
+  )
+    return { refusal: { ok: false, code: 'UNAUTHORIZED' } };
+  var expected = hex_(Utilities.computeHmacSha256Signature('v1.' + env.ts + '.' + env.nonce + '.' + env.payload, secret));
+  if (!sameText_(expected, env.sig)) return { refusal: { ok: false, code: 'UNAUTHORIZED' } };
+  if (Math.abs(now - env.ts) > MAX_SKEW_MS) return { refusal: { ok: false, code: 'EXPIRED' } };
+  var cache = CacheService.getScriptCache();
+  var nonceKey = 'nonce:' + env.nonce;
+  if (cache.get(nonceKey)) return { refusal: { ok: false, code: 'REPLAYED' } };
+  cache.put(nonceKey, '1', NONCE_TTL_S);
+  try {
+    return { payload: JSON.parse(env.payload) };
+  } catch (err) {
+    return { refusal: { ok: false, code: 'INVALID', message: 'Invalid request.' } };
+  }
+}
+
+/* ── Validation (repeats the Worker's checks: the sheet must never trust the network) ───────── */
+
+function clean_(value, max) {
+  return String(value == null ? '' : value)
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, max);
+}
+function invalid_(message) {
+  return { ok: false, code: 'INVALID', message: message };
+}
+/** Batch eligibility from the verified college email (provisional until confirmed). */
+function checkEmail_(email, year) {
+  var domain = INTAKE.eligibility.domain;
+  var at = email.lastIndexOf('@');
+  if (at < 1 || email.slice(at + 1) !== domain) return { ok: false, code: 'NOT_ELIGIBLE', message: 'Sign in with your @' + domain + ' Google account.' };
+  var match = new RegExp(INTAKE.eligibility.localPart).exec(email.slice(0, at));
+  if (!match) return { ok: false, code: 'NOT_ELIGIBLE', message: 'This college account is not eligible for MAITRI registration.' };
+  var batch = match[1];
+  var serial = Number(match[2]);
+  var rule = INTAKE.years[year];
+  var other = Object.keys(INTAKE.years).filter(function (y) {
+    return y !== year && INTAKE.years[y].emailBatch === batch;
+  })[0];
+  if (other) return { ok: false, code: 'NOT_ELIGIBLE', message: 'Your college account belongs to ' + INTAKE.years[other].label + '. Use the ' + INTAKE.years[other].label + ' form.' };
+  var serials = rule.emailSerials;
+  if (batch !== rule.emailBatch || (serials && (serial < serials[0] || serial > serials[1])))
+    return { ok: false, code: 'NOT_ELIGIBLE', message: 'Only ' + rule.label + ' students can use this form.' };
+  return { ok: true };
+}
+/** Returns a clean registration object, or a refusal. */
+function validate_(p) {
+  if (!p || typeof p !== 'object') return invalid_('Invalid request.');
+  if (typeof p.requestId !== 'string' || !/^[A-Za-z0-9-]{16,64}$/.test(p.requestId)) return invalid_('Invalid request.');
+  var year = p.year;
+  if (!Object.prototype.hasOwnProperty.call(INTAKE.years, year)) return invalid_('Choose First Year or Second Year.');
+  var rule = INTAKE.years[year];
+  var email = clean_(p.email, 254).toLowerCase();
+  if (p.policy === 'batch') {
+    var eligible = checkEmail_(email, year);
+    if (!eligible.ok) return eligible;
+  } else if (p.policy !== 'staging-allowlist' || email.slice(-(INTAKE.eligibility.domain.length + 1)) !== '@' + INTAKE.eligibility.domain) {
+    return { ok: false, code: 'NOT_ELIGIBLE', message: 'Sign in with your @' + INTAKE.eligibility.domain + ' Google account.' };
+  }
+  var number = clean_(p.registrationNumber, 8);
+  var range = rule.registrationNumbers;
+  if (!/^\d{4}$/.test(number) || Number(number) < range[0] || Number(number) > range[1])
+    return invalid_('Enter your ' + rule.label + ' registration number (' + range[0] + '–' + range[1] + ').');
+  var name = clean_(p.name, 120);
+  var branch = clean_(p.branch, 80);
+  if (!name || !branch) return invalid_('Complete every required field.');
+  if (['Vegetarian', 'Non-Vegetarian'].indexOf(p.food) < 0) return invalid_('Choose a food preference.');
+  if (['Hosteller', 'Day Scholar'].indexOf(p.residency) < 0) return invalid_('Choose hostel or day scholar.');
+  if (!rule.tiers[p.tier]) return invalid_('Choose a pass.');
+  if (p.termsVersion !== INTAKE.termsVersion || p.privacyAccepted !== true) return invalid_('Accept the current Terms & Conditions and privacy notice.');
+  var consent = p.whatsappConsent === true;
+  var phone = consent ? clean_(p.whatsappNumber, 16) : '';
+  if (consent && !/^\+91[6-9]\d{9}$/.test(phone)) return invalid_('Enter a valid 10-digit WhatsApp number, or untick WhatsApp consent.');
+  return {
+    ok: true,
+    value: {
+      requestKey: 'WEB-' + p.requestId,
+      email: email,
+      year: year,
+      name: name,
+      number: number,
+      branch: branch,
+      food: p.food,
+      residency: p.residency,
+      tier: p.tier,
+      consent: consent,
+      phone: phone,
+    },
+  };
+}
+
+/* ── Sheet access ──────────────────────────────────────────────────────────────────────────── */
+
+/** Student-entered text must never become a formula; "+91…" must stay text. */
+function cell_(value) {
+  return typeof value === 'string' && /^[=+\-@]/.test(value) ? "'" + value : value;
+}
+function headersMatch_(sheet, expected) {
+  if (!sheet || sheet.getLastColumn() < expected.length) return false;
+  var head = sheet.getRange(1, 1, 1, expected.length).getValues()[0];
+  for (var i = 0; i < expected.length; i++) if (String(head[i]).trim() !== expected[i]) return false;
+  return true;
+}
+function newId_(taken) {
+  for (;;) {
+    var id = 'MAI-' + Utilities.getUuid().replace(/-/g, '').slice(0, 12).toUpperCase();
+    if (!taken[id]) return id;
+  }
+}
+
+/* ── Intake ───────────────────────────────────────────────────────────────────────────────── */
+
+function intake_(raw, now) {
+  var auth = authenticate_(raw, now);
+  if (auth.refusal) return auth.refusal;
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty('REGISTRATION_OPEN') !== 'true' || now > Date.parse(INTAKE.deadline)) return { ok: false, code: 'CLOSED' };
+  var checked = validate_(auth.payload);
+  if (!checked.ok) return checked;
+  var r = checked.value;
+  var cache = CacheService.getScriptCache();
+  var attemptsKey = 'attempts:' + r.email;
+  var attempts = Number(cache.get(attemptsKey) || 0);
+  if (attempts >= ATTEMPTS_PER_EMAIL) return { ok: false, code: 'RATE_LIMITED' };
+  cache.put(attemptsKey, String(attempts + 1), 600);
+
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, code: 'UNAVAILABLE' };
+  try {
+    var book = SpreadsheetApp.openById(props.getProperty('SHEET_ID'));
+    var sheet = book.getSheetByName('Registrations');
+    var audit = book.getSheetByName('Audit');
+    if (!headersMatch_(sheet, REGISTRATION_HEADERS) || !headersMatch_(audit, AUDIT_HEADERS)) {
+      console.error('schema_mismatch');
+      return { ok: false, code: 'UNAVAILABLE' };
+    }
+    var last = sheet.getLastRow();
+    var rows = last > 1 ? sheet.getRange(2, 1, last - 1, REGISTRATION_HEADERS.length).getValues() : [];
+    var taken = {};
+    var sold = {};
+    var conflict = '';
+    Object.keys(INTAKE.years).forEach(function (y) {
+      sold[y] = { EARLY: 0, REGULAR: 0 };
+    });
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var id = String(row[COL['Registration ID']]);
+      var rowEmail = String(row[COL['College Email']]).trim().toLowerCase();
+      taken[id] = true;
+      // The same request retried (timeout, double click): return the first result.
+      if (String(row[COL['Form Response ID']]) === r.requestKey) {
+        if (rowEmail !== r.email) return invalid_('Invalid request.');
+        return { ok: true, registrationId: id, status: String(row[COL['Registration Status']]), replay: true };
+      }
+      // One verified email = one MAITRI registration, whatever its status or year.
+      if (rowEmail === r.email) {
+        audit.appendRow([new Date(now), 'WEBSITE_DUPLICATE_REFUSED', id, 'website-intake', 'A new website request used an email that is already registered.']);
+        return { ok: false, code: 'ALREADY_REGISTERED' };
+      }
+      if (String(row[COL['Registration Number']]).trim() === r.number) conflict = conflict || id;
+      var y = String(row[COL['Academic Year']]).trim().toUpperCase();
+      var t = String(row[COL['Assigned Tier']]).trim().toUpperCase();
+      if (String(row[COL['Registration Status']]).trim() === 'PAID_CONFIRMED' && sold[y] && sold[y][t] !== undefined) sold[y][t]++;
+    }
+    var tiers = INTAKE.years[r.year].tiers;
+    if (sold[r.year].EARLY >= tiers.EARLY.capacity && sold[r.year].REGULAR >= tiers.REGULAR.capacity) return { ok: false, code: 'SOLD_OUT' };
+    if (r.tier === 'EARLY' && sold[r.year].EARLY >= tiers.EARLY.capacity) return { ok: false, code: 'EARLY_SOLD_OUT' };
+
+    var review = !!conflict;
+    var registrationId = newId_(taken);
+    var at = new Date(now);
+    var record = [];
+    record[COL['Registration ID']] = registrationId;
+    record[COL['Form Response ID']] = r.requestKey;
+    record[COL['Academic Year']] = r.year;
+    record[COL['Full Name']] = r.name;
+    record[COL['College Email']] = r.email;
+    record[COL['Registration Number']] = r.number;
+    record[COL['Branch']] = r.branch;
+    record[COL['Food Preference']] = r.food;
+    record[COL['Residency']] = r.residency;
+    record[COL['WhatsApp Number']] = r.phone;
+    record[COL['WhatsApp Consent']] = r.consent ? 'YES' : 'NO';
+    record[COL['Requested Tier']] = r.tier;
+    record[COL['Assigned Tier']] = '';
+    record[COL['Ticket Amount INR']] = '';
+    record[COL['Eligibility Status']] = review ? 'NEEDS_REVIEW' : 'PENDING_REVIEW';
+    record[COL['Payment Status']] = 'NOT_VERIFIED';
+    record[COL['Registration Status']] = review ? 'NEEDS_REVIEW' : 'SUBMITTED';
+    record[COL['Submitted At']] = at;
+    record[COL['Confirmed At']] = '';
+    record[COL['Confirmed By']] = '';
+    record[COL['Consent Version']] = INTAKE.whatsappConsentVersion;
+    record[COL['Consent At']] = at;
+    sheet.appendRow(record.map(cell_));
+    SpreadsheetApp.flush();
+    audit.appendRow([
+      at,
+      'WEBSITE_SUBMISSION',
+      registrationId,
+      'website-intake',
+      'year=' + r.year + '; tier=' + r.tier + '; terms=' + INTAKE.termsVersion + '; privacy=accepted; whatsapp=' + (r.consent ? 'YES' : 'NO') + (review ? '; NEEDS_REVIEW: registration number already used by ' + conflict : ''),
+    ]);
+    return { ok: true, registrationId: registrationId, status: review ? 'NEEDS_REVIEW' : 'SUBMITTED' };
+  } finally {
+    lock.releaseLock();
+  }
+}

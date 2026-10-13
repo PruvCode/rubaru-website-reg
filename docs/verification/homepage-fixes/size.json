@@ -1,0 +1,126 @@
+[
+  {
+    "route": "/",
+    "bytes": 82357,
+    "limit": 129,
+    "files": [
+      "_astro\\index.astro_astro_type_script_index_0_lang.B4jQ0z_8.js",
+      "_astro\\generated.CA9VuxEo.js",
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "events",
+    "bytes": 2420,
+    "limit": 5,
+    "files": [
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "events/freshers-party",
+    "bytes": 2420,
+    "limit": 5,
+    "files": [
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "events/garba-night",
+    "bytes": 2420,
+    "limit": 5,
+    "files": [
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "events/next",
+    "bytes": 2420,
+    "limit": 5,
+    "files": [
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "events/jamming-session",
+    "bytes": 4265,
+    "limit": 5,
+    "files": [
+      "_astro\\MediaGallery.astro_astro_type_script_index_0_lang.CQRgikWU.js",
+      "_astro\\media-gallery.DJquUBII.js",
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "events/esports",
+    "bytes": 4265,
+    "limit": 5,
+    "files": [
+      "_astro\\MediaGallery.astro_astro_type_script_index_0_lang.CQRgikWU.js",
+      "_astro\\media-gallery.DJquUBII.js",
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "events/archive",
+    "bytes": 2420,
+    "limit": 5,
+    "files": [
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "media",
+    "bytes": 4265,
+    "limit": 5,
+    "files": [
+      "_astro\\MediaGallery.astro_astro_type_script_index_0_lang.CQRgikWU.js",
+      "_astro\\media-gallery.DJquUBII.js",
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "events/freshers-party/register",
+    "bytes": 29544,
+    "limit": 30,
+    "files": [
+      "_astro\\RegistrationForm.BXig7xV7.js",
+      "_astro\\hooks.module.kyKeREIx.js",
+      "_astro\\preact.module.BTqC4RwC.js",
+      "_astro\\PaymentUI.D-K_F7cP.js",
+      "_astro\\generated.CA9VuxEo.js",
+      "_astro\\client.D3JE3zyA.js",
+      "_astro\\signals.module.WMyThIXH.js",
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "events/garba-night/register",
+    "bytes": 29544,
+    "limit": 30,
+    "files": [
+      "_astro\\RegistrationForm.BXig7xV7.js",
+      "_astro\\hooks.module.kyKeREIx.js",
+      "_astro\\preact.module.BTqC4RwC.js",
+      "_astro\\PaymentUI.D-K_F7cP.js",
+      "_astro\\generated.CA9VuxEo.js",
+      "_astro\\client.D3JE3zyA.js",
+      "_astro\\signals.module.WMyThIXH.js",
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  },
+  {
+    "route": "payment/status",
+    "bytes": 25517,
+    "limit": 30,
+    "files": [
+      "_astro\\PaymentStatus.tMCdNWSB.js",
+      "_astro\\hooks.module.kyKeREIx.js",
+      "_astro\\preact.module.BTqC4RwC.js",
+      "_astro\\PaymentUI.D-K_F7cP.js",
+      "_astro\\client.D3JE3zyA.js",
+      "_astro\\signals.module.WMyThIXH.js",
+      "_astro\\BaseLayout.astro_astro_type_script_index_0_lang.CHzPZypu.js"
+    ]
+  }
+]

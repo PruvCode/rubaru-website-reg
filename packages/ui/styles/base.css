@@ -1,0 +1,58 @@
+/* Rubaru base: document defaults, focus, accessibility helpers and quality tiers. Loaded after tokens.css. */
+
+/* Preserve the approved component dimensions (the prototype uses content-box). */
+input, select, textarea { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; }
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, video { display: block; max-width: 100%; }
+/* Cropped compositor SVG/canvas planes can extend beyond their containing artboard. */
+svg, canvas { display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[data-theme] { color: var(--ink); }
+.rb-up, .meta, .label { text-transform: uppercase; }
+.rb-svg { display: block; overflow: visible; }
+.rb-rule { flex: 1; height: 1px; background: var(--line-strong); opacity: .6; }
+
+/* Keyboard focus: 2px solid, 2px offset, 3:1+ on every canvas (the `focus` token flips per theme). */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+
+/* Visually hidden, still read by screen readers. */
+.rb-sr, .sr-only {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Skip link: the first focusable element on every page. */
+.rb-skip {
+  position: fixed; left: 16px; top: 12px; z-index: 1000; padding: 10px 16px; border-radius: var(--radius-sm);
+  background: var(--primary); color: var(--on-primary); font-weight: 700; text-decoration: none;
+  transform: translateY(-160%); transition: transform .15s ease;
+}
+.rb-skip:focus { transform: none; }
+
+/* Quality tiers (set by the stage governor on its root, or by the site on <html>).
+   Low tier: no backdrop blur and no soft drop shadows; glass falls back to its strong fill. */
+[data-quality="low"] .rb-glass,
+[data-quality="low"] .rb-glass--strong { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: var(--glass-strong); }
+[data-quality="low"] .rb-drift, [data-quality="low"] .rb-sway, [data-quality="low"] .rb-twinkle { animation: none !important; }
+[data-quality="low"] .rb-gcard, [data-quality="low"] .rb-ecard { box-shadow: none; }
+
+/* Motion off: the visitor asked for it (OS setting) or paused it (data-motion="off" on <html>). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  .rb-drift, .rb-sway, .rb-twinkle { animation: none !important; }
+}
+[data-motion="off"] .rb-drift, [data-motion="off"] .rb-sway, [data-motion="off"] .rb-twinkle, [data-motion="off"] .rb-pill-dot::after { animation: none !important; }
+
+/* Native cross-document view transitions (Chrome 126+, Safari 18.2+; others navigate normally). */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }

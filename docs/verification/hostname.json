@@ -1,0 +1,7 @@
+{
+  "checkedAt": "2026-10-09T17:25:25.153Z",
+  "source": "apps/web/.env PUBLIC_SITE_URL",
+  "canonical": "https://rubaru-config-check.example/",
+  "sitemap": "https://rubaru-config-check.example/events/freshers-party/",
+  "passed": true
+}

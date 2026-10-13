@@ -1,0 +1,23 @@
+---
+import { Navbar } from '@rubaru/ui';
+import SiteMenu from './SiteMenu.astro';
+const { active = '' } = Astro.props;
+const links = (html: string) =>
+  html
+    .replace('href="#top"', 'href="/"')
+    .replaceAll('href="#about"', 'href="/about/"')
+    .replaceAll('href="#events"', 'href="/events/"')
+    .replaceAll('href="#media"', 'href="/media/"')
+    .replaceAll('href="#community"', 'href="/team/"')
+    .replaceAll('href="#join"', 'href="/join/"')
+    .replace(
+      'aria-label="Menu"',
+      'aria-label="Menu" aria-expanded="false" aria-controls="site-menu"',
+    );
+---
+
+<div class="rb-navwrap site-nav">
+  <div class="desktop-nav" set:html={links(Navbar({ active }))} />
+  <div class="mobile-nav" set:html={links(Navbar({ mobile: true, active }))} />
+</div>
+<SiteMenu />

@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Packages that may run install scripts. Everything else is blocked (supply-chain hygiene).
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - workerd

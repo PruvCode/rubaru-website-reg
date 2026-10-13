@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navigation from '../../../components/Navigation.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { siteContent } from '../../../lib/content';
+// The dashboard itself runs inside the organisers' private Google Sheet, where Google verifies the
+// organiser's account and the script checks it against the allowlist. This page only points there.
+const { all } = await siteContent();
+const adminUrl = all
+  .map((e) => (e.registration.type === 'website' ? e.registration.adminUrl : null))
+  .find(Boolean);
+---
+
+<BaseLayout title="Registrations desk · Rubaru" noindex>
+  <Navigation />
+  <main id="main" class="site-content" tabindex="-1">
+    <div class="payment-page">
+      <p class="meta rb-eyebrow">Rubaru team</p>
+      <h1 class="display-md">REGISTRATIONS DESK.</h1>
+      <p class="body-lg rb-body">
+        Registrations, eligibility, offline payment confirmation and pass allocation are managed in
+        the organisers' private MAITRI spreadsheet. No student data is served from this website.
+      </p>
+      <ol class="body rb-body">
+        <li>Sign in to Google with your organiser account.</li>
+        <li>
+          Open the MAITRI organiser spreadsheet
+          {adminUrl ? '' : ' (shared with you by the primary administrator)'}.
+        </li>
+        <li>
+          Choose <strong>MAITRI → Open admin dashboard</strong>.
+        </li>
+      </ol>
+      {adminUrl ? (
+        <a class="rb-btn rb-btn--accent" href={adminUrl} target="_blank" rel="noopener noreferrer">
+          <span>Open the organiser spreadsheet</span>
+        </a>
+      ) : (
+        <p class="body-sm rb-body">
+          Ask iiitkalyanifreshers@gmail.com for access. Only allowlisted organiser accounts can open
+          the dashboard or change any record.
+        </p>
+      )}
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

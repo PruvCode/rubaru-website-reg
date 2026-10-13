@@ -1,0 +1,83 @@
+---
+import { MobileMenu, IconButton } from '@rubaru/ui';
+import { ANCHORS } from '../../../../packages/stage/src/director/stops';
+const { home = false } = Astro.props;
+const html = MobileMenu().replace('class="rb-mmenu"', 'class="site-menu-body"');
+const links = home
+  ? html
+  : html
+      .replaceAll('href="#about"', 'href="/about/"')
+      .replaceAll('href="#events"', 'href="/events/"')
+      .replaceAll('href="#media"', 'href="/media/"')
+      .replaceAll('href="#community"', 'href="/team/"');
+---
+
+<dialog
+  class="site-menu"
+  id="site-menu"
+  data-theme="dark"
+  aria-label="Navigation"
+  data-home-anchors={home ? JSON.stringify(ANCHORS) : undefined}
+>
+  <div
+    class="site-menu-close"
+    set:html={IconButton({ icon: 'close', label: 'Close menu', attrs: ' data-menu-close' })}
+  />
+  <Fragment set:html={links} />
+</dialog>
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#site-menu');
+  let trigger: HTMLButtonElement | null = null;
+  document.querySelectorAll('.rb-nav-menu').forEach((b) => {
+    b.setAttribute('aria-controls', 'site-menu');
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-haspopup', 'dialog');
+  });
+  function close() {
+    menu?.close();
+  }
+  document.addEventListener('click', (e) => {
+    const button = (e.target as Element).closest<HTMLButtonElement>('.rb-nav-menu');
+    if (!button || !menu) return;
+    trigger = button;
+    button.setAttribute('aria-controls', 'site-menu');
+    button.setAttribute('aria-expanded', 'true');
+    menu.showModal();
+    menu.querySelector<HTMLAnchorElement>('a')?.focus();
+  });
+  menu?.addEventListener('close', () => {
+    trigger?.setAttribute('aria-expanded', 'false');
+    trigger?.focus();
+  });
+  menu?.addEventListener('keydown', (e) => {
+    e.stopPropagation();
+    if (e.key !== 'Tab') return;
+    const links = Array.from(menu.querySelectorAll<HTMLElement>('a[href],button'));
+    const first = links[0],
+      last = links[links.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last?.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first?.focus();
+    }
+  });
+  menu?.addEventListener('click', (e) => {
+    const target = e.target as Element;
+    if (target.closest('[data-menu-close]')) close();
+    const a = target.closest<HTMLAnchorElement>('a');
+    if (!a) return;
+    const h = (document.getElementById('home') as any)?.__rubaru;
+    if (h && a.hash && a.pathname === location.pathname) {
+      e.preventDefault();
+      close();
+      const id = a.hash.slice(1);
+      const anchors: Record<string, string> = JSON.parse(menu?.dataset.homeAnchors || '{}');
+      h.go(anchors[id] || id, { src: 'menu' });
+    } else close();
+  });
+  matchMedia('(min-width: 640px)').addEventListener('change', (e) => {
+    if (e.matches) close();
+  });
+</script>

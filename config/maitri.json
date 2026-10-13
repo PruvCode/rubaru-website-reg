@@ -1,0 +1,35 @@
+{
+  "$comment": "Single source for MAITRI registration rules. The Worker imports this file; integrations/apps-script-intake/Code.gs carries a copy (a unit test keeps them identical); the public event page reads prices from apps/web/src/content/events/freshers-party.json (also checked).",
+  "event": "RUBARU: MAITRI",
+  "deadline": "2026-10-23T23:59:00+05:30",
+  "termsVersion": "maitri-2026-v3",
+  "whatsappConsentVersion": "maitri-whatsapp-v1",
+  "eligibility": {
+    "domain": "iiitkalyani.ac.in",
+    "$batchComment": "PROVISIONAL: inferred from the examples xxxxxx25001@ and xxxxx26202@ (letters, then a 2-digit batch, then a 3-digit serial). Public registration stays closed until confirmed is true.",
+    "confirmed": false,
+    "localPart": "^[a-z][a-z.]*(\\d{2})(\\d{3})$"
+  },
+  "years": {
+    "FIRST": {
+      "label": "First Year",
+      "registrationNumbers": [1613, 1852],
+      "emailBatch": "26",
+      "emailSerials": null,
+      "tiers": {
+        "EARLY": { "label": "Early Bird", "price": 489, "capacity": 25 },
+        "REGULAR": { "label": "Regular", "price": 639, "capacity": 75 }
+      }
+    },
+    "SECOND": {
+      "label": "Second Year",
+      "registrationNumbers": [1401, 1612],
+      "emailBatch": "25",
+      "emailSerials": null,
+      "tiers": {
+        "EARLY": { "label": "Early Bird", "price": 689, "capacity": 10 },
+        "REGULAR": { "label": "Regular", "price": 839, "capacity": 65 }
+      }
+    }
+  }
+}

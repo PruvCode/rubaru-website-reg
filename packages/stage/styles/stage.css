@@ -1,0 +1,165 @@
+/* Rubaru stage — ported from the design system (Rubaru DS v3). Every value with a token reads it from tokens.css. */
+
+/* ── scenes (the homepage) ── */
+.rb-vp { position: relative; width: 100%; height: 100vh; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+.rb-page { position: relative; }
+.rb-navwrap { position: sticky; top: 0; z-index: var(--depth-nav); height: 0; }
+.rb-navwrap .rb-nav { position: absolute; top: 20px; left: 80px; right: 80px; }
+.rb-navwrap.is-m .rb-nav { left: 12px; right: 12px; top: 12px; }
+.rb-scene { position: relative; background: var(--canvas); color: var(--ink); }
+.rb-stage { position: sticky; top: 0; overflow: hidden; }
+.rb-art { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.rb-layer { position: absolute; inset: 0; will-change: transform, opacity; }
+.rb-layer > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.rb-l-sky { z-index: var(--depth-sky); }
+.rb-l-world { z-index: var(--depth-world); }
+.rb-l-crowd { z-index: var(--depth-crowd); }
+.rb-l-type { z-index: var(--depth-type); pointer-events: none; }
+.rb-l-hero { z-index: var(--depth-hero); }
+.rb-l-ui { z-index: var(--depth-ui); }
+.rb-grid { position: absolute; inset: 0; pointer-events: none; }
+.rb-grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.rb-blob { position: absolute; border-radius: 50%; filter: blur(var(--blur-halo)); }
+.rb-abs { position: absolute; }
+.rb-type { margin: 0; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.rb-type .rb-line { display: block; overflow: hidden; padding-bottom: .04em; margin-bottom: -.04em; }
+.rb-type .rb-line > span { display: block; will-change: transform; }
+.rb-serif { margin: 0; font-family: var(--font-serif); font-style: italic; color: var(--ink); }
+.rb-body { margin: 0; color: var(--ink-muted); }
+.rb-eyebrow { color: var(--accent-ink); }
+.rb-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.rb-noise { position: absolute; inset: 0; opacity: .05; mix-blend-mode: multiply; pointer-events: none; }
+.rb-node { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.rb-node-disc { border-radius: 50%; overflow: hidden; position: relative; }
+.rb-node-disc svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.rb-node .meta { color: var(--ink); }
+.rb-node .body-sm { color: var(--ink-muted); max-width: 180px; }
+
+/* ── worlds on one stage (v2 homepage) ── */
+.rb-l-fg { z-index: 35; pointer-events: none; }
+.rb-l-top { z-index: 60; pointer-events: none; }
+.rb-l-flash { z-index: 55; pointer-events: none; background: var(--cream-50); opacity: 0; }
+.rb-world { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--canvas); color: var(--ink); }
+.rb-world[hidden] { display: none; }
+.rb-stage { background: var(--canvas); }
+@media (min-width: 640px) and (max-width: 900px) and (orientation: portrait) {
+  .rb-vp[data-mode="m"] .rb-world { overflow: visible; }
+}
+@media (max-width: 350px) { .rb-vp[data-mode="m"] .rb-l-type { top: 14px; } }
+@media (min-width: 640px) and (max-width: 1100px) {
+  .rb-vp[data-mode="d"] [data-l="type"] > .rb-abs:has(h2),
+  .rb-vp[data-mode="d"] .rb-abs:has(.rb-sechead),
+  .rb-vp[data-mode="d"] .rb-abs:has(> p.rb-body),
+  .rb-vp[data-mode="d"] .rb-abs:has([data-l="q2"]),
+  .rb-vp[data-mode="d"] .rb-l-ui > .rb-abs:has(.rb-ctas),
+  .rb-vp[data-mode="d"] .rb-l-ui > .rb-abs:has([data-l="uc"]),
+  .rb-vp[data-mode="d"] .rb-l-ui > .rb-abs:has([data-l="ua"]) { left: calc(var(--rb-view-left, 0px) + 80px) !important; }
+  .rb-vp[data-mode="d"] .rb-abs:has(.rb-sechead) { width: calc(var(--rb-view-width, 1440px) - 160px) !important; }
+  .rb-vp[data-mode="d"] [data-l="tb"] { font-size: min(204px, calc(var(--rb-view-width, 1440px) * .12)) !important; }
+  .rb-vp[data-mode="d"] .rb-abs:has([data-l="q1"]) { left: calc(var(--rb-view-left, 0px) + var(--rb-view-width, 1440px) - 420px) !important; }
+}
+.rb-connect-layout { position: absolute; left: calc(var(--rb-view-left, 0px) + 80px); top: calc(var(--rb-view-top, 0px) + 176px); width: min(320px, calc(var(--rb-view-width, 1440px) - 160px)); height: calc(var(--rb-view-height, 900px) - 204px); display: grid; grid-template-rows: auto 1fr auto; gap: 24px; color: var(--ink); }
+.rb-connect-layout > [data-l="quote"] { width: 100%; margin: 0; }
+.rb-connect-layout > .rb-gcard { grid-row: 3; align-self: end; background: var(--forest-950); }
+.rb-connect-type > .rb-abs:first-child { left: calc(var(--rb-view-left, 0px) + 66px) !important; top: calc(var(--rb-view-top, 0px) + var(--rb-view-height, 900px) * .43) !important; }
+.rb-connect-type [data-l="tw"] { font-size: min(236px, calc((var(--rb-view-width, 1440px) - 132px) * .165)) !important; }
+.rb-connect-type [data-l="h5"] { width: calc(var(--rb-view-width, 1440px) - 160px) !important; }
+.rb-connect-type > [data-l="h5"] { left: calc(var(--rb-view-left, 0px) + 80px) !important; top: calc(var(--rb-view-top, 0px) + 112px) !important; }
+.rb-events-editorial { position: absolute; left: calc(var(--rb-view-left, 0px) + 80px); top: calc(var(--rb-view-top, 0px) + 118px); width: calc(var(--rb-view-width, 1440px) - 160px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px 64px; }
+.rb-events-editorial > [data-l="chh"] { grid-column: 1 / -1; }
+.rb-events-editorial > .rb-type { font-size: min(64px, calc(var(--rb-view-width, 1440px) * .052)); line-height: .98; }
+.rb-events-copy { max-width: 350px; align-self: start; margin-top: 150px; }
+.rb-events-copy .rb-serif { margin-top: 16px; }
+.rb-story-events { left: calc(var(--rb-view-left, 0px) + 80px) !important; top: calc(var(--rb-view-top, 0px) + 300px) !important; width: calc(var(--rb-view-width, 1440px) - 160px) !important; transform: none !important; }
+.rb-story-events .rb-ecard { width: min(520px, calc(var(--rb-view-width, 1440px) - 160px)); height: min(560px, calc(var(--rb-view-height, 900px) - 344px)); }
+.rb-vp[data-mode="m"] .rb-connect-layout { left: calc(var(--rb-view-left, 0px) + 20px); top: calc(var(--rb-view-top, 0px) + 124px); width: calc(var(--rb-view-width, 390px) - 40px); height: calc(var(--rb-view-height, 844px) - 156px); }
+.rb-vp[data-mode="m"] .rb-connect-layout > .rb-gcard { width: min(300px, 100%); padding: 16px 20px; }
+.rb-vp[data-mode="m"] .rb-connect-layout .rb-gcard-title { font-size: 24px; line-height: 1.15; }
+.rb-vp[data-mode="m"] .rb-connect-type > .rb-abs:first-child { left: calc(var(--rb-view-left, 0px) + 20px) !important; }
+.rb-vp[data-mode="m"] .rb-connect-type [data-l="tw"] { font-size: min(68px, calc((var(--rb-view-width, 390px) - 40px) * .194)) !important; }
+.rb-vp[data-mode="m"] .rb-events-editorial { left: calc(var(--rb-view-left, 0px) + 20px); top: calc(var(--rb-view-top, 0px) + 100px); width: calc(var(--rb-view-width, 390px) - 40px); grid-template-columns: 1fr; }
+.rb-vp[data-mode="m"] .rb-events-editorial > .rb-type { font-size: 46px; }
+.rb-vp[data-mode="m"] .rb-story-events { left: calc(var(--rb-view-left, 0px) + 20px) !important; top: calc(var(--rb-view-top, 0px) + 214px) !important; width: calc(var(--rb-view-width, 390px) - 40px) !important; }
+.rb-vp[data-mode="m"] .rb-story-events .rb-ecard { width: min(300px, calc(var(--rb-view-width, 390px) - 40px)); height: min(460px, calc(var(--rb-view-height, 844px) - 304px)); }
+.rb-breathe { animation: rb-breathe 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes rb-breathe { 50% { transform: scaleY(1.012); } }
+.rb-drift { animation: rb-drift 16s ease-in-out infinite alternate; }
+@keyframes rb-drift { to { transform: translate(14px, -10px); } }
+.rb-sway { animation: rb-sway 2.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes rb-sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.rb-twinkle { animation: rb-twinkle 1.8s steps(3) infinite; }
+@keyframes rb-twinkle { 50% { opacity: .35; } }
+.rb-wlabel { position: absolute; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: var(--radius-pill); }
+.rb-wlabel .meta { color: var(--ink); }
+.rb-memcard { position: absolute; left: 0; top: 0; width: 260px; transform-origin: 50% 50%; }
+.rb-memcard .rb-media { transform: none; }
+.rb-stage-ui { pointer-events: auto; }
+.rb-l-ui .rb-carousel { pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .rb-breathe, .rb-drift, .rb-sway, .rb-twinkle { animation: none; }
+}
+
+/* ── the director: chapter rail, progress, cut cover, live region, lightbox ── */
+.rb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rb-rail { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); z-index: 72; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; color: var(--ink); transition: color .45s cubic-bezier(.2,.8,.2,1); }
+.rb-rail-n { margin: 0; color: var(--ink-muted); white-space: nowrap; }
+.rb-rail-n b { color: var(--ink); font-weight: 700; }
+.rb-rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.rb-rail button { display: flex; align-items: center; justify-content: flex-end; width: 34px; height: 14px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 4px; }
+.rb-rail button i { display: block; width: 12px; height: 2px; border-radius: 2px; background: currentColor; opacity: .32; transition: width .45s cubic-bezier(.2,.8,.2,1), opacity .45s, background-color .45s; }
+.rb-rail button:hover i { opacity: .7; width: 18px; }
+.rb-rail button[aria-current] i { width: 28px; height: 3px; opacity: 1; background: var(--highlight); }
+.rb-rail button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rb-rail-hint { display: grid; place-items: center; width: 28px; height: 28px; margin-top: 4px; border-radius: 50%; color: var(--ink); border: 1px solid var(--line-strong); opacity: 0; transition: opacity .6s; }
+.rb-rail.is-waiting .rb-rail-hint { opacity: .85; animation: rb-hint 1.8s ease-in-out infinite; }
+@keyframes rb-hint { 50% { transform: translateY(4px); } }
+.rb-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 72; background: #061d1814; }
+.rb-progress i { display: block; height: 100%; background: var(--mustard-500); transform-origin: 0 50%; transform: scaleX(0); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.rb-cut { position: absolute; inset: 0; z-index: 70; pointer-events: none; --rb-cut-c: var(--cream-100); }
+.rb-cut[data-theme="dark"] { --rb-cut-c: var(--forest-800); }
+.rb-cut rect { fill: var(--rb-cut-c); }
+.rb-cut.is-fade { background: var(--rb-cut-c); opacity: 0; }
+.rb-memcard { cursor: default; border-radius: var(--radius-card); }
+.rb-memcard[tabindex="0"] { cursor: pointer; }
+.rb-memcard[tabindex="0"] .rb-media { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
+.rb-memcard[tabindex="0"]:hover .rb-media, .rb-memcard[tabindex="0"]:focus-visible .rb-media { transform: translateY(-6px) scale(1.03); box-shadow: var(--shadow-lift); }
+.rb-memcard:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+/* Native modal top layer is independent of stage planes/nav and has no backdrop blur. */
+.rb-lightbox { --gutter: 24px; --caption-height: 112px; box-sizing: border-box; position: fixed; inset: 0; width: 100%; height: 100svh; max-width: none; max-height: none; margin: 0; padding: var(--gutter); border: 0; display: grid; place-items: center; overflow: hidden; background: transparent; color: var(--forest-950); }
+.rb-lightbox:not([open]) { display: none; }
+.rb-lightbox::backdrop { background: #061d18ed; }
+.rb-lb-card { --ratio: .8; box-sizing: border-box; margin: 0; width: min(92vw, 1100px, calc((100svh - 2 * var(--gutter) - var(--caption-height)) * var(--ratio))); max-width: calc(100vw - 2 * var(--gutter)); padding: 0; background: var(--cream-50); color: var(--forest-950); border-radius: var(--radius-card-lg); overflow: clip; box-shadow: var(--shadow-lift); }
+.rb-lb-img { position: relative; width: 100%; aspect-ratio: var(--ratio); overflow: clip; background: var(--forest-100); border-radius: var(--radius-card-lg) var(--radius-card-lg) 0 0; clip-path: inset(0 round var(--radius-card-lg) var(--radius-card-lg) 0 0); }
+.rb-lb-img > svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.rb-lb-card figcaption { box-sizing: border-box; height: var(--caption-height); display: grid; grid-template-rows: 40px 44px; gap: 8px; padding: 8px 12px 12px; }
+.rb-lb-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.rb-lb-caption .meta { flex: none; color: #465950; white-space: nowrap; }
+.rb-lb-title, .rb-lb-caption p { min-width: 0; margin: 0; font: 700 15px/20px var(--font-sans); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.rb-lb-controls { display: flex; justify-content: center; gap: 8px; }
+.rb-lb-controls .rb-iconbtn { box-sizing: border-box; flex: none; min-width: 44px; min-height: 44px; width: 44px; height: 44px; }
+@media (max-width: 639px), (max-height: 480px) { .rb-lightbox { --gutter: 16px; } }
+@media (prefers-reduced-motion: reduce) { .rb-rail.is-waiting .rb-rail-hint, .rb-lightbox { animation: none; } .rb-progress i, .rb-rail button i { transition: none; } }
+.rb-memcard figcaption .meta { min-height: 1lh; }
+.rb-memcard.is-m figcaption { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 4px 12px; }
+.rb-memcard.is-m figcaption .meta { max-width: 100%; }
+
+/* ── the render layer (packages/stage/src/render) ── */
+/* character planes: sized and positioned by the scene; never take input */
+.rb-plane { position: absolute; left: 0; top: 0; pointer-events: none; }
+/* composited wipes replace clip-path animations (fx/wipe.ts) */
+.rb-wipe, .rb-wipe-in, .rb-wipe-box { contain: layout style; }
+/* reveal lines: their own layers, so a reveal never repaints the type around them */
+.rb-line > [data-line] { will-change: transform; }
+/* cards that fly and fade are composited for the duration of the stage */
+.rb-memcard, .rb-world .rb-ecard { will-change: transform, opacity; }
+/* ── the server-rendered shell (director/shell.ts) ──
+   The page ships both artboards; only the one for this viewport is laid out. FIT_SCRIPT (inline in <head>) sets
+   the cover-fit variables before the first paint, so the opening world sits exactly where the stage will put it. */
+[data-rb-ssr="m"] { display: none; }
+@media (max-width: 639.98px) { [data-rb-ssr="d"] { display: none; } [data-rb-ssr="m"] { display: block; } }
+@media (min-width: 640px) and (max-width: 900px) and (orientation: portrait) { [data-rb-ssr="d"] { display: none; } [data-rb-ssr="m"] { display: block; } }
+[data-rb-ssr] .rb-world { transform: translate(var(--rb-ox, 0px), var(--rb-oy, 0px)) scale(var(--rb-s, 1)); }
+/* characters are drawn by the engine; until it mounts they are not shown (then they fade in) */
+[data-rb-ssr] [data-pup] { visibility: hidden; }
+/* deep link to a later stop: keep the opening world off screen until the stage takes over */
+[data-rb-deep] [data-rb-ssr] .rb-world { visibility: hidden; }

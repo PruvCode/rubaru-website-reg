@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+const sections = [
+  [
+    'Who we are',
+    'Rubaru is an unofficial, student-led community of IIIT Kalyani. RUBARU: MAITRI is independently organized by students and is not an official event of, affiliated with, sponsored by, or endorsed by IIIT Kalyani. The event organizers administer registration records.',
+  ],
+  [
+    'Information collected',
+    'Registration uses the form for your academic year on this website. You sign in with Google so that we receive your college email address as verified by Google (we do not receive your password). The form records your full name, registration number, branch/department, food preference, hostel/day-scholar status and your ticket preference. It also records your acceptance of the event terms and this notice. It also records your WhatsApp number, which is required because the organizers coordinate your offline payment on it, and whether you chose to join the event WhatsApp group. The organizers add your eligibility status, offline payment verification, the pass allocated, notes and an audit history of organizer actions.',
+  ],
+  [
+    'Why we use the information',
+    'We use these details to verify eligibility, prevent duplicate registrations, allocate the correct pass, confirm offline payments, manage entry and communicate about the event. The organizers contact you on your WhatsApp number about your payment and essential updates.',
+  ],
+  [
+    'Payments',
+    'No payment is collected on this website or in the registration forms. Payments are coordinated separately by authorized event organizers. The organizers record only that a payment was verified, the pass and amount, when, and by whom. We never ask for card numbers, UPI PINs, passwords or OTPs. Never send these to anyone claiming to represent the event.',
+  ],
+  [
+    'WhatsApp groups',
+    'Joining the event WhatsApp group is optional. If you choose to join, the organizers may add you to an event-related group, where other members may be able to see your phone number. We record your choice, its time and the wording version. You can register without joining, and you can ask to be removed from a group at any time.',
+  ],
+  [
+    'Service providers',
+    'Google sign-in verifies your account. Your answers go directly from this website to a Google Apps Script service that stores them in a private Google Sheet in the organizers’ Google account; this website keeps no copy. The public pass counters on this website show only how many passes are sold and remaining, never student details. Google processes this information under its own policies. Public Instagram links take you to a separate service.',
+  ],
+  [
+    'Who can access records',
+    'Only organizer accounts listed by the primary administrator can open the registration spreadsheet and its dashboard; every organizer action is recorded. Records are not published as a public student directory, and the spreadsheet must stay restricted to organizers.',
+  ],
+  [
+    'Photography preferences',
+    'Event photographs and videos may be used for memories and promotion under the event terms. If you prefer not to be featured publicly, tell the organizers before the event or about a published image. This is not a guarantee that every incidental appearance can be prevented.',
+  ],
+  [
+    'Security',
+    'Google verifies the email you sign in with and the organizer accounts that use the dashboard. Pass allocation runs under a lock so passes cannot be over-allocated. No system can guarantee absolute security.',
+  ],
+  [
+    'Browser storage',
+    'This website stores only a motion preference locally. Google may use essential technologies in its own sign-in flow.',
+  ],
+  [
+    'Retention and deletion',
+    'The organizers keep records for event administration, payment reconciliation and unresolved support, accounting or legal issues, then review and delete what is no longer needed. There is no automatic deletion job or fixed deletion deadline. A review must include the spreadsheet and any organizer-held exports.',
+  ],
+  [
+    'Privacy questions and updates',
+    'Contact iiitkalyanifreshers@gmail.com to ask about access, correction, WhatsApp removal, photography preferences or deletion. The organizers may need to verify your identity first. This page shows its update date and notice version; material changes are reflected in the published notice and the registration form.',
+  ],
+];
+---
+
+<BaseLayout
+  title="Privacy Policy · Rubaru"
+  description="How Rubaru uses the information you enter when registering for MAITRI."
+>
+  <Navigation />
+  <main id="main" class="site-content information-page" tabindex="-1">
+    <p class="meta rb-eyebrow">Rubaru · Your information</p>
+    <h1 class="display-md">Privacy Policy</h1>
+    <p class="body-sm rb-body">Updated 13 October 2026 · Notice maitri-2026-v3</p>
+    <div class="information-copy">
+      {sections.map(([heading, body]) => (
+        <section>
+          <h2 class="heading-sm">{heading}</h2>
+          <p class="body">{body}</p>
+        </section>
+      ))}
+      <p class="body">
+        For privacy concerns,{' '}
+        <a href="mailto:iiitkalyanifreshers@gmail.com">email the organizers</a>. See{' '}
+        <a href="/contact/">Contact Us</a>, the <a href="/disclaimer/">Disclaimer</a> and the{' '}
+        <a href="/events/freshers-party/terms/">event terms</a>.
+      </p>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

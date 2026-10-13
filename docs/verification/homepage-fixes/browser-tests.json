@@ -1,0 +1,1118 @@
+{
+  "stats": {
+    "startTime": "2026-10-10T09:56:02.331Z",
+    "duration": 1405856.6619999998,
+    "expected": 158,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "file": "director.spec.ts",
+      "title": "T1 one wheel gesture completes exactly one stop",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 6570
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T2 input during transition is discarded without a queue",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 6947
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T3 trackpad inertia",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 7435
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T3c long inertia",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 8139
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T3b a fresh flick after settling is accepted",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 10736
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T4 desktop upward navigation reaches every previous stop",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 35181
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T10 desktop settled worlds have no overlapping visible layers",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 43522
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T4 mobile upward navigation reaches every previous stop",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 33239
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T10 mobile settled worlds have no overlapping visible layers",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 42162
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T5 reversal mid-transition completes the original move",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 6072
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T5b keys never queue; a later key goes back",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 9287
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T6 carousel drag and immediate wheel stay within Events",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 6212
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T6b horizontal wheel moves cards only",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4554
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T6c carousel arrows stay within Events",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4127
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T6d deliberate vertical wheel leaves Events",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 7033
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T7 swipe",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 5949
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T7b long swipe",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 7161
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T7c second swipe during a transition is ignored",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 7004
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T7e swipe down goes back",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 5669
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T7d sideways carousel swipe leaves the story held",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 5989
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T8 resizing a transition commits its target",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4529
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T8b crossing the mobile breakpoint preserves the stop",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4702
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "T9 reduced motion reaches every stop through short fades",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 14421
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "KEYS PageDown Space repeat suppression Home and End",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 14924
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "NAV Events cuts directly to the carousel",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3604
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "NAV Community goes to the community stop",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3545
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "NAV chapter rail selects the senior",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3570
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "FOOTER scrolling beyond the last stop hands off",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4488
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "FOOTER return to the stage preserves the final stop",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 8077
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "FOOTER next deliberate upward gesture returns a stop",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 10908
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "LIGHTBOX browse locks story and Escape restores focus",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4392
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "HISTORY each stop supports back and forward",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 12612
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "LIFE ambient motion holds the same stop",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 6029
+    },
+    {
+      "file": "director.spec.ts",
+      "title": "LIFE reduced motion disables ambient life",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2826
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "cursor gives the held world depth without advancing the story",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4660
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "cursor resets during transitions and never queues narrative input",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 7627
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "cards, controls and character gaze react to the real pointer and remain clickable",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2664
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "pause propagates from events to home and registration, and resume restores feedback",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3220
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "changing OS reduced motion clears pointer feedback immediately",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 1377
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "keyboard focus gets feedback and clears magnetic cursor movement",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 1532
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "leaving the window clears the cursor and scenery offset",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3525
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "native mobile menu traps focus, ignores story keys and restores focus /",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 9133
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "native mobile menu traps focus, ignores story keys and restores focus /events/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3597
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "mobile homepage menu jumps to the live events chapter, then opens registration",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 6114
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "homepage media chapter opens the dedicated gallery and back restores the stop",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 5010
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "homepage menu preserves the approved About chapter destination",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3571
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "homepage menu preserves the approved Media chapter destination",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3546
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "homepage menu preserves the approved Community chapter destination",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3510
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "homepage menu preserves the approved Join Rubaru chapter destination",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3459
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "navigation from another page restores the About story chapter",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 1851
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "navigation from another page restores the Community story chapter",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2024
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "navigation from another page restores the Join Rubaru story chapter",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 1838
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "unsupplied Join the WhatsApp community gives an honest response without moving the story",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3897
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "unsupplied Instagram gives an honest response without moving the story",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3881
+    },
+    {
+      "file": "life.spec.ts",
+      "title": "does not create a fake cursor or magnetic targets",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 1038
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "Memories all media fit and clip 1858x993",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 44367
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "Media gallery all items fit and clip 1858x993",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 6043
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "Memories all media fit and clip 1440x900",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 40522
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "Media gallery all items fit and clip 1440x900",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 5470
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "Memories all media fit and clip 1366x768",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 39932
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "Media gallery all items fit and clip 1366x768",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 5089
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "Memories all media fit and clip 1280x720",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 39532
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "Media gallery all items fit and clip 1280x720",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4901
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "Memories all media fit and clip 390x844",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 33283
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "Media gallery all items fit and clip 390x844",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4459
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "Memories all media fit and clip 844x390",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 36650
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "Media gallery all items fit and clip 844x390",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4422
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "lightbox swipe and focus containment /",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 5198
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "lightbox swipe and focus containment /media/?event=jamming-session",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 779
+    },
+    {
+      "file": "lightbox.spec.ts",
+      "title": "footer motion switches stage immediately and survives OS preference changes",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4249
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "archive/media 1440 /events/archive/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3652
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "archive/media 1440 /events/jamming-session/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4403
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "archive/media 1440 /events/esports/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4323
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "archive/media 1440 /media/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2765
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "archive/media 1440 /media/?event=jamming-session",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2707
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "archive/media 390 /events/archive/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3739
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "archive/media 390 /events/jamming-session/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4220
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "archive/media 390 /events/esports/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4278
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "archive/media 390 /media/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2723
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "archive/media 390 /media/?event=jamming-session",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2731
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "native media dialog keyboard deep links and restored focus 1440",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2469
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "native media dialog keyboard deep links and restored focus 390",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2358
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "gallery tiles balance into separate columns 1440",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 488
+    },
+    {
+      "file": "media.spec.ts",
+      "title": "gallery tiles balance into separate columns 390",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 499
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 8017
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /events/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 5465
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /events/freshers-party/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 5891
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /events/garba-night/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2356
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /events/next/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2163
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /events/jamming-session/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3831
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /events/esports/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3771
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /events/archive/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3147
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /media/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2248
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /events/freshers-party/register/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3341
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /events/garba-night/register/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3114
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /payment/status/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3129
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /403/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2522
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 1440 /404.html",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2211
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 6776
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /events/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 5334
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /events/freshers-party/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 5833
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /events/garba-night/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2362
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /events/next/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2082
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /events/jamming-session/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3668
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /events/esports/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3704
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /events/archive/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3214
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /media/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2188
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /events/freshers-party/register/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3226
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /events/garba-night/register/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3031
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /payment/status/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3128
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /403/",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2031
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "route 390 /404.html",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2074
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "every homepage stop has zero duplicate IDs and console errors",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 21104
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "SSR shells are adopted rather than replaced",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2131
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "opening world renders without JS 1440",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 1055
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "opening world renders without JS 390",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 977
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "pause motion persists across reload",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4407
+    },
+    {
+      "file": "pages.spec.ts",
+      "title": "mobile menu supports keyboard and Escape",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 878
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 1440 details",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4279
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 1440 review",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4439
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 1440 waiting",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4276
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 1440 confirmed",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4191
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 1440 failed",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4164
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 1440 dismissed",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4054
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 1440 fee",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4162
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 1440 free",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4297
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 1440 closed",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4038
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 1440 expired",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 4029
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 390 details",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3863
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 390 review",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3960
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 390 waiting",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3961
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 390 confirmed",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3957
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 390 failed",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3781
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 390 dismissed",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3924
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 390 fee",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3910
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 390 free",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3940
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 390 closed",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3817
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment state 390 expired",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3814
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment reduced and paused motion 1440",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 1392
+    },
+    {
+      "file": "payment-states.spec.ts",
+      "title": "payment reduced and paused motion 390",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 1293
+    },
+    {
+      "file": "payments.spec.ts",
+      "title": "unannounced fee disables registration",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 583
+    },
+    {
+      "file": "payments.spec.ts",
+      "title": "invalid fields focus the first accessible error",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 974
+    },
+    {
+      "file": "payments.spec.ts",
+      "title": "free event confirms directly",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 1990
+    },
+    {
+      "file": "payments.spec.ts",
+      "title": "mock checkout paid",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2046
+    },
+    {
+      "file": "payments.spec.ts",
+      "title": "mock checkout failed",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2267
+    },
+    {
+      "file": "payments.spec.ts",
+      "title": "mock checkout dismissed",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2419
+    },
+    {
+      "file": "payments.spec.ts",
+      "title": "mock checkout timeout",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2210
+    },
+    {
+      "file": "payments.spec.ts",
+      "title": "failed checkout retries a fresh order without a second registration",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3065
+    },
+    {
+      "file": "payments.spec.ts",
+      "title": "review edit updates attendee on the existing registration and uses the server price",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 1979
+    },
+    {
+      "file": "payments.spec.ts",
+      "title": "pending status refresh resumes the same order and restores editable details",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 3679
+    },
+    {
+      "file": "visual.spec.ts",
+      "title": "13 stop parity d",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 51558
+    },
+    {
+      "file": "visual.spec.ts",
+      "title": "13 stop parity m",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 42075
+    },
+    {
+      "file": "visual.spec.ts",
+      "title": "60 transition frame parity d",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 150727
+    },
+    {
+      "file": "visual.spec.ts",
+      "title": "60 transition frame parity m",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 104419
+    },
+    {
+      "file": "visual.spec.ts",
+      "title": "event illustration parity 1440",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2250
+    },
+    {
+      "file": "visual.spec.ts",
+      "title": "event illustration parity 390",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 2037
+    },
+    {
+      "file": "visual.spec.ts",
+      "title": "approved homepage unchanged d",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 28317
+    },
+    {
+      "file": "visual.spec.ts",
+      "title": "approved homepage unchanged m",
+      "status": "expected",
+      "attempts": 1,
+      "duration": 22352
+    }
+  ]
+}

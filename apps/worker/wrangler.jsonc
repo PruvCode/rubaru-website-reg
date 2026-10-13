@@ -1,0 +1,28 @@
+{
+  // NEW, isolated preview Worker for rubaru-website-reg. It must never take the name, routes or
+  // bindings of the original site's Workers (rubaru, rubaru-staging, rubaru-static) and has no
+  // database: Google Sheets is the registration store. scripts/check-worker.mjs enforces this.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "rubaru-reg-preview",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-09",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    // Registrations stay closed until the organisers say otherwise ("staging" for test accounts).
+    "REGISTRATION_MODE": "closed",
+    "STAGING_TEST_EMAILS": "",
+    // Public values. Fill in after the Google setup (docs/GOOGLE-SETUP.md).
+    "GOOGLE_CLIENT_ID": "",
+    "SCRIPT_C_URL": "",
+    "SCRIPT_B_URL": "https://script.google.com/macros/s/AKfycbwDjUKfPE-NS-1KflsCqtjxqkKigP1WgG5kBnXYN1BixQfGCXutIORFztTNTLS8hwjQhg/exec"
+  }
+  // Secret, never in this file: wrangler secret put SCRIPT_C_SIGNING_SECRET
+}
