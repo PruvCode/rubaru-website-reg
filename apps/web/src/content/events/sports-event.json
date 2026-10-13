@@ -1,0 +1,16 @@
+{
+  "title": "Sports Event",
+  "category": "Sports",
+  "lines": ["Sports", "Event"],
+  "status": "soon",
+  "date": "To be announced",
+  "time": "To be announced",
+  "venue": "To be announced",
+  "art": "sports",
+  "blurb": "Something’s coming to the field. New challenges. New rivalries. One community.",
+  "cta": "Discover",
+  "registration": {
+    "type": "none"
+  },
+  "order": 3
+}

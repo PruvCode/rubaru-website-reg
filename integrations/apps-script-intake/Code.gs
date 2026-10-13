@@ -241,9 +241,10 @@ function validate_(p) {
   if (['Hosteller', 'Day Scholar'].indexOf(p.residency) < 0) return invalid_('Choose hostel or day scholar.');
   if (!Object.prototype.hasOwnProperty.call(rule.tiers, p.tier)) return invalid_('Choose a pass.');
   if (p.termsVersion !== INTAKE.termsVersion || p.privacyAccepted !== true) return invalid_('Accept the current Terms & Conditions and privacy notice.');
+  // The WhatsApp number is required for every registration; group consent is separate and optional.
   var consent = p.whatsappConsent === true;
-  var phone = consent ? clean_(p.whatsappNumber, 16) : '';
-  if (consent && !/^\+91[6-9]\d{9}$/.test(phone)) return invalid_('Enter a valid 10-digit WhatsApp number, or untick WhatsApp consent.');
+  var phone = clean_(p.whatsappNumber, 16);
+  if (!/^\+91[6-9]\d{9}$/.test(phone)) return invalid_('Please enter a valid 10-digit WhatsApp number.');
   return {
     ok: true,
     value: {

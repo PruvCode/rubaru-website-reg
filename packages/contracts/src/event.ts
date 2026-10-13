@@ -19,6 +19,7 @@ export const EventArt = v.picklist([
   'connect',
   'gang',
   'selfie',
+  'sports',
 ]);
 const text = v.pipe(v.string(), v.minLength(1));
 const url = v.pipe(
@@ -175,6 +176,23 @@ export const EventContent = v.object({
 export type EventContent = v.InferOutput<typeof EventContent>;
 export type Event = EventContent & { slug: string };
 export type MediaContent = v.InferOutput<typeof MediaContent>;
+/**
+ * Upcoming vs past comes only from the event's explicit status ("ended" or "memories"), never from
+ * a missing, TBA or old date: a teaser with no confirmed date stays upcoming.
+ */
+export function isPast(e: Pick<Event, 'status'>): boolean {
+  return e.status === 'ended' || e.status === 'memories';
+}
+/**
+ * Badge/card state. "Registration open" only while registration is released and before it closes;
+ * afterwards an upcoming event shows as upcoming ("next"), never as ended.
+ */
+export function displayStatus(e: Event, released: boolean, now = Date.now()): Event['status'] {
+  if (e.status !== 'open' && e.status !== 'closing') return e.status;
+  const closes = e.registration.type === 'website' ? e.registration.closesAt : undefined;
+  if (!released || (closes && now > Date.parse(closes))) return 'next';
+  return e.status;
+}
 export function registrationHref(e: Event): string | null {
   // This build registers through the site's own forms only; 'native' (online checkout) events get no link.
   return e.registration.type === 'website'

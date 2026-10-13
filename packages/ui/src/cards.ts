@@ -48,3 +48,26 @@ export function MediaStates(o: {label?: string} = {}) {
   return '<figure class="rb-media is-soon" style="--rot:-1deg;--ratio:16/9"><div class="rb-media-img"><span class="rb-media-soon meta">Coming soon</span></div><figcaption><span class="rb-media-title">'+esc(o.label || 'Photos are coming soon.')+'</span></figcaption></figure>';
 }
 
+
+const MOTIFS = {
+  rings:
+    '<circle cx="100" cy="74" r="22"/><circle cx="100" cy="74" r="40" opacity=".7"/><circle cx="100" cy="74" r="58" opacity=".45"/><circle cx="100" cy="74" r="76" opacity=".25"/>' +
+    '<path d="M44 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM158 108l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor" stroke="none" opacity=".8"/>',
+  waves:
+    '<path d="M24 74c10-26 20-26 30 0s20 26 30 0 20-26 30 0 20 26 30 0 20-26 30 0"/>' +
+    '<path d="M24 74c10-14 20-14 30 0s20 14 30 0 20-14 30 0 20 14 30 0 20-14 30 0" opacity=".55"/>' +
+    '<path d="M138 30v26M138 30l14 4v22" /><circle cx="134" cy="57" r="4" fill="currentColor" stroke="none"/><circle cx="148" cy="61" r="4" fill="currentColor" stroke="none"/>',
+  field:
+    '<path d="M44 36h112l22 76H22z"/><path d="M100 36v76" opacity=".7"/><ellipse cx="100" cy="74" rx="22" ry="9" opacity=".7"/>' +
+    '<path d="M30 24q30-18 62-4M120 18q26-10 52 6" stroke-dasharray="6 6" opacity=".6"/>',
+};
+/** Event gallery card: never implies photos exist until approved media is published. */
+export function GalleryCard(o) {
+  o = o || {};
+  const g = o.gallery || {};
+  const has = g.count > 0;
+  return '<figure class="rb-gallery rb-gallery--' + esc(g.motif || 'rings') + (has ? ' has-media' : '') + (o.className ? ' ' + o.className : '') + '">' +
+    '<div class="rb-gallery-art"><svg viewBox="0 0 200 148" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (MOTIFS[g.motif] || MOTIFS.rings) + '</svg>' +
+    '<span class="rb-gallery-status meta">' + esc(has ? g.count + (g.count === 1 ? ' photo' : ' photos') : g.status || 'Gallery coming soon') + '</span></div>' +
+    '<figcaption><span class="rb-gallery-title">' + esc(g.title || '') + '</span><span class="rb-gallery-copy body-sm">' + esc(has ? 'View the gallery.' : g.copy || '') + '</span></figcaption></figure>';
+}

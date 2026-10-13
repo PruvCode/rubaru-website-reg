@@ -100,9 +100,11 @@ export function checkAnswers(year: Year, a: Partial<FormAnswers>): { ok: true; v
   const tier = a.ticket === 'early' ? 'EARLY' : a.ticket === 'regular' ? 'REGULAR' : null;
   if (!tier) return bad('Choose a pass.');
   if (a.terms !== true || a.privacy !== true) return bad('Accept the Terms & Conditions and the privacy notice.');
-  const whatsappConsent = a.whatsapp === true;
+  // WhatsApp number: required for every registration (event coordination).
+  // WhatsApp group consent: optional and separate; declining it never drops the number.
   const phone = normalizePhone(a.phone);
-  if (whatsappConsent && !phone) return bad('Enter a valid 10-digit WhatsApp number, or untick WhatsApp consent.');
+  if (!phone) return bad('Please enter a valid 10-digit WhatsApp number.');
+  const whatsappConsent = a.whatsapp === true;
   return {
     ok: true,
     value: {
@@ -113,8 +115,7 @@ export function checkAnswers(year: Year, a: Partial<FormAnswers>): { ok: true; v
       residency,
       tier,
       whatsappConsent,
-      // Kept only with consent: the number is collected for WhatsApp contact.
-      whatsappNumber: whatsappConsent ? phone : '',
+      whatsappNumber: phone,
     },
   };
 }

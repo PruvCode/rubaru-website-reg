@@ -70,6 +70,17 @@ export function eventArt(kind, w, h, opt) {
     out += rect(0, gy, w, h - gy, 0, 'forest-800');
     out += figure('stranger', { x: w * 0.3, y: gy + 4, s: 1.2 * k, pose: 'stand-back', mono: 'stranger-dark' }) + figure('stranger2', { x: w * 0.72, y: gy + 4, s: 1.2 * k, pose: 'stand-back', mono: 'stranger-dark' });
     out += star4(w * 0.2, 120 * k, 8 * k, 'mustard-300') + star4(w * 0.8, 90 * k, 6 * k, 'cream-50');
+  } else if (kind === 'sports') {
+    /* Teaser: abstract field markings and two silhouettes. No specific sport is implied. */
+    const top = gy - 150 * k, line = 'stroke="' + col('cream-50') + '" stroke-opacity=".55" stroke-width="' + nf(2 * k) + '" fill="none"';
+    out += rect(0, 0, w, h, 0, 'forest-700') + haloSVG(w * 0.5, top - 20 * k, 240 * k, 'mustard-500', 0.45);
+    out += '<path d="M' + nf(w * 0.22) + ',' + nf(top) + 'L' + nf(w * 0.78) + ',' + nf(top) + 'L' + nf(w * 0.96) + ',' + nf(gy) + 'L' + nf(w * 0.04) + ',' + nf(gy) + 'Z" fill="' + col('forest-600') + '" fill-opacity=".55"/>';
+    out += '<path d="M' + nf(w * 0.22) + ',' + nf(top) + 'L' + nf(w * 0.78) + ',' + nf(top) + 'L' + nf(w * 0.96) + ',' + nf(gy) + 'L' + nf(w * 0.04) + ',' + nf(gy) + 'ZM' + nf(w * 0.5) + ',' + nf(top) + 'V' + nf(gy) + '" ' + line + '/>';
+    out += '<ellipse cx="' + nf(w * 0.5) + '" cy="' + nf(gy - 68 * k) + '" rx="' + nf(78 * k) + '" ry="' + nf(24 * k) + '" ' + line + '/>';
+    out += '<path d="M' + nf(w * 0.14) + ',' + nf(top - 60 * k) + 'q' + nf(90 * k) + ',' + nf(-70 * k) + ' ' + nf(190 * k) + ',' + nf(-10 * k) + 'M' + nf(w * 0.62) + ',' + nf(top - 90 * k) + 'q' + nf(80 * k) + ',' + nf(-50 * k) + ' ' + nf(160 * k) + ',' + nf(10 * k) + '" stroke="' + col('mustard-300') + '" stroke-width="' + nf(2 * k) + '" stroke-dasharray="' + nf(10 * k) + ' ' + nf(8 * k) + '" fill="none" stroke-linecap="round"/>';
+    out += rect(0, gy, w, h - gy, 0, 'forest-800');
+    out += figure('stranger', { x: w * 0.34, y: gy + 4, s: 1.15 * k, pose: 'stand-back', mono: 'stranger-dark' }) + figure('stranger2', { x: w * 0.66, y: gy + 4, s: 1.15 * k, pose: 'stand-back', mono: 'stranger-dark' });
+    out += star4(w * 0.18, 110 * k, 8 * k, 'mustard-300') + star4(w * 0.84, 84 * k, 6 * k, 'cream-50');
   } else if (kind === 'jam') {
     out += rect(0, 0, w, h, 0, 'forest-800') + prop('light', { x: w * 0.18, y: 90 * k, s: 1.2 * k, r: 18 }) + haloSVG(w * 0.5, gy - 120 * k, 260 * k, 'mustard-500', 0.5);
     out += rect(0, gy, w, h - gy, 0, 'forest-900') + rect(w * 0.12, gy - 16 * k, w * 0.76, 18 * k, 4, 'terracotta-500');

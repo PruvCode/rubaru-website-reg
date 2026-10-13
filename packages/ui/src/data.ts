@@ -7,7 +7,7 @@
  */
 
 export type EventStatus = 'soon' | 'next' | 'open' | 'closing' | 'live' | 'ended' | 'memories';
-export type EventArt = 'party' | 'garba' | 'jam' | 'esports' | 'culture' | 'mystery' | 'connect' | 'gang' | 'selfie';
+export type EventArt = 'party' | 'garba' | 'jam' | 'esports' | 'culture' | 'mystery' | 'connect' | 'gang' | 'selfie' | 'sports';
 
 export interface StageEvent {
   slug: string;
@@ -58,8 +58,20 @@ export const EVENTS: StageEvent[] = [{slug: 'coming-soon', title: 'Something’s
 export const ARCHIVE: StageEvent[] = [];
 export const MEDIA: MediaItem[] = [];
 export const STORY_MEDIA: MediaItem[] = [{"title":"The laugh","meta":"Story illustration","kind":"connect","ratio":"4/5","r":0},{"title":"The rhythm","meta":"Story illustration","kind":"party","ratio":"4/5","r":0},{"title":"The circle","meta":"Story illustration","kind":"garba","ratio":"4/5","r":0},{"title":"The gang","meta":"Story illustration","kind":"gang","ratio":"4/5","r":0}];
+/** One gallery per event. count > 0 only when approved photos exist for that event. */
+export interface Gallery {
+  id: string;
+  event: string;
+  title: string;
+  status: string;
+  copy: string;
+  motif: 'rings' | 'waves' | 'field';
+  count?: number;
+}
+export const GALLERIES: Gallery[] = [];
 export const LINKS = {join: '/join/', about: '/about/', history: '/history/', team: '/team/', email: '', instagram: '', whatsapp: ''};
-export function setContent(c: {events?: StageEvent[]; archive?: StageEvent[]; media?: MediaItem[]; storyMedia?: MediaItem[]; assets?: Partial<Assets>; links?: Partial<typeof LINKS>}): void {
+export function setContent(c: {events?: StageEvent[]; archive?: StageEvent[]; media?: MediaItem[]; storyMedia?: MediaItem[]; assets?: Partial<Assets>; links?: Partial<typeof LINKS>; galleries?: Gallery[]}): void {
+  if (c.galleries) GALLERIES.splice(0, GALLERIES.length, ...c.galleries);
   if (c.events) EVENTS.splice(0, EVENTS.length, ...c.events);
   if (c.archive) ARCHIVE.splice(0, ARCHIVE.length, ...c.archive);
   if (c.media) MEDIA.splice(0, MEDIA.length, ...c.media);

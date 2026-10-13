@@ -185,12 +185,20 @@ test('mobile homepage menu jumps to the live events chapter, then opens registra
   await expect(page.getByRole('heading', { name: /THE STORIES STAY/ })).toBeVisible();
 });
 
-test('homepage media chapter opens the dedicated gallery and back restores the stop', async ({
+test('homepage media chapter opens the dedicated galleries and back restores the stop', async ({
   page,
 }) => {
   await open(page, 9);
-  await page.getByRole('link', { name: /See all media/i }).click();
+  await page
+    .locator('.rb-world:not([hidden])')
+    .getByRole('link', { name: 'View galleries' })
+    .click();
   await expect(page).toHaveURL(/\/media\/$/);
+  await expect(
+    page.getByRole('heading', { name: 'THE MEMORIES ARE YET TO BE CAPTURED.' }),
+  ).toBeVisible();
+  for (const id of ['maitri', 'jamming-session', 'sports-event'])
+    await expect(page.locator('#gallery-' + id)).toBeVisible();
   await page.goBack();
   await page.waitForFunction(
     () => (document.getElementById('home') as any)?.__rubaru?.index() === 9,

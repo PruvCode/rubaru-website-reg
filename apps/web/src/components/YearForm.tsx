@@ -15,7 +15,7 @@ const DOMAIN = 'iiitkalyani.ac.in';
 export const CONFIRMATION =
   'Your MAITRI registration request has been received. Your ticket will be confirmed after eligibility and offline payment verification by the organizers. Submission does not guarantee availability.';
 const WHATSAPP_GROUP =
-  'I would like to be added to the RUBARU: MAITRI WhatsApp group. I understand that other group members may be able to view my phone number.';
+  'I agree to be added to the MAITRI WhatsApp group. I understand that other group members may be able to see my phone number.';
 
 const stroke = {
   fill: 'none',
@@ -260,8 +260,8 @@ export default function YearForm({
     if (!values.residence) e.residence = 'Choose hostel or day scholar.';
     if (!values.ticket) e.ticket = 'Choose a pass.';
     const phone = values.phone.replace(/[\s()-]/g, '');
-    if (values.whatsapp && !/^(?:\+?91|0)?[6-9]\d{9}$/.test(phone))
-      e.phone = 'Enter your 10-digit WhatsApp number, with or without +91.';
+    if (!/^(?:\+?91|0)?[6-9]\d{9}$/.test(phone))
+      e.phone = 'Please enter a valid 10-digit WhatsApp number.';
     if (!values.terms) e.terms = 'Accept the Terms & Conditions to register.';
     if (!values.privacy) e.privacy = 'Accept the privacy notice to register.';
     return e;
@@ -287,7 +287,7 @@ export default function YearForm({
       idToken: identity!.credential,
       answers: {
         ...values,
-        phone: values.whatsapp ? values.phone : '',
+        phone: values.phone,
         name: values.name.trim(),
         branch: values.branch.trim(),
       },
@@ -503,9 +503,8 @@ export default function YearForm({
           label="WhatsApp number"
           value={values.phone}
           error={errors.phone}
-          hint="Only needed if you opt into the WhatsApp group. Otherwise, updates go to your college email."
-          optional={!values.whatsapp}
-          required={values.whatsapp}
+          hint="Required for registration and essential event coordination."
+          required
           onInput={(v) => set('phone', v)}
           type="tel"
           inputMode="tel"
@@ -520,10 +519,7 @@ export default function YearForm({
               checked={values.whatsapp}
               onChange={(e) => set('whatsapp', e.currentTarget.checked)}
             />
-            <span>
-              {WHATSAPP_GROUP} (Optional. You can register without joining; you will still be
-              contacted by email about your payment.)
-            </span>
+            <span>{WHATSAPP_GROUP} (Optional. You can register without joining the group.)</span>
           </label>
           <small>
             To opt out later, email{' '}

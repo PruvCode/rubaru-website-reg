@@ -414,10 +414,11 @@ export function mountHomepage(el: HTMLElement & { __rubaru?: any }, o?: Homepage
     if (b) { go(chapterStop(+b.getAttribute('data-rb-ch')), { src: 'rail' }); return; }
     if (e.target.closest && e.target.closest('[data-go]')) { navigate(1, 'button'); return; }
     const mc = e.target.closest && e.target.closest('.rb-memcard');
+    if (mc && mc.tagName === 'A') return; // gallery link: let it navigate
     if (mc && mc.tabIndex === 0) { openLightbox(+mc.getAttribute('data-mem')); return; }
     if (e.target.closest && e.target.closest('[data-rb-archive]')) { openLightbox(0); }
   });
-  on(el, 'keydown', function (e) { const mc = e.target.closest && e.target.closest('.rb-memcard'); if (mc && mc.tabIndex === 0 && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLightbox(+mc.getAttribute('data-mem')); } });
+  on(el, 'keydown', function (e) { const mc = e.target.closest && e.target.closest('.rb-memcard'); if (mc && mc.tagName !== 'A' && mc.tabIndex === 0 && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLightbox(+mc.getAttribute('data-mem')); } });
   if (useHistory) on(window, 'popstate', function (e) { const i = e.state && e.state.rbStop != null ? e.state.rbStop : stopIndex((location.hash || '').slice(1)); if (i >= 0 && i !== S.index) { fromPop = true; go(i, { src: 'history' }); } });
   if (mq && o.reducedMotion == null) { const mqf = function () { setMotion(motionOff); }; on(mq, 'change', mqf); }
   /* Resize commits the target before refitting or switching the artboard. */

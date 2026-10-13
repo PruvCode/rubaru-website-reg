@@ -8,6 +8,7 @@ const routes = [
   '/events/freshers-party/',
   '/events/next/',
   '/events/jamming-session/',
+  '/events/sports-event/',
   '/events/imperium/',
   '/events/archive/',
   '/media/',

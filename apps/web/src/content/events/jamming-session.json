@@ -1,14 +1,16 @@
 {
   "title": "Jamming Session",
-  "category": "Previous event",
+  "category": "Music & open stage",
   "lines": ["Jamming", "Session"],
-  "status": "ended",
-  "date": "",
+  "status": "soon",
+  "date": "To be announced",
+  "time": "To be announced",
+  "venue": "To be announced",
   "art": "jam",
-  "blurb": "Singing, guitar, music, stand-up comedy, dance and open performances.",
-  "activities": ["Singing", "Guitar and music", "Stand-up comedy", "Dance", "Open performances"],
+  "blurb": "One mic. Endless possibilities. Music, voices, rhythm and a stage for everyone.",
+  "cta": "Discover",
   "registration": {
     "type": "none"
   },
-  "order": 4
+  "order": 2
 }

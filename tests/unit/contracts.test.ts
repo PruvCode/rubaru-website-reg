@@ -1,10 +1,13 @@
+import fs from 'node:fs';
 import {
   answersSchema,
   CreateRegistrationRequest,
+  displayStatus,
   EventContent,
   Fee,
   fieldSchema,
   IndianMobile,
+  isPast,
   RealMediaContent,
   Registration,
 } from '@rubaru/contracts';
@@ -113,4 +116,34 @@ it('local video accepts MP4 and photo rejects it', () => {
   };
   expect(v.safeParse(RealMediaContent, item).success).toBe(true);
   expect(v.safeParse(RealMediaContent, { ...item, kind: 'photo' }).success).toBe(false);
+});
+
+describe('event status model', () => {
+  const read = (slug: string) => ({
+    ...JSON.parse(fs.readFileSync('apps/web/src/content/events/' + slug + '.json', 'utf8')),
+    slug,
+  });
+  const maitri = read('freshers-party');
+  const deadline = Date.parse(maitri.registration.closesAt);
+  it('a TBA teaser is upcoming, never past, and has no invented date', () => {
+    for (const slug of ['jamming-session', 'sports-event', 'next']) {
+      const e = read(slug);
+      expect(isPast(e)).toBe(false);
+      expect(displayStatus(e, false)).toBe('soon');
+      expect(e.date).not.toMatch(/\d/);
+      expect(e.venue).not.toMatch(/auditorium|hall|ground/i);
+    }
+  });
+  it('MAITRI: registration open before the deadline, upcoming (not ended) after it', () => {
+    expect(new Date(deadline).toISOString()).toBe('2026-10-20T18:29:00.000Z');
+    expect(displayStatus(maitri, true, deadline - 60000)).toBe('open');
+    expect(displayStatus(maitri, true, deadline + 60000)).toBe('next');
+    expect(displayStatus(maitri, false, deadline - 60000)).toBe('next');
+    expect(isPast(maitri)).toBe(false);
+    expect(maitri.date).toBe('Sunday, 25 October 2026');
+  });
+  it('only explicitly ended events are past: IMPERIUM is, Garba Night does not exist', () => {
+    expect(isPast(read('imperium'))).toBe(true);
+    expect(fs.existsSync('apps/web/src/content/events/garba-night.json')).toBe(false);
+  });
 });

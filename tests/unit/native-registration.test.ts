@@ -17,7 +17,7 @@ const answers = {
   food: 'Vegetarian',
   residence: 'Hostel',
   ticket: 'early',
-  phone: '',
+  phone: '98765 43210',
   whatsapp: false,
   terms: true,
   privacy: true,
@@ -36,7 +36,7 @@ const payload = () => ({
   residency: 'Hosteller',
   tier: 'EARLY',
   whatsappConsent: false,
-  whatsappNumber: '',
+  whatsappNumber: '+919876543210',
 });
 
 class Sheet {
@@ -228,11 +228,13 @@ describe('native intake and private import', () => {
     expect(registrationMode('open', NOW)).toBe('closed');
     expect(registrationMode('staging', Date.parse(MAITRI.deadline) + 1)).toBe('closed');
   });
-  it('protects formula cells, drops declined WhatsApp data and records opt-in only', async () => {
+  it('protects formula cells, keeps the required number when group consent is declined, records opt-in only', async () => {
     const h = harness();
     await h.send({ ...payload(), name: '=IMPORTXML("x")', whatsappNumber: '+919876543210' });
     expect(h.sheets.WebsiteIntake.rows[1][3]).toMatch(/^'=/);
-    expect(h.sheets.WebsiteIntake.rows[1][9]).toBe('');
+    // Column J keeps the number (escaped so Sheets stores text); column K records the declined group.
+    expect(h.sheets.WebsiteIntake.rows[1][9]).toBe("'+919876543210");
+    expect(h.sheets.WebsiteIntake.rows[1][10]).toBe('NO');
     expect(h.sheets.WebsiteIntake.rows[1].slice(20)).toEqual(['', '']);
     const h2 = harness();
     const p = { ...payload(), whatsappConsent: true, whatsappNumber: '+919876543210' };
@@ -416,6 +418,77 @@ describe('deadline, scheduled import and lock-free counts', () => {
   });
 });
 
+describe('WhatsApp number required, group consent optional', () => {
+  it('the Worker requires a valid number in both years, accepts 10-digit and +91 forms, and keeps it without consent', () => {
+    for (const year of ['FIRST', 'SECOND'] as const) {
+      const number = year === 'FIRST' ? '1700' : '1450';
+      for (const phone of ['', '   ', '98765', 'abcdefghij', '+1 5551234567'])
+        expect(checkAnswers(year, { ...answers, number, phone })).toMatchObject({
+          ok: false,
+          message: 'Please enter a valid 10-digit WhatsApp number.',
+        });
+      for (const [phone, whatsapp] of [
+        ['9876543210', false],
+        ['+91 98765 43210', false],
+        ['09876543210', true],
+      ] as const) {
+        const out = checkAnswers(year, { ...answers, number, phone, whatsapp });
+        expect(out).toMatchObject({
+          ok: true,
+          value: { whatsappNumber: '+919876543210', whatsappConsent: whatsapp },
+        });
+      }
+    }
+  });
+  it('Script C refuses a missing or malformed number even when the Worker is bypassed', async () => {
+    const h = harness();
+    for (const whatsappNumber of ['', '9876543210', '+91123', '+919876543210x'])
+      expect(await h.send({ ...payload(), whatsappNumber })).toMatchObject({
+        code: 'INVALID',
+        message: 'Please enter a valid 10-digit WhatsApp number.',
+      });
+    expect(h.sheets.WebsiteIntake.rows).toHaveLength(1);
+    expect(await h.send({ ...payload(), whatsappConsent: true })).toMatchObject({ ok: true });
+    expect(h.sheets.WebsiteIntake.rows[1].slice(9, 11)).toEqual(["'+919876543210", 'YES']);
+    expect(h.sheets.WebsiteIntake.rows[1][20]).toBe(MAITRI.whatsappConsentVersion);
+  });
+  it('the Script A importer accepts a valid number with consent NO and refuses a missing number', async () => {
+    const h = harness();
+    await h.send(payload());
+    // Sheets returns the text value without the formula-escape apostrophe.
+    h.sheets.WebsiteIntake.rows[1][9] = '+919876543210';
+    const blank = [...h.sheets.WebsiteIntake.rows[1]];
+    blank[0] = 'MAI-NOPHONE00000';
+    blank[1] = 'WEB-' + randomUUID();
+    blank[4] = 'other@iiitkalyani.ac.in';
+    blank[5] = '1451';
+    blank[9] = '';
+    h.sheets.WebsiteIntake.rows.push(blank);
+    Object.assign(h.context, {
+      HEADERS: h.context.REGISTRATION_HEADERS,
+      checkAdmin: () => 'admin',
+      withLock: (fn: () => any) => fn(),
+      spreadsheet: () => ({ getSheetByName: (n: string) => h.sheets[n] }),
+      registrations: () => h.sheets.Registrations,
+      records: () => h.sheets.Registrations.rows.slice(1),
+      validNumber: () => true,
+      validEmail: () => true,
+      safeText: h.context.cell_,
+      logAction: (action: string, id: string, actor: string, detail: string) =>
+        h.sheets.Audit.appendRow([new Date(), action, id, actor, detail]),
+    });
+    vm.runInContext(
+      fs.readFileSync('integrations/apps-script-intake/PrivateImport.gs', 'utf8'),
+      h.context,
+    );
+    expect(h.context.importWebsiteRequests()).toEqual({ imported: 1 });
+    expect(h.sheets.Registrations.rows[1].slice(9, 11)).toEqual(["'+919876543210", 'NO']);
+    expect(
+      h.sheets.Audit.rows.filter((r) => r[1] === 'WEBSITE_IMPORT_INVALID').map((r) => r[2]),
+    ).toEqual(['MAI-NOPHONE00000']);
+  });
+});
+
 describe('Worker identity and server guards', () => {
   async function google(claims: Record<string, unknown> = {}) {
     const pair = await crypto.subtle.generateKey(
@@ -541,7 +614,10 @@ describe('Worker identity and server guards', () => {
       { food: '__proto__' },
       { residence: 'constructor' },
       { terms: false },
-      { whatsapp: true },
+      { phone: '' },
+      { phone: '12345' },
+      { phone: '5876543210' },
+      { phone: '', whatsapp: true },
     ])
       expect(checkAnswers('SECOND', { ...answers, ...change })).toMatchObject({ ok: false });
   });

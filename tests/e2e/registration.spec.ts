@@ -201,7 +201,8 @@ test('a student registers on the page itself: sign in, fill, submit, see the reg
   const summary = f.getByRole('alert');
   await expect(summary).toContainText('Sign in with your college Google account.');
   await expect(summary).toContainText('Enter your First Year registration number (1613–1852).');
-  await expect(summary).not.toContainText('Enter your 10-digit WhatsApp number');
+  await expect(summary).toContainText('Please enter a valid 10-digit WhatsApp number.');
+  await expect(f.getByLabel(/I agree to be added to the MAITRI WhatsApp group/)).not.toBeChecked();
   await expect(summary).toContainText('Accept the Terms & Conditions to register.');
   expect(posts).toHaveLength(0);
   await signIn(page, 'first');
@@ -248,6 +249,39 @@ test('a student registers on the page itself: sign in, fill, submit, see the reg
     'You have already registered for RUBARU: MAITRI.',
   );
   expect(registered.size).toBe(1);
+});
+
+test('the WhatsApp number is required in both year forms; group consent stays optional', async ({
+  page,
+}) => {
+  for (const [year, number] of [
+    ['first', '1700'],
+    ['second', '1450'],
+  ] as const) {
+    await page.goto(PAGE);
+    await card(page, year).getByRole('button', { name: 'Register now' }).click();
+    const f = form(page, year);
+    await signIn(
+      page,
+      year,
+      year === 'first' ? 'fresher26101@iiitkalyani.ac.in' : 'senior25101@iiitkalyani.ac.in',
+    );
+    await fill(page, year, number);
+    for (const bad of ['', '12345', '5876543210']) {
+      await f.getByLabel(/WhatsApp number/).fill(bad);
+      await f.getByRole('button', { name: 'Submit registration' }).click();
+      await expect(f.getByRole('alert')).toContainText(
+        'Please enter a valid 10-digit WhatsApp number.',
+      );
+    }
+    expect(posts).toHaveLength(0);
+    await expect(f.getByLabel(/WhatsApp group/)).not.toBeChecked();
+    await f.getByLabel(/WhatsApp number/).fill('+91 98765 43210');
+    await f.getByRole('button', { name: 'Submit registration' }).click();
+    await expect(f.getByRole('heading', { name: /^MAI-/ })).toBeVisible();
+    expect(posts.at(-1)?.body.answers).toMatchObject({ phone: '+91 98765 43210', whatsapp: false });
+    posts = [];
+  }
 });
 
 test('only a college Google account can register', async ({ page }) => {

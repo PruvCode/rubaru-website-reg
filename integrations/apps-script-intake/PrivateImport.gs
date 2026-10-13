@@ -53,7 +53,7 @@ function importWebsiteRequestsAs_(actor) {
       var valid = /^MAI-[A-Z0-9]{12}$/.test(id) && /^WEB-[A-Za-z0-9-]{16,64}$/.test(String(r[1])) &&
         validNumber(r[2], r[5]) && validEmail(r[4]) && ['EARLY', 'REGULAR'].indexOf(r[11]) >= 0 &&
         r[12] === '' && r[13] === '' && r[14] === 'PENDING_REVIEW' && r[15] === 'NOT_VERIFIED' && r[16] === 'SUBMITTED' &&
-        ['YES', 'NO'].indexOf(r[10]) >= 0 && !(r[10] === 'NO' && r[9] !== '');
+        /^\+91[6-9]\d{9}$/.test(String(r[9]).replace(/^'/, '')) && ['YES', 'NO'].indexOf(r[10]) >= 0;
       if (!valid) return once('WEBSITE_IMPORT_INVALID', id, 'Website intake row failed validation. Not imported; review WebsiteIntake.');
       // The authoritative duplicate check runs under A's lock, with eligibility and payment operations.
       var duplicate = all.some(function (row) {

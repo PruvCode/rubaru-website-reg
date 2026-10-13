@@ -217,10 +217,22 @@ test('MAITRI facts and the events line-up match the approved 13 October correcti
     ' ',
   );
   const home = await (await page.request.get(origin + '/')).text();
-  for (const name of ['RUBARU: MAITRI', 'Next Experience']) expect(upcoming).toContain(name);
-  for (const name of ['IMPERIUM', 'Jamming Session']) expect(archive).toContain(name);
-  for (const name of ['MAITRI', 'IMPERIUM', 'Jamming', 'Next']) expect(home).toContain(name);
+  for (const name of ['MAITRI', 'Jamming', 'Sports', 'Next']) expect(upcoming).toContain(name);
+  expect(archive).toContain('IMPERIUM');
+  for (const name of ['Jamming', 'Sports']) expect(archive).not.toContain(name);
+  for (const name of ['MAITRI', 'IMPERIUM', 'Jamming', 'Sports', 'Next'])
+    expect(home).toContain(name);
+  for (const slug of ['jamming-session', 'sports-event']) {
+    const teaser = (
+      await (await page.request.get(origin + '/events/' + slug + '/')).text()
+    ).replace(/\s+/g, ' ');
+    expect(teaser).toContain('To be announced');
+    expect(teaser).not.toMatch(/Ended|1 October|Auditorium|Registrations? closed/i);
+  }
+  const media = await (await page.request.get(origin + '/media/')).text();
+  expect(media).toContain('THE MEMORIES ARE YET TO BE CAPTURED.');
+  expect(media).not.toMatch(/<img[^>]+(?:photo|media)/i);
   for (const html of [upcoming, archive, home]) expect(html).not.toMatch(/Garba|Esports Night/i);
-  for (const slug of ['freshers-party', 'imperium', 'jamming-session', 'next'])
+  for (const slug of ['freshers-party', 'imperium', 'jamming-session', 'sports-event', 'next'])
     expect((await page.request.get(origin + '/events/' + slug + '/')).status()).toBe(200);
 });
