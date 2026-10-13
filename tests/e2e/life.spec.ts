@@ -50,7 +50,7 @@ test('cards, controls and character gaze react to the real pointer and remain cl
   expect(await card.evaluate((e) => getComputedStyle(e).rotate)).not.toBe('none');
   const face = card.locator('[data-face]').first();
   expect(await face.evaluate((e) => getComputedStyle(e).translate)).not.toBe('none');
-  const register = card.getByRole('link', { name: 'Register', exact: true });
+  const register = card.getByRole('link', { name: 'Register now', exact: true });
   await register.hover();
   await expect(register).toHaveAttribute('data-cursor', 'on');
   await register.click();
@@ -102,7 +102,7 @@ test('keyboard focus gets feedback and clears magnetic cursor movement', async (
   await page
     .locator('.rb-ecard')
     .first()
-    .getByRole('link', { name: 'Register', exact: true })
+    .getByRole('link', { name: 'Register now', exact: true })
     .focus();
   expect(
     await page
@@ -174,7 +174,7 @@ test('mobile homepage menu jumps to the live events chapter, then opens registra
   expect((await state(page)).index).toBe(7);
   await page
     .locator('.rb-world:not([hidden])')
-    .getByRole('link', { name: 'Register', exact: true })
+    .getByRole('link', { name: 'Register now', exact: true })
     .click();
   await expect(page).toHaveURL(/freshers-party\/register/);
   await page.goBack();

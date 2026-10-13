@@ -146,6 +146,7 @@ for (const width of [1440, 390])
     await ref.evaluate(() => document.fonts.ready);
     // Match the original artboard height to compare the preserved illustration,
     // independently of its new responsive container height.
+    await page.addStyleTag({ content: '.rb-evp-cta{visibility:hidden!important}' });
     await page.locator('.rb-evp-art').evaluate((e) => ((e as HTMLElement).style.height = '380px'));
     await ref.locator('.rb-evp-art').evaluate((e) => ((e as HTMLElement).style.height = '380px'));
     expect(

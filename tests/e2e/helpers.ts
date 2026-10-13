@@ -116,7 +116,10 @@ export async function assertStop(page: Page, index: number) {
   expect((await state(page)).index).toBe(index);
 }
 
-/** Answers the fixture build's live pass counter (tests/e2e/registration.spec.ts runs the real stand-in). */
+/**
+ * Stands in for the Worker's same-origin /api/config and /api/availability on the static test
+ * servers. The real Worker and Script C are covered by tests/unit/native-registration.test.ts.
+ */
 export async function stubCounters(page: Page) {
   const tier = (price: number, capacity: number) => ({
     price,
@@ -132,10 +135,15 @@ export async function stubCounters(page: Page) {
     soldOut: false,
     open: true,
   });
-  await page.route('http://127.0.0.1:4331/**', (route) =>
+  await page.route('**/api/config', (route) =>
     route.fulfill({
       contentType: 'application/json',
-      headers: { 'Access-Control-Allow-Origin': '*' },
+      body: JSON.stringify({ ok: true, mode: 'closed', googleClientId: null }),
+    }),
+  );
+  await page.route('**/api/availability', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
       body: JSON.stringify({
         ok: true,
         event: 'RUBARU: MAITRI',

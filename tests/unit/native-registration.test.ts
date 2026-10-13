@@ -340,6 +340,16 @@ describe('deadline, scheduled import and lock-free counts', () => {
       vi.useRealTimers();
     }
   });
+  it('consumes a write nonce only under the lock: a busy lock does not burn it, a replay is refused', async () => {
+    const h = harness();
+    const envelope = JSON.stringify(await signEnvelope(secret, payload(), NOW));
+    h.setLocked();
+    expect(h.context.intake_(envelope, NOW)).toMatchObject({ code: 'UNAVAILABLE' });
+    h.context.LockService.getScriptLock().releaseLock();
+    expect(h.context.intake_(envelope, NOW)).toMatchObject({ ok: true });
+    expect(h.context.intake_(envelope, NOW)).toMatchObject({ code: 'REPLAYED' });
+    expect(h.sheets.WebsiteIntake.rows).toHaveLength(2);
+  });
   it('serves signed count reads even while a registration holds the lock', async () => {
     const h = harness();
     h.setLocked();

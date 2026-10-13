@@ -159,15 +159,23 @@ function authenticate_(raw, now) {
   var expected = hex_(Utilities.computeHmacSha256Signature('v1.' + env.ts + '.' + env.nonce + '.' + env.payload, secret));
   if (!sameText_(expected, env.sig)) return { refusal: { ok: false, code: 'UNAUTHORIZED' } };
   if (Math.abs(now - env.ts) > MAX_SKEW_MS) return { refusal: { ok: false, code: 'EXPIRED' } };
-  var cache = CacheService.getScriptCache();
-  var nonceKey = 'nonce:' + env.nonce;
-  if (cache.get(nonceKey)) return { refusal: { ok: false, code: 'REPLAYED' } };
-  cache.put(nonceKey, '1', NONCE_TTL_S);
   try {
-    return { payload: JSON.parse(env.payload) };
+    return { payload: JSON.parse(env.payload), nonce: env.nonce };
   } catch (err) {
     return { refusal: { ok: false, code: 'INVALID', message: 'Invalid request.' } };
   }
+}
+/**
+ * Single use of a signed envelope. CacheService has no atomic check-and-set, so for writes this is
+ * called while holding the script lock (no two writers can both see the nonce as unused). Signed
+ * count reads consume it outside the lock: a race there only repeats a read-only answer.
+ */
+function consumeNonce_(nonce) {
+  var cache = CacheService.getScriptCache();
+  var key = 'nonce:' + nonce;
+  if (cache.get(key)) return false;
+  cache.put(key, '1', NONCE_TTL_S);
+  return true;
 }
 
 /* ── Validation (repeats the Worker's checks: the sheet must never trust the network) ───────── */
@@ -285,6 +293,7 @@ function intake_(raw, now) {
   if (auth.refusal) return auth.refusal;
   var props = PropertiesService.getScriptProperties();
   if (auth.payload && auth.payload.action === 'counts') {
+    if (!consumeNonce_(auth.nonce)) return { ok: false, code: 'REPLAYED' };
     var cache = CacheService.getScriptCache();
     var hit = cache.get('counts');
     if (hit) return JSON.parse(hit);
@@ -295,6 +304,7 @@ function intake_(raw, now) {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return { ok: false, code: 'UNAVAILABLE' };
   try {
+    if (!consumeNonce_(auth.nonce)) return { ok: false, code: 'REPLAYED' };
     return lockedIntake_(auth.payload, props, now);
   } finally {
     SpreadsheetApp.flush();

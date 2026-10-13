@@ -1,5 +1,7 @@
 # Google account steps — isolated staging only
 
+Registration closes **Tuesday, 20 October 2026, 11:59 PM IST** (`2026-10-20T23:59:00+05:30`). Script C, the Worker and the page all enforce this time; imports and organiser actions keep working afterwards.
+
 Use **iiitkalyanifreshers@gmail.com**. Keep the existing production site, Workers, D1, secrets and original repository unchanged. The test spreadsheet found in the authorized Drive account is **MAITRI REGISTRATION TEST**:
 https://docs.google.com/spreadsheets/d/1p-sbPOl-cso31V4B2boQc7qA0rhHeZ2icGz44PoUOks/edit
 
@@ -10,7 +12,13 @@ https://script.google.com/home/projects/1OybQyVknvPx628IFqbnvEAApK39qWhE3W8btr82
 
 Add a new `.gs` file named `PrivateImport` containing `integrations/apps-script-intake/PrivateImport.gs`. Keep its current Code.gs and 22-column ledger. Do not install the obsolete `integrations/google-apps-script` directory.
 
-After Step 2 creates the intake tabs, run `importWebsiteRequests` once and then `installWebsiteImportTrigger` (one-minute trigger). These functions require the identified admin and use A's existing helpers. Optionally add `.addItem("Import Website Requests", "importWebsiteRequests")` to the existing MAITRI Admin menu. No public deployment is involved.
+After Step 2 creates the intake tabs, signed in as **iiitkalyanifreshers@gmail.com**, in the Script A editor:
+
+1. Select `importWebsiteRequests` in the function dropdown → **Run** → approve the permissions Google shows. The result is `{ imported: 0 }` on an empty inbox.
+2. Select `installWebsiteImportTrigger` → **Run**. It removes any older trigger that pointed at `importWebsiteRequests` and installs a one-minute trigger for `importWebsiteRequestsScheduled`.
+3. Open **Triggers** (clock icon): exactly one trigger, function `importWebsiteRequestsScheduled`, time-driven, every minute, owner iiitkalyanifreshers@gmail.com. After a few minutes, **Executions** shows it completing (no failures).
+
+Why a separate scheduled entry: time-driven triggers have no UI and may have no "active user", so `importWebsiteRequestsScheduled` checks the trigger's effective user (the admin) instead of Script A's interactive `checkAdmin()`. Invalid or conflicting intake rows are written to `Audit` once (`WEBSITE_IMPORT_INVALID` / `WEBSITE_IMPORT_CONFLICT`) and skipped; they never stop other rows. Optionally add `.addItem("Import Website Requests", "importWebsiteRequests")` to the existing MAITRI Admin menu. No public deployment is involved.
 
 ## 2. Separate Script C project
 
@@ -24,7 +32,7 @@ Create or use a **separate, intake-only** Apps Script project. Paste `integratio
 | STAGING_TEST_EMAILS | `ece25188@iiitkalyani.ac.in` |
 | PRIVATE_IMPORT_READY | `false` until the private A importer and trigger are installed/tested |
 
-Run `setupWebsiteIntake_` as the admin. It verifies the canonical schema and creates only `WebsiteIntake` and `WebsiteAudit`; it refuses incompatible existing tabs. It does not erase or recreate anything.
+Select `setupWebsiteIntake` in the function dropdown and **Run** it as the admin. It verifies the canonical schema and creates only `WebsiteIntake` and `WebsiteAudit`; it refuses incompatible existing tabs. It does not erase or recreate anything.
 
 Deploy **C only** as a Web app, Execute as Me, access Anyone (the Worker authenticates using HMAC, and every unsigned POST is refused). Complete Google account grants yourself if prompted, after reviewing the requested access. Copy its `/exec` URL. Updating source later requires a new deployment version.
 

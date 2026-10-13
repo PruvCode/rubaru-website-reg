@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { stubCounters } from './helpers';
 
 const origin = 'http://127.0.0.1:4321';
 const routes = [
@@ -31,6 +32,7 @@ for (const width of [1440, 390])
       page.on('console', (m) => {
         if (m.type() === 'error') errors.push(m.text());
       });
+      await stubCounters(page);
       expect((await page.goto(origin + route))?.status()).toBe(200);
       await page.evaluate(() => document.fonts.ready);
       if (route === '/')
@@ -204,12 +206,21 @@ test('MAITRI facts and the events line-up match the approved 13 October correcti
     await expect(page.locator('main')).toContainText(price);
   for (const cap of ['/ 25 SOLD', '/ 75 SOLD', '/ 10 SOLD', '/ 65 SOLD'])
     await expect(page.locator('main')).toContainText(cap);
-  await page.goto(origin + '/events/');
-  const titles = await page.locator('main h2, main h3').allTextContents();
-  const text = titles.join(' | ');
-  for (const name of ['RUBARU:MAITRI', 'IMPERIUM', 'JammingSession', 'NextExperience'])
-    expect(text.replace(/s/g, '')).toContain(name);
-  expect(text).not.toMatch(/Garba|Esports Night/i);
+  // Upcoming events are listed on /events/; past ones (IMPERIUM, Jamming Session) on the archive;
+  // the homepage carousel carries all four.
+  const upcoming = (await (await page.request.get(origin + '/events/')).text()).replace(
+    /\s+/g,
+    ' ',
+  );
+  const archive = (await (await page.request.get(origin + '/events/archive/')).text()).replace(
+    /\s+/g,
+    ' ',
+  );
+  const home = await (await page.request.get(origin + '/')).text();
+  for (const name of ['RUBARU: MAITRI', 'Next Experience']) expect(upcoming).toContain(name);
+  for (const name of ['IMPERIUM', 'Jamming Session']) expect(archive).toContain(name);
+  for (const name of ['MAITRI', 'IMPERIUM', 'Jamming', 'Next']) expect(home).toContain(name);
+  for (const html of [upcoming, archive, home]) expect(html).not.toMatch(/Garba|Esports Night/i);
   for (const slug of ['freshers-party', 'imperium', 'jamming-session', 'next'])
     expect((await page.request.get(origin + '/events/' + slug + '/')).status()).toBe(200);
 });
