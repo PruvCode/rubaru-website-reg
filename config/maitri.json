@@ -1,7 +1,7 @@
 {
   "$comment": "Single source for MAITRI registration rules. The Worker imports this file; integrations/apps-script-intake/Code.gs carries a copy (a unit test keeps them identical); the public event page reads prices from apps/web/src/content/events/freshers-party.json (also checked).",
   "event": "RUBARU: MAITRI",
-  "deadline": "2026-10-23T23:59:00+05:30",
+  "deadline": "2026-10-20T23:59:00+05:30",
   "termsVersion": "maitri-2026-v3",
   "whatsappConsentVersion": "maitri-whatsapp-v1",
   "eligibility": {

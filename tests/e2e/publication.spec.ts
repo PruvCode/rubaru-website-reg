@@ -187,12 +187,12 @@ test('MAITRI facts and the events line-up match the approved 13 October correcti
   await page.goto(origin + '/events/freshers-party/');
   const hero = page.locator('.rb-evp-hero');
   await expect(hero.locator('h1')).toHaveText('RUBARU:MAITRI');
-  await expect(hero).toContainText('Freshers Party');
+  await expect(hero).toContainText('Freshers’ Party');
   for (const fact of [
     'Sunday, 25 October 2026',
     '12:00 PM–8:00 PM IST',
     'UTSAV BANQUET HALL',
-    'Friday, 23 October 2026 · 11:59 PM IST',
+    'Tuesday, 20 October 2026 · 11:59 PM IST',
   ])
     await expect(hero).toContainText(fact);
   await expect(hero.getByRole('link', { name: 'Get directions ↗' })).toHaveAttribute(

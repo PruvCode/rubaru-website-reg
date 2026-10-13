@@ -68,11 +68,14 @@ export default function MaitriRegistration({
   endpoint,
   googleClientId,
   termsHref,
+  deadline,
 }: {
   years: YearOption[];
   endpoint: string | null;
   googleClientId: string | null;
   termsHref: string;
+  /** ISO time registration closes (IST offset); the Worker and Script C enforce the same time. */
+  deadline?: string;
 }) {
   const [counts, setCounts] = useState<Counts | null>(null);
   const [failed, setFailed] = useState(false);
@@ -83,7 +86,8 @@ export default function MaitriRegistration({
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const formSlot = useRef<HTMLDivElement>(null);
-  const ready = !!endpoint && !!clientId && enabled;
+  const pastDeadline = !!deadline && Date.now() > Date.parse(deadline);
+  const ready = !!endpoint && !!clientId && enabled && !pastDeadline;
 
   useEffect(() => {
     if (!endpoint || __RUBARU_FIXTURES__) return;
@@ -149,19 +153,29 @@ export default function MaitriRegistration({
         Registration is completed online. Payments are coordinated separately by authorized event
         organizers. No payment is collected on this website.
       </p>
+      {pastDeadline && (
+        <div class="maitri-closed rb-glass rb-glass--strong" role="status">
+          <h2 class="heading-md">REGISTRATIONS CLOSED</h2>
+          <p class="body-lg">
+            Registration for RUBARU: MAITRI closed on 20 October 2026 at 11:59 PM IST.
+          </p>
+        </div>
+      )}
       <div class="maitri-years">
         {years.map((y) => {
           const live = counts?.years[y.year];
           const closed = live ? !live.open : false;
-          const state = !ready
-            ? 'Opening soon'
-            : live?.soldOut
-              ? 'Sold out'
-              : closed
-                ? 'Registration closed'
-                : live?.earlySoldOut
-                  ? 'Early Bird sold out'
-                  : null;
+          const state = pastDeadline
+            ? 'Registrations closed'
+            : !ready
+              ? 'Opening soon'
+              : live?.soldOut
+                ? 'Registrations sold out'
+                : closed
+                  ? 'Registration closed'
+                  : live?.earlySoldOut
+                    ? 'Early Bird sold out'
+                    : null;
           const usable = ready && !live?.soldOut && !closed;
           return (
             <article
@@ -264,8 +278,8 @@ export default function MaitriRegistration({
             </h2>
             <p class="body-lg">
               All {counts?.years[soldOut.year].early.capacity ?? soldOut.early.capacity}{' '}
-              {soldOut.label} Early Bird passes are sold out. You can still register for a Regular
-              Pass at {rupees(counts?.years[soldOut.year].regular.price ?? soldOut.regular.price)}.
+              {soldOut.label} Early Bird passes are sold out. You can continue with a Regular Pass
+              for {rupees(counts?.years[soldOut.year].regular.price ?? soldOut.regular.price)}.
             </p>
             <div class="maitri-dialog-actions">
               <button

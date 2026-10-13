@@ -306,6 +306,106 @@ describe('native intake and private import', () => {
   });
 });
 
+describe('deadline, scheduled import and lock-free counts', () => {
+  it('closes at 20 October 2026, 11:59 PM IST in the Worker and in Script C', async () => {
+    const deadline = Date.parse(MAITRI.deadline);
+    expect(new Date(deadline).toISOString()).toBe('2026-10-20T18:29:00.000Z');
+    expect(registrationMode('staging', deadline - 60000)).toBe('staging');
+    expect(registrationMode('staging', deadline)).toBe('staging');
+    expect(registrationMode('staging', deadline + 1)).toBe('closed');
+    const h = harness();
+    const before = await signEnvelope(secret, payload(), deadline - 1000);
+    expect(h.context.intake_(JSON.stringify(before), deadline - 1000)).toMatchObject({ ok: true });
+    const after = await signEnvelope(secret, payload(), deadline + 1000);
+    expect(h.context.intake_(JSON.stringify(after), deadline + 1000)).toMatchObject({
+      code: 'CLOSED',
+    });
+    vi.useFakeTimers({ now: deadline + 1000, toFake: ['Date'] });
+    try {
+      const response = await worker.fetch(
+        new Request('https://preview.test/api/registrations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ year: 'SECOND', requestId: randomUUID(), idToken: 'x', answers }),
+        }),
+        { REGISTRATION_MODE: 'staging' },
+      );
+      expect(response.status).toBe(403);
+      expect(await response.json()).toMatchObject({
+        code: 'CLOSED',
+        reason: 'DEADLINE',
+        message: 'Registration for RUBARU: MAITRI closed on 20 October 2026 at 11:59 PM IST.',
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it('serves signed count reads even while a registration holds the lock', async () => {
+    const h = harness();
+    h.setLocked();
+    expect(await h.send({ action: 'counts' })).toMatchObject({ ok: true, totalSold: 0 });
+    expect(h.context.intake_(JSON.stringify({ action: 'counts' }), NOW)).toMatchObject({
+      code: 'UNAUTHORIZED',
+    });
+  });
+  function importer(
+    h: ReturnType<typeof harness>,
+    effectiveUser = 'iiitkalyanifreshers@gmail.com',
+  ) {
+    Object.assign(h.context, {
+      HEADERS: h.context.REGISTRATION_HEADERS,
+      checkAdmin: () => {
+        throw new Error('checkAdmin is interactive only');
+      },
+      Session: { getEffectiveUser: () => ({ getEmail: () => effectiveUser }) },
+      withLock: (fn: () => any) => fn(),
+      spreadsheet: () => ({ getSheetByName: (n: string) => h.sheets[n] }),
+      registrations: () => h.sheets.Registrations,
+      records: () => h.sheets.Registrations.rows.slice(1),
+      validNumber: () => true,
+      validEmail: () => true,
+      safeText: h.context.cell_,
+      logAction: (action: string, id: string, actor: string, detail: string) =>
+        h.sheets.Audit.appendRow([new Date(), action, id, actor, detail]),
+      ScriptApp: { getProjectTriggers: () => [] },
+    });
+    vm.runInContext(
+      fs.readFileSync('integrations/apps-script-intake/PrivateImport.gs', 'utf8'),
+      h.context,
+    );
+  }
+  it('the time-driven import runs as the admin without the interactive admin check', async () => {
+    const h = harness();
+    await h.send(payload());
+    importer(h);
+    expect(h.context.importWebsiteRequestsScheduled()).toEqual({ imported: 1 });
+    expect(h.sheets.Audit.rows.at(-1)?.[3]).toBe('iiitkalyanifreshers@gmail.com (scheduled)');
+    const other = harness();
+    await other.send(payload());
+    importer(other, 'someone@gmail.com');
+    expect(() => other.context.importWebsiteRequestsScheduled()).toThrow('must run as');
+    expect(other.sheets.Registrations.rows).toHaveLength(1);
+  });
+  it('reports an invalid intake row once and still imports the valid rows after it', async () => {
+    const h = harness();
+    await h.send(payload());
+    const bad = [...h.sheets.WebsiteIntake.rows[1]];
+    h.sheets.WebsiteIntake.rows.splice(
+      1,
+      0,
+      [...bad.slice(0, 16), 'PAID_CONFIRMED', ...bad.slice(17)].map((v, i) =>
+        i === 0 ? 'MAI-BADROW000000' : i === 1 ? 'WEB-' + randomUUID() : v,
+      ),
+    );
+    importer(h);
+    expect(h.context.importWebsiteRequestsScheduled()).toEqual({ imported: 1 });
+    expect(h.context.importWebsiteRequestsScheduled()).toEqual({ imported: 0 });
+    const invalid = h.sheets.Audit.rows.filter((r) => r[1] === 'WEBSITE_IMPORT_INVALID');
+    expect(invalid).toHaveLength(1);
+    expect(h.sheets.Registrations.rows.map((r) => r[16])).not.toContain('PAID_CONFIRMED');
+  });
+});
+
 describe('Worker identity and server guards', () => {
   async function google(claims: Record<string, unknown> = {}) {
     const pair = await crypto.subtle.generateKey(

@@ -8,9 +8,9 @@ const privateTerms = [
   'UTSAV',
   '3KdE3whiuAV9pJeb8',
   '2026-10-25',
-  '2026-10-23',
+  '2026-10-20',
   '25 October 2026',
-  '23 October 2026',
+  '20 October 2026',
   '₹489',
   '₹639',
   '₹689',
@@ -21,6 +21,9 @@ const retiredTerms = [
   'razorpay.me/',
   // Cancelled, renamed or superseded event details (13 Oct 2026 correction).
   'Garba Night',
+  // Superseded registration deadline (moved to 20 October 2026).
+  '23 October 2026',
+  '2026-10-23',
   'garba-night',
   'Esports Night',
   'Gaming Night',

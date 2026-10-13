@@ -60,6 +60,7 @@ const years: YearOption[] = yearList.map((f, i) => {
         endpoint={endpoint}
         googleClientId={googleClientId}
         termsHref={'/events/' + event.slug + '/terms/'}
+        deadline={event.registration.closesAt}
         client:load
       />
       <section class="maitri-how" aria-labelledby="maitri-how">

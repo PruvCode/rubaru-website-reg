@@ -27,7 +27,7 @@
 /* ── Rules: a copy of config/maitri.json in the website repository (a unit test keeps them equal) ── */
 var INTAKE = {
   event: 'RUBARU: MAITRI',
-  deadline: '2026-10-23T23:59:00+05:30',
+  deadline: '2026-10-20T23:59:00+05:30',
   termsVersion: 'maitri-2026-v3',
   whatsappConsentVersion: 'maitri-whatsapp-v1',
   eligibility: {
@@ -275,20 +275,36 @@ function newId_(taken) {
 
 /* ── Intake ───────────────────────────────────────────────────────────────────────────────── */
 
+/**
+ * Authenticate first, outside the lock, so unsigned or replayed requests can never queue ahead of
+ * real registrations. Count reads are read-only and cached for 15 seconds; only registration
+ * writes take the script lock.
+ */
 function intake_(raw, now) {
-  var lock = LockService.getScriptLock();
-  if (!lock.tryLock(20000)) return { ok: false, code: 'UNAVAILABLE' };
-  try { return lockedIntake_(raw, now); }
-  finally { SpreadsheetApp.flush(); lock.releaseLock(); }
-}
-
-function lockedIntake_(raw, now) {
   var auth = authenticate_(raw, now);
   if (auth.refusal) return auth.refusal;
   var props = PropertiesService.getScriptProperties();
-  if (auth.payload && auth.payload.action === 'counts') return publicCounts_(props, now);
+  if (auth.payload && auth.payload.action === 'counts') {
+    var cache = CacheService.getScriptCache();
+    var hit = cache.get('counts');
+    if (hit) return JSON.parse(hit);
+    var counts = publicCounts_(props, now);
+    if (counts.ok) cache.put('counts', JSON.stringify(counts), 15);
+    return counts;
+  }
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, code: 'UNAVAILABLE' };
+  try {
+    return lockedIntake_(auth.payload, props, now);
+  } finally {
+    SpreadsheetApp.flush();
+    lock.releaseLock();
+  }
+}
+
+function lockedIntake_(payload, props, now) {
   if (['staging', 'open'].indexOf(props.getProperty('REGISTRATION_MODE')) < 0 || props.getProperty('PRIVATE_IMPORT_READY') !== 'true' || now > Date.parse(INTAKE.deadline)) return { ok: false, code: 'CLOSED' };
-  var checked = validate_(auth.payload);
+  var checked = validate_(payload);
   if (!checked.ok) return checked;
   var r = checked.value;
   var cache = CacheService.getScriptCache();
@@ -398,8 +414,8 @@ function publicCounts_(props, now) {
   return result;
 }
 
-/** Run manually as the admin before deployment. Never creates or replaces Script A's ledger. */
-function setupWebsiteIntake_() {
+/** Run once from the editor (Run → setupWebsiteIntake) as the admin. Never creates or replaces Script A's ledger. */
+function setupWebsiteIntake() {
   if (Session.getActiveUser().getEmail().toLowerCase() !== 'iiitkalyanifreshers@gmail.com') throw new Error('Unauthorized');
   var book = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
   if (!headersMatch_(book.getSheetByName('Registrations'), REGISTRATION_HEADERS)) throw new Error('Canonical schema mismatch');

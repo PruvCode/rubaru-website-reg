@@ -48,6 +48,7 @@ const MESSAGES: Record<string, string> = {
   EARLY_SOLD_OUT: 'Early Bird passes for your year are sold out.',
   SOLD_OUT: 'All passes for your year are allocated.',
   CLOSED: 'Registration is not open right now.',
+  DEADLINE: 'Registration for RUBARU: MAITRI closed on 20 October 2026 at 11:59 PM IST.',
   RATE_LIMITED: 'Too many attempts. Please wait a few minutes and try again.',
   UNAVAILABLE: 'Registration could not be saved right now. Your answers are still here; please try again.',
   AUTH: 'Your Google sign-in has expired. Sign in again with your college account.',
@@ -124,6 +125,7 @@ async function register(request: Request, env: Env): Promise<Response> {
     return refuse('INVALID', 'Invalid request.');
   }
   if (!body || typeof body !== 'object' || body.website) return refuse('INVALID', 'Invalid request.');
+  if (Date.now() > Date.parse(MAITRI.deadline)) return refuse('CLOSED', MESSAGES.DEADLINE, { reason: 'DEADLINE' });
   const mode = registrationMode(env.REGISTRATION_MODE, Date.now());
   if (mode === 'closed') return refuse('CLOSED');
   const year = String(body.year || '').toUpperCase() as Year;

@@ -98,6 +98,18 @@ export const EventContent = v.object({
   endsAt: v.optional(v.pipe(v.string(), v.isoTimestamp())),
   venueMap: v.optional(url),
   activities: v.optional(v.array(text)),
+  /** Highlights from the official brochure, shown as an icon grid ("The MAITRI experience"). */
+  experiences: v.optional(
+    v.array(
+      v.object({
+        title: text,
+        text,
+        icon: v.optional(v.picklist(['music', 'dance', 'games', 'buffet', 'mocktails', 'dj'])),
+      }),
+    ),
+  ),
+  /** One closing line at the end of the event page. */
+  closing: v.optional(text),
   inclusions: v.optional(v.array(text)),
   eligibility: v.optional(text),
   entry: v.optional(v.array(text)),

@@ -1339,3 +1339,68 @@ html[data-motion="off"] .maitri-bar span {
     padding: 22px 18px;
   }
 }
+.maitri-closed {
+  margin: 0 0 24px;
+  padding: 24px 28px;
+  border-radius: var(--radius-card-lg);
+  border-left: 3px solid var(--accent);
+}
+.maitri-closed h2 {
+  margin: 0 0 8px;
+}
+.maitri-closed p {
+  margin: 0;
+}
+
+/* MAITRI experience highlights (brochure) and closing line. */
+.rb-evp-experiences {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 28px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rb-evp-experiences li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.rb-evp-experiences h3,
+.rb-evp-experiences p {
+  margin: 0;
+}
+.rb-evp-experience-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary);
+  transition: transform 0.25s ease;
+}
+.rb-evp-experiences li:hover .rb-evp-experience-icon {
+  transform: translateY(-2px) rotate(-4deg);
+}
+.rb-evp-category {
+  text-transform: uppercase;
+}
+.rb-evp-closing {
+  padding: 56px 0;
+  text-align: center;
+}
+.rb-evp-closing p {
+  margin: 0 auto;
+  max-width: 22ch;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.15;
+}
+html[data-motion="off"] .rb-evp-experience-icon {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-evp-experience-icon {
+    transition: none;
+  }
+}

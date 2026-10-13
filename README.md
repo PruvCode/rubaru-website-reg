@@ -17,7 +17,7 @@ The independent A/C locks do not coordinate. Therefore C never writes A's `Regis
 | First | 1613–1852 | ₹489 × 25 | ₹639 × 75 |
 | Second | 1401–1612 | ₹689 × 10 | ₹839 × 65 |
 
-Deadline: **23 October 2026, 23:59 IST**. Event: **25 October 2026, 12:00–20:00 IST, UTSAV BANQUET HALL**.
+Deadline: **Tuesday, 20 October 2026, 11:59 PM IST**. Event: **25 October 2026, 12:00–20:00 IST, UTSAV BANQUET HALL**.
 
 Public mode fails closed until the exact email serial ranges for both batches are verified. Staging also requires an explicit allowlist in BOTH the Worker and C, a college hosted-domain Google identity, and the matching year/batch. An empty list permits nobody. The authorized test account is configured server-side; it is never sent in public configuration responses.
 

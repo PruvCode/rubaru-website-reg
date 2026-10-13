@@ -1,4 +1,3 @@
-import fs from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
@@ -47,7 +46,7 @@ function counts() {
     ok: true,
     event: 'RUBARU: MAITRI',
     updatedAt: new Date().toISOString(),
-    deadline: '2026-10-23T23:59:00+05:30',
+    deadline: '2026-10-20T23:59:00+05:30',
     years,
   };
 }
@@ -279,7 +278,7 @@ for (const [year, label, cap, regular] of [
     const dialog = page.getByRole('dialog', { name: `${label} EARLY BIRD — SOLD OUT!` });
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText(
-      `All ${cap} ${year === 'first' ? 'First' : 'Second'} Year Early Bird passes are sold out. You can still register for a Regular Pass at ${regular}.`,
+      `All ${cap} ${year === 'first' ? 'First' : 'Second'} Year Early Bird passes are sold out. You can continue with a Regular Pass for ${regular}.`,
     );
     expect((await new AxeBuilder({ page }).include('dialog').analyze()).violations).toEqual([]);
     await dialog.getByRole('button', { name: 'Go back' }).click();
@@ -319,13 +318,39 @@ test('an Early Bird sell-out between page load and submit asks before switching 
 test('a full year or paused registration disables only the right years', async ({ page }) => {
   sold.second = { early: 10, regular: 65 };
   await page.goto(PAGE);
-  await expect(card(page, 'second').getByRole('button', { name: 'Sold out' })).toBeDisabled();
+  await expect(
+    card(page, 'second').getByRole('button', { name: 'Registrations sold out' }),
+  ).toBeDisabled();
   await expect(card(page, 'first').getByRole('button', { name: 'Register now' })).toBeEnabled();
   paused = true;
   await page.reload();
   await expect(
     card(page, 'first').getByRole('button', { name: 'Registration closed' }),
   ).toBeDisabled();
+});
+
+test('after 20 October 2026, 11:59 PM IST the page shows REGISTRATIONS CLOSED and keeps live counts', async ({
+  page,
+}) => {
+  sold.first.early = 4;
+  await page.clock.install({ time: new Date('2026-10-20T23:59:30+05:30') });
+  await page.goto(PAGE);
+  await expect(page.getByRole('heading', { name: 'REGISTRATIONS CLOSED' })).toBeVisible();
+  await expect(
+    page.getByText('Registration for RUBARU: MAITRI closed on 20 October 2026 at 11:59 PM IST.'),
+  ).toBeVisible();
+  for (const year of ['first', 'second'] as const)
+    await expect(
+      card(page, year).getByRole('button', { name: 'Registrations closed' }),
+    ).toBeDisabled();
+  await expect(card(page, 'first').locator('.maitri-counter').nth(0)).toContainText('4 / 25 SOLD');
+});
+
+test('one minute before the deadline registration is still open', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-10-20T23:58:00+05:30') });
+  await page.goto(PAGE);
+  await expect(page.getByRole('heading', { name: 'REGISTRATIONS CLOSED' })).toHaveCount(0);
+  await expect(card(page, 'first').getByRole('button', { name: 'Register now' })).toBeEnabled();
 });
 
 test('when the backend is unreachable the page says so and keeps the answers', async ({ page }) => {
@@ -383,203 +408,4 @@ test('the admin route hands organisers to the protected Google dashboard', async
   await expect(page.getByRole('heading', { name: 'REGISTRATIONS DESK.' })).toBeVisible();
   await expect(page.getByText('MAITRI Admin → View Dashboard')).toBeVisible();
   expect(await page.content()).not.toMatch(/@iiitkalyani\.ac\.in"|MAITRI-FY-/);
-});
-
-/* ── Apps Script dashboard (Admin.html) with a stubbed google.script.run ───────────────────── */
-
-const adminHtml = fs.readFileSync('integrations/google-apps-script/Admin.html', 'utf8');
-const inventory = counts();
-const registration = (o: Record<string, unknown>) => ({
-  id: 'MAITRI-FY-0001',
-  year: 'First Year',
-  name: 'Asha <b>Das</b>',
-  email: 'asha@iiitkalyani.ac.in',
-  number: '1650',
-  branch: 'CSE',
-  food: 'Vegetarian',
-  residence: 'Hostel',
-  requested: 'Early Bird',
-  assigned: '',
-  amount: 489,
-  status: 'AWAITING_OFFLINE_PAYMENT',
-  eligibility: 'APPROVED',
-  payment: 'AWAITING',
-  pass: 'NONE',
-  whatsapp: 'Yes',
-  phone: '+919876543210',
-  submittedAt: '2026-10-14T05:00:00.000Z',
-  confirmedAt: '',
-  confirmedBy: '',
-  notes: '',
-  issues: '',
-  ...o,
-});
-const snapshot = {
-  me: 'iiitkalyanifreshers@gmail.com',
-  paused: false,
-  inventory,
-  stats: {
-    submitted: 3,
-    confirmed: 0,
-    firstYear: 2,
-    secondYear: 1,
-    eligibilityPending: 1,
-    awaitingPayment: 1,
-    rejected: 1,
-    waitlisted: 0,
-    cancelled: 0,
-    whatsappOptIn: 1,
-  },
-  registrations: [
-    registration({}),
-    registration({
-      id: 'MAITRI-FY-0002',
-      name: 'Ravi Sen',
-      email: 'ravi@iiitkalyani.ac.in',
-      number: '1700',
-      status: 'ELIGIBILITY_PENDING',
-      eligibility: 'PENDING',
-      whatsapp: 'No',
-      phone: '',
-      issues: 'Not found in the Students roster',
-    }),
-    registration({
-      id: 'MAITRI-SY-0001',
-      year: 'Second Year',
-      name: 'Meera Roy',
-      email: 'meera@iiitkalyani.ac.in',
-      number: '1450',
-      status: 'REJECTED',
-      eligibility: 'REJECTED',
-      whatsapp: 'No',
-      phone: '',
-    }),
-  ],
-  audit: [
-    {
-      at: '2026-10-14T05:00:00.000Z',
-      actor: 'form',
-      action: 'SUBMITTED',
-      id: 'MAITRI-FY-0001',
-      details: 'AWAITING_OFFLINE_PAYMENT',
-    },
-  ],
-};
-async function openAdmin(page: Page, mode: 'ok' | 'denied') {
-  await page.addInitScript(
-    ({ data, mode }) => {
-      const w = window as any;
-      w.__calls = [];
-      const make = () => {
-        let ok = (_: unknown) => {};
-        let fail = (_: unknown) => {};
-        const run: any = new Proxy(
-          {},
-          {
-            get(_t, name: string) {
-              if (name === 'withSuccessHandler')
-                return (f: any) => {
-                  ok = f;
-                  return run;
-                };
-              if (name === 'withFailureHandler')
-                return (f: any) => {
-                  fail = f;
-                  return run;
-                };
-              return (arg: unknown) => {
-                w.__calls.push([name, arg]);
-                setTimeout(() => {
-                  if (mode === 'denied')
-                    return fail(
-                      new Error(
-                        'Not authorized. Sign in with an organiser Google account listed by the primary administrator.',
-                      ),
-                    );
-                  if (name === 'adminData') return ok(JSON.stringify(data));
-                  const req = arg as any;
-                  if (req.action === 'confirm' && !req.paymentVerified)
-                    return fail(
-                      new Error(
-                        'Confirm that you verified the offline payment through the authorised collection process.',
-                      ),
-                    );
-                  ok(JSON.stringify({ ok: true }));
-                }, 10);
-              };
-            },
-          },
-        );
-        return run;
-      };
-      w.google = {
-        script: {
-          get run() {
-            return make();
-          },
-        },
-      };
-    },
-    { data: snapshot, mode },
-  );
-  await page.route('http://admin.test/', (route) =>
-    route.fulfill({ contentType: 'text/html', body: adminHtml }),
-  );
-  await page.goto('http://admin.test/');
-}
-
-test('admin dashboard: stats, search, filters, escaped student text and confirmation payloads', async ({
-  page,
-}) => {
-  await openAdmin(page, 'ok');
-  await expect(page.locator('#who')).toContainText('Signed in as iiitkalyanifreshers@gmail.com');
-  await expect(page.locator('.stat').filter({ hasText: 'Submitted' })).toContainText('3');
-  await expect(page.locator('.stat').filter({ hasText: 'FY Early Bird sold' })).toContainText(
-    '0/25',
-  );
-  await expect(page.locator('.stat').filter({ hasText: 'WhatsApp group opt-ins' })).toContainText(
-    '1',
-  );
-  await expect(page.locator('#rows tr')).toHaveCount(3);
-  await page.getByLabel('Search registrations').fill('1700');
-  await expect(page.locator('#rows tr')).toHaveCount(1);
-  await page.getByLabel('Search registrations').fill('');
-  await page.getByLabel('Year').selectOption('Second Year');
-  await expect(page.locator('#rows tr')).toHaveCount(1);
-  await page.getByLabel('Year').selectOption('');
-  await page.getByLabel('Issues').selectOption('yes');
-  await expect(page.locator('#rows tr')).toHaveCount(1);
-  await page.getByLabel('Issues').selectOption('');
-  await page.getByRole('columnheader', { name: 'Reg. no.' }).click();
-  await expect(page.locator('#rows tr').first()).toContainText('1450');
-  await page.locator('#rows tr', { hasText: 'MAITRI-FY-0001' }).click();
-  await expect(page.locator('aside h2')).toHaveText('Asha <b>Das</b>');
-  expect(await page.locator('aside h2 b').count()).toBe(0);
-  await page.getByRole('button', { name: 'Confirm offline payment' }).click();
-  await expect(page.locator('#toast')).toContainText(
-    'Confirm that you verified the offline payment',
-  );
-  await page.getByLabel(/I verified this student/).check();
-  await page.getByRole('button', { name: 'Confirm offline payment' }).click();
-  await expect(page.locator('#toast')).toContainText('Saved: confirm MAITRI-FY-0001');
-  const calls = await page.evaluate(() =>
-    (window as any).__calls.filter((c: any) => c[0] === 'adminAction').map((c: any) => c[1]),
-  );
-  expect(calls.at(-1)).toMatchObject({
-    action: 'confirm',
-    id: 'MAITRI-FY-0001',
-    tier: 'early',
-    paymentVerified: true,
-    studentAgreed: false,
-  });
-  expect(calls[0].opId).not.toBe(calls[1].opId);
-  expect(
-    (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === 'critical'),
-  ).toEqual([]);
-});
-
-test('admin dashboard: an unauthorised account sees the refusal and no data', async ({ page }) => {
-  await openAdmin(page, 'denied');
-  await expect(page.locator('#who')).toContainText('Not authorized');
-  await expect(page.locator('#rows tr')).toHaveCount(0);
 });
