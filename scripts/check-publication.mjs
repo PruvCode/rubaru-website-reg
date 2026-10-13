@@ -35,7 +35,8 @@ const retiredTerms = [
   // This build has no online payment: no gateway SDK, checkout or payment API may ship.
   'razorpay',
   'cashfree',
-  '/api/registrations',
+  'docs.google.com/forms',
+  'forms.gle/',
   '/api/webhooks',
   'Pay now',
   '₹449',

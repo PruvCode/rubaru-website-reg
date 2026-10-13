@@ -76,17 +76,35 @@ export default function MaitriRegistration({
 }) {
   const [counts, setCounts] = useState<Counts | null>(null);
   const [failed, setFailed] = useState(false);
+  const [clientId, setClientId] = useState(googleClientId);
+  const [enabled, setEnabled] = useState(__RUBARU_FIXTURES__);
   const [open, setOpen] = useState<{ year: YearKey; ticket: 'early' | 'regular' } | null>(null);
   const [soldOut, setSoldOut] = useState<YearOption | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const formSlot = useRef<HTMLDivElement>(null);
-  const ready = !!endpoint && !!googleClientId;
+  const ready = !!endpoint && !!clientId && enabled;
+
+  useEffect(() => {
+    if (!endpoint || __RUBARU_FIXTURES__) return;
+    let cancelled = false;
+    fetch(endpoint + '/config', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((config) => {
+        if (cancelled || config.ok !== true) return;
+        setClientId(typeof config.googleClientId === 'string' ? config.googleClientId : null);
+        setEnabled(config.mode === 'staging' || config.mode === 'open');
+      })
+      .catch(() => setEnabled(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [endpoint]);
 
   const refresh = useCallback(async () => {
     if (!endpoint) return;
     const next = await fetchCounts(endpoint);
-    if (next) setCounts(next);
+    setCounts(next);
     setFailed(!next);
   }, [endpoint]);
 
@@ -214,13 +232,13 @@ export default function MaitriRegistration({
         A pass counts as sold only after the organizers confirm your offline payment.
       </p>
       <div id="maitri-form-slot" ref={formSlot}>
-        {active && endpoint && googleClientId && (
+        {active && endpoint && clientId && (
           <YearForm
             key={active.year}
             option={active}
             live={counts?.years[active.year]}
             endpoint={endpoint}
-            googleClientId={googleClientId}
+            googleClientId={clientId}
             termsHref={termsHref}
             ticket={open!.ticket}
             onEarlySoldOut={() => setSoldOut(active)}

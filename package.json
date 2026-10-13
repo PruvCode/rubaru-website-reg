@@ -2,7 +2,7 @@
   "name": "rubaru-web",
   "private": true,
   "type": "module",
-  "description": "Rubaru, an unofficial community of IIIT Kalyani: website, animated story stage and the MAITRI Google Forms registration (offline payments).",
+  "description": "Rubaru, an unofficial community of IIIT Kalyani: website, animated story stage and the MAITRI native website registration (offline payments).",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=22.12.0"
@@ -25,7 +25,8 @@
     "check:publication": "node scripts/check-publication.mjs",
     "verify:fast": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm size",
     "check:worker": "node scripts/check-worker.mjs",
-    "deploy:preview": "pnpm build && pnpm --filter @rubaru/worker deploy:preview"
+    "deploy:preview": "pnpm build && pnpm --filter @rubaru/worker deploy:preview",
+    "scan:secrets": "node scripts/scan-secrets.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",

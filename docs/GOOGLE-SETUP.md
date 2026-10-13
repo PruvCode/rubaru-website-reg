@@ -1,80 +1,72 @@
-# One-time Google setup (organiser account required)
+# Google account steps — isolated staging only
 
-Students register **on the website**. The site sends each request to a Google Apps Script web app, which verifies the student's Google sign-in and writes the row to a private Google Sheet. Do this first with a **new test spreadsheet**. Do not touch the existing "Maitri forms" spreadsheet or its Apps Script deployment.
+Use **iiitkalyanifreshers@gmail.com**. Keep the existing production site, Workers, D1, secrets and original repository unchanged. The test spreadsheet found in the authorized Drive account is **MAITRI REGISTRATION TEST**:
+https://docs.google.com/spreadsheets/d/1p-sbPOl-cso31V4B2boQc7qA0rhHeZ2icGz44PoUOks/edit
 
-You will end up with three values for the website: the **web app `/exec` URL**, the **Google sign-in client ID**, and (optionally) the **spreadsheet URL** for the organiser link.
+## 1. Private Script A importer (never deploy A publicly)
 
-## 1. Google sign-in client ID (Google Cloud console)
+The actual existing private Script A is:
+https://script.google.com/home/projects/1OybQyVknvPx628IFqbnvEAApK39qWhE3W8btr82SGCELjCB_2qogDaOj/edit
 
-1. Go to https://console.cloud.google.com/ while signed in as **iiitkalyanifreshers@gmail.com**, and create or choose a project (for example "RUBARU").
-2. **APIs & Services → OAuth consent screen**: choose External; app name `RUBARU`; support email `iiitkalyanifreshers@gmail.com`. The site only asks for the basic `openid`, `email` and `profile` scopes, which do not need Google verification.
-3. **APIs & Services → Credentials → Create credentials → OAuth client ID → Web application.**
-4. **Authorized JavaScript origins**: add every origin the site will run on, for example:
-   - `http://localhost:4321` (local preview);
-   - the preview host you approve;
-   - the final domain.
+Add a new `.gs` file named `PrivateImport` containing `integrations/apps-script-intake/PrivateImport.gs`. Keep its current Code.gs and 22-column ledger. Do not install the obsolete `integrations/google-apps-script` directory.
 
-   No redirect URIs are needed.
-5. Copy the **Client ID** (it ends in `.apps.googleusercontent.com`). It is public; it is not a secret.
+After Step 2 creates the intake tabs, run `importWebsiteRequests` once and then `installWebsiteImportTrigger` (one-minute trigger). These functions require the identified admin and use A's existing helpers. Optionally add `.addItem("Import Website Requests", "importWebsiteRequests")` to the existing MAITRI Admin menu. No public deployment is involved.
 
-## 2. Spreadsheet and script
+## 2. Separate Script C project
 
-1. Create a blank spreadsheet named `MAITRI registrations — TEST`.
-2. **Extensions → Apps Script.** In the editor:
-   - **Project Settings** → tick **Show "appsscript.json" manifest file in editor**, then replace `appsscript.json` with `integrations/google-apps-script/appsscript.json`.
-   - Delete `Code.gs`. Add script files `Config`, `Registrations`, `Admin` and `Setup`, and paste the matching `.gs` files.
-   - Add an HTML file named `Admin` and paste `Admin.html`. Save.
+Create or use a **separate, intake-only** Apps Script project. Paste `integrations/apps-script-intake/Code.gs`; do not include PrivateImport or A's admin code in C. Set Script Properties:
 
-   Alternative with clasp: `npx @google/clasp login`, then `npx @google/clasp clone <script id> --rootDir integrations/google-apps-script` and `npx @google/clasp push`.
-3. **Project Settings → Script properties**:
-   - `GOOGLE_CLIENT_ID` = the client ID from step 1 (**required**; without it every registration is refused).
-   - `ADMIN_EMAILS` = other organisers' Google addresses, comma-separated (optional).
-4. Reload the spreadsheet. Choose **MAITRI → Set up or repair** and authorise. Because it is your own unpublished script, Google shows "Google hasn't verified this app": choose **Advanced → Go to … (unsafe)**, check the scopes (Sheets, external requests for sign-in verification, triggers, dialogs, your email) and allow. Setup creates the `Registrations`, `Allocations`, `Audit` and `Students` tabs, protects the ledgers and adds the 10-minute reconciliation trigger.
+| Property | Value |
+| --- | --- |
+| SHEET_ID | `1p-sbPOl-cso31V4B2boQc7qA0rhHeZ2icGz44PoUOks` |
+| SIGNING_SECRET | A newly generated 64-character random hexadecimal value; enter securely, never commit or paste in chat |
+| REGISTRATION_MODE | `closed` initially |
+| STAGING_TEST_EMAILS | `ece25188@iiitkalyani.ac.in` |
+| PRIVATE_IMPORT_READY | `false` until the private A importer and trigger are installed/tested |
 
-## 3. Publish the web app
+Run `setupWebsiteIntake_` as the admin. It verifies the canonical schema and creates only `WebsiteIntake` and `WebsiteAudit`; it refuses incompatible existing tabs. It does not erase or recreate anything.
 
-1. **Deploy → New deployment → Select type: Web app.** Execute as: **Me**. Who has access: **Anyone**. Deploy.
-2. Copy the **Web app URL** ending in `/exec`. GET returns public pass counts; POST accepts registrations.
-3. After any later code change, use **Deploy → Manage deployments → Edit (pencil) → Version: New version**, which keeps the same URL. A "New deployment" would create a different URL.
-4. Check it:
+Deploy **C only** as a Web app, Execute as Me, access Anyone (the Worker authenticates using HMAC, and every unsigned POST is refused). Complete Google account grants yourself if prompted, after reviewing the requested access. Copy its `/exec` URL. Updating source later requires a new deployment version.
 
-   ```bash
-   curl -sL "https://script.google.com/macros/s/…/exec"
-   ```
+After A's importer/trigger is installed, set C `PRIVATE_IMPORT_READY=true`, `REGISTRATION_MODE=staging`. Keep C's explicit test allowlist. Its own batch policy independently refuses public registration until exact serial ranges are confirmed.
 
-   It must print JSON with only `ok`, `event`, `updatedAt`, `deadline` and `years`.
+## 3. Google sign-in client
 
-   ```bash
-   curl -sL -D - -o /dev/null "https://script.google.com/macros/s/…/exec" | grep -i access-control-allow-origin
-   ```
+An existing public client ID was found in the `rubaru-maitri` Google Cloud project:
+`1063647847116-tndv13t9sretj1294jjpf6be73r9qipt.apps.googleusercontent.com`.
+It was inspected only; its authorized origins were NOT changed or verified for the new preview. Prefer a separate Web application OAuth client for this isolated preview so the original setup remains unchanged.
 
-   It must print `access-control-allow-origin: *`.
+Configure the preview's exact `https://...workers.dev` origin (without a path or trailing slash) as an **Authorized JavaScript origin**. Google Identity Services popup mode needs no redirect URI. Use only basic identity scopes. If the consent application is in testing mode, add the named test account. Review any Google consent/Workspace restriction through legitimate account authorization. Never use fake credentials to claim a live test.
 
-## 4. Organiser access
+Google server-verification requirements: https://developers.google.com/identity/gsi/web/guides/verify-google-id-token
 
-Share the spreadsheet as **Editor** only with organisers listed in `ADMIN_EMAILS`; anyone with edit access can change the script. Each organiser opens **MAITRI → Open admin dashboard** once and authorises.
+## 4. Wire only the new Worker
 
-## 5. Connect the website
+In `apps/worker/wrangler.jsonc`, keep name `rubaru-reg-preview`, no routes/bindings to the old service. Set:
 
-In `apps/web/src/content/events/freshers-party.json` → `registration`, set:
+- GOOGLE_CLIENT_ID: the isolated Web client ID.
+- SCRIPT_C_URL: C's deployed `/exec` URL.
+- STAGING_TEST_EMAILS: `ece25188@iiitkalyani.ac.in`.
+- REGISTRATION_MODE: `staging` only after C and its private importer are ready.
 
-- `endpoint`: the `/exec` URL;
-- `googleClientId`: the client ID;
-- `adminUrl` (optional): the spreadsheet URL.
+Store the SAME shared key using the interactive command (do not put its value on the command line):
 
-Then rebuild (`pnpm build`). Until both `endpoint` and `googleClientId` are set, the site shows "Opening soon" and no Register button works.
+```sh
+pnpm --filter @rubaru/worker exec wrangler secret put SCRIPT_C_SIGNING_SECRET
+pnpm build
+pnpm check:worker
+pnpm --filter @rubaru/worker deploy:preview
+```
 
-## 6. Live checks in the test spreadsheet (synthetic data)
+The UI reads the public client ID from `/api/config`. Keep the website endpoint `/api`; never paste a Google URL into it. Script B is unchanged. `/api/availability` uses signed C reads of the same ledger instead of attempting to fetch B's HTML as JSON.
 
-1. Register as a First Year student with a college account and number 1700. The page shows `MAITRI-FY-0001` and the confirmation message; the row appears in `Registrations` as ELIGIBILITY_PENDING; the counters stay at 0.
-2. Try a personal Gmail account: refused. Try 1500 in the First Year form: refused.
-3. Register again with the same account: the page shows your existing ID.
-4. In the dashboard, approve and confirm with **I verified this student's offline payment** ticked. The website counter moves within about 35 s.
-5. To test sell-outs quickly, temporarily set Early Bird capacity to 1 in the **test copy** of `Config.gs` (then Manage deployments → New version), confirm one pass, and check the popup and the refusal of new Early Bird requests. Restore 25 and 10 afterwards.
-6. Two organisers press Confirm on the last seat at the same moment: exactly one succeeds.
-7. **MAITRI → Pause registration**: the website shows "Registration closed" and submissions are refused. **Resume** reopens.
-8. Watch **Executions** in the Apps Script editor for errors.
+## 5. Genuine live acceptance
 
-## 7. Going live
+1. Check `/api/config` says staging; an unlisted account and all unauthenticated submissions must be refused.
+2. Sign in as `ece25188@iiitkalyani.ac.in`. Use Second Year and the tester's **actual** registration number within 1401–1612; do not invent ownership. First Year must reject this account.
+3. Submit without WhatsApp consent. Verify one 22-column row in WebsiteIntake with blank phone/consent timestamp, then one matching pending row in Registrations after private import. Sold remains unchanged.
+4. Retry the identical request; there must still be one row. A new request ID with the same email, or another allowlisted account with the same number, must fail. Test concurrent requests and an interrupted response against the real deployment.
+5. Only an authorized organizer may verify actual eligibility/payment. Do not mark a live ticket paid merely to test counts. For allocation and last-slot races use a separate disposable test ledger with deliberately labelled synthetic records; never production registrations. Compare canonical confirmed rows, Script B and native counters.
+6. Verify 25/10 early-bird popup behavior and ₹639/₹839 regular continuation. Close staging after testing if it is no longer needed.
 
-Create a fresh production spreadsheet and repeat steps 2–5, so no test rows carry over. Add the final domain to the OAuth client's authorised origins. Re-check the deadline (`MAITRI.deadline` in `Config.gs`: Friday, 23 October 2026, 11:59 PM IST) with the organisers.
+Public activation is blocked until the owner validates exact 2025/2026 email serial ranges, retires legacy intake, reviews test evidence and explicitly authorizes opening. None of these account steps is established by a local unit/browser test.

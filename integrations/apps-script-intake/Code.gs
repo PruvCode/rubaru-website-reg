@@ -8,14 +8,17 @@
  *   { "v": 1, "ts": <ms>, "nonce": "<uuid>", "payload": "<json string>", "sig": "<hex>" }
  *   sig = hex(HMAC-SHA256(SIGNING_SECRET, "v1." + ts + "." + nonce + "." + payload))
  *
- * It appends one row to Script A's "Registrations" sheet (the exact 22-column schema below) and one
- * row to "Audit". It never approves eligibility, verifies payment or allocates a ticket: those stay
+ * It appends one row to "WebsiteIntake" (the exact 22-column schema below) and one
+ * row to "WebsiteAudit". Script A alone imports into Registrations under its own lock.
+ * It never approves eligibility, verifies payment or allocates a ticket: those stay
  * in Script A. Column B ("Form Response ID") holds "WEB-<request id>" for website registrations.
  *
  * Script properties (Project Settings → Script properties):
  *   SHEET_ID          ID of the "MAITRI REGISTRATION TEST" spreadsheet (from its URL).
  *   SIGNING_SECRET    Same value as the Worker secret SCRIPT_C_SIGNING_SECRET (64+ random characters).
- *   REGISTRATION_OPEN "true" to accept requests; anything else refuses them (kill switch).
+ *   REGISTRATION_MODE "staging" or "open"; default closed. Public mode needs confirmed ranges.
+ *   STAGING_TEST_EMAILS Comma-separated exact college emails; empty means nobody.
+ *   PRIVATE_IMPORT_READY "true" only after Script A's private importer is installed.
  *
  * Deploy: Deploy → New deployment → Web app → Execute as: Me → Who has access: Anyone.
  * "Anyone" is required for the Worker to reach it; unsigned or stale requests are refused.
@@ -129,6 +132,7 @@ function sameText_(a, b) {
 }
 /** Returns the verified payload object, or a refusal. */
 function authenticate_(raw, now) {
+  if (typeof raw !== 'string' || raw.length > 12000) return { refusal: { ok: false, code: 'UNAUTHORIZED' } };
   var secret = PropertiesService.getScriptProperties().getProperty('SIGNING_SECRET');
   if (!secret || secret.length < 32) {
     console.error('not_configured SIGNING_SECRET');
@@ -205,12 +209,19 @@ function validate_(p) {
   if (!Object.prototype.hasOwnProperty.call(INTAKE.years, year)) return invalid_('Choose First Year or Second Year.');
   var rule = INTAKE.years[year];
   var email = clean_(p.email, 254).toLowerCase();
-  if (p.policy === 'batch') {
+  var props = PropertiesService.getScriptProperties();
+  var mode = props.getProperty('REGISTRATION_MODE');
+  if (p.policy === 'batch' && mode === 'open' && INTAKE.eligibility.confirmed && Object.keys(INTAKE.years).every(function (y) {
+    var range = INTAKE.years[y].emailSerials;
+    return range && range.length === 2 && range.every(Number.isInteger) && range[0] >= 0 && range[1] <= 999 && range[0] <= range[1];
+  })) {
     var eligible = checkEmail_(email, year);
     if (!eligible.ok) return eligible;
-  } else if (p.policy !== 'staging-allowlist' || email.slice(-(INTAKE.eligibility.domain.length + 1)) !== '@' + INTAKE.eligibility.domain) {
+  } else if (mode !== 'staging' || p.policy !== 'staging-allowlist' || (props.getProperty('STAGING_TEST_EMAILS') || '').split(',').map(function (e) { return e.trim().toLowerCase(); }).indexOf(email) < 0 || !/^[^\s@]+@iiitkalyani\.ac\.in$/.test(email)) {
     return { ok: false, code: 'NOT_ELIGIBLE', message: 'Sign in with your @' + INTAKE.eligibility.domain + ' Google account.' };
   }
+  var eligible = checkEmail_(email, year);
+  if (!eligible.ok) return eligible;
   var number = clean_(p.registrationNumber, 8);
   var range = rule.registrationNumbers;
   if (!/^\d{4}$/.test(number) || Number(number) < range[0] || Number(number) > range[1])
@@ -220,7 +231,7 @@ function validate_(p) {
   if (!name || !branch) return invalid_('Complete every required field.');
   if (['Vegetarian', 'Non-Vegetarian'].indexOf(p.food) < 0) return invalid_('Choose a food preference.');
   if (['Hosteller', 'Day Scholar'].indexOf(p.residency) < 0) return invalid_('Choose hostel or day scholar.');
-  if (!rule.tiers[p.tier]) return invalid_('Choose a pass.');
+  if (!Object.prototype.hasOwnProperty.call(rule.tiers, p.tier)) return invalid_('Choose a pass.');
   if (p.termsVersion !== INTAKE.termsVersion || p.privacyAccepted !== true) return invalid_('Accept the current Terms & Conditions and privacy notice.');
   var consent = p.whatsappConsent === true;
   var phone = consent ? clean_(p.whatsappNumber, 16) : '';
@@ -250,7 +261,7 @@ function cell_(value) {
   return typeof value === 'string' && /^[=+\-@]/.test(value) ? "'" + value : value;
 }
 function headersMatch_(sheet, expected) {
-  if (!sheet || sheet.getLastColumn() < expected.length) return false;
+  if (!sheet || sheet.getLastColumn() !== expected.length) return false;
   var head = sheet.getRange(1, 1, 1, expected.length).getValues()[0];
   for (var i = 0; i < expected.length; i++) if (String(head[i]).trim() !== expected[i]) return false;
   return true;
@@ -265,10 +276,18 @@ function newId_(taken) {
 /* ── Intake ───────────────────────────────────────────────────────────────────────────────── */
 
 function intake_(raw, now) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, code: 'UNAVAILABLE' };
+  try { return lockedIntake_(raw, now); }
+  finally { SpreadsheetApp.flush(); lock.releaseLock(); }
+}
+
+function lockedIntake_(raw, now) {
   var auth = authenticate_(raw, now);
   if (auth.refusal) return auth.refusal;
   var props = PropertiesService.getScriptProperties();
-  if (props.getProperty('REGISTRATION_OPEN') !== 'true' || now > Date.parse(INTAKE.deadline)) return { ok: false, code: 'CLOSED' };
+  if (auth.payload && auth.payload.action === 'counts') return publicCounts_(props, now);
+  if (['staging', 'open'].indexOf(props.getProperty('REGISTRATION_MODE')) < 0 || props.getProperty('PRIVATE_IMPORT_READY') !== 'true' || now > Date.parse(INTAKE.deadline)) return { ok: false, code: 'CLOSED' };
   var checked = validate_(auth.payload);
   if (!checked.ok) return checked;
   var r = checked.value;
@@ -278,18 +297,18 @@ function intake_(raw, now) {
   if (attempts >= ATTEMPTS_PER_EMAIL) return { ok: false, code: 'RATE_LIMITED' };
   cache.put(attemptsKey, String(attempts + 1), 600);
 
-  var lock = LockService.getScriptLock();
-  if (!lock.tryLock(20000)) return { ok: false, code: 'UNAVAILABLE' };
-  try {
     var book = SpreadsheetApp.openById(props.getProperty('SHEET_ID'));
-    var sheet = book.getSheetByName('Registrations');
-    var audit = book.getSheetByName('Audit');
-    if (!headersMatch_(sheet, REGISTRATION_HEADERS) || !headersMatch_(audit, AUDIT_HEADERS)) {
+    var sheet = book.getSheetByName('WebsiteIntake');
+    var audit = book.getSheetByName('WebsiteAudit');
+    var canonical = book.getSheetByName('Registrations');
+    if (!headersMatch_(sheet, REGISTRATION_HEADERS) || !headersMatch_(canonical, REGISTRATION_HEADERS) || !headersMatch_(audit, AUDIT_HEADERS)) {
       console.error('schema_mismatch');
       return { ok: false, code: 'UNAVAILABLE' };
     }
     var last = sheet.getLastRow();
     var rows = last > 1 ? sheet.getRange(2, 1, last - 1, REGISTRATION_HEADERS.length).getValues() : [];
+    var ledger = canonical.getLastRow() > 1 ? canonical.getRange(2, 1, canonical.getLastRow() - 1, REGISTRATION_HEADERS.length).getValues() : [];
+    rows = rows.concat(ledger);
     var taken = {};
     var sold = {};
     var conflict = '';
@@ -303,7 +322,7 @@ function intake_(raw, now) {
       taken[id] = true;
       // The same request retried (timeout, double click): return the first result.
       if (String(row[COL['Form Response ID']]) === r.requestKey) {
-        if (rowEmail !== r.email) return invalid_('Invalid request.');
+        if (rowEmail !== r.email || String(row[2]) !== r.year || String(row[5]) !== r.number || String(row[11]) !== r.tier || (String(row[3]) !== r.name && String(row[3]) !== cell_(r.name)) || (String(row[6]) !== r.branch && String(row[6]) !== cell_(r.branch)) || String(row[7]) !== r.food || String(row[8]) !== r.residency || (String(row[9]) !== r.phone && String(row[9]) !== cell_(r.phone)) || String(row[10]) !== (r.consent ? 'YES' : 'NO')) return { ok: false, code: 'IDEMPOTENCY_CONFLICT' };
         return { ok: true, registrationId: id, status: String(row[COL['Registration Status']]), replay: true };
       }
       // One verified email = one MAITRI registration, whatever its status or year.
@@ -316,9 +335,11 @@ function intake_(raw, now) {
       var t = String(row[COL['Assigned Tier']]).trim().toUpperCase();
       if (String(row[COL['Registration Status']]).trim() === 'PAID_CONFIRMED' && sold[y] && sold[y][t] !== undefined) sold[y][t]++;
     }
+    if (conflict) return { ok: false, code: 'NUMBER_REGISTERED' };
     var tiers = INTAKE.years[r.year].tiers;
     if (sold[r.year].EARLY >= tiers.EARLY.capacity && sold[r.year].REGULAR >= tiers.REGULAR.capacity) return { ok: false, code: 'SOLD_OUT' };
     if (r.tier === 'EARLY' && sold[r.year].EARLY >= tiers.EARLY.capacity) return { ok: false, code: 'EARLY_SOLD_OUT' };
+    if (r.tier === 'REGULAR' && sold[r.year].REGULAR >= tiers.REGULAR.capacity) return { ok: false, code: 'SOLD_OUT' };
 
     var review = !!conflict;
     var registrationId = newId_(taken);
@@ -344,8 +365,8 @@ function intake_(raw, now) {
     record[COL['Submitted At']] = at;
     record[COL['Confirmed At']] = '';
     record[COL['Confirmed By']] = '';
-    record[COL['Consent Version']] = INTAKE.whatsappConsentVersion;
-    record[COL['Consent At']] = at;
+    record[COL['Consent Version']] = r.consent ? INTAKE.whatsappConsentVersion : '';
+    record[COL['Consent At']] = r.consent ? at : '';
     sheet.appendRow(record.map(cell_));
     SpreadsheetApp.flush();
     audit.appendRow([
@@ -356,7 +377,37 @@ function intake_(raw, now) {
       'year=' + r.year + '; tier=' + r.tier + '; terms=' + INTAKE.termsVersion + '; privacy=accepted; whatsapp=' + (r.consent ? 'YES' : 'NO') + (review ? '; NEEDS_REVIEW: registration number already used by ' + conflict : ''),
     ]);
     return { ok: true, registrationId: registrationId, status: review ? 'NEEDS_REVIEW' : 'SUBMITTED' };
-  } finally {
-    lock.releaseLock();
-  }
+}
+
+/** Same canonical confirmed ledger as Script B; callable only through an authenticated envelope. */
+function publicCounts_(props, now) {
+  var sheet = SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getSheetByName('Registrations');
+  if (!headersMatch_(sheet, REGISTRATION_HEADERS)) return { ok: false, code: 'UNAVAILABLE' };
+  var result = { ok: true, updatedAt: new Date(now).toISOString(), totalSold: 0, totalCapacity: 175 };
+  Object.keys(INTAKE.years).forEach(function (y) {
+    result[y] = {};
+    ['EARLY', 'REGULAR'].forEach(function (t) { result[y][t] = { sold: 0, capacity: INTAKE.years[y].tiers[t].capacity }; });
+  });
+  var rows = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, REGISTRATION_HEADERS.length).getValues() : [];
+  rows.forEach(function (r) {
+    if (r[16] !== 'PAID_CONFIRMED') return;
+    if (!Object.prototype.hasOwnProperty.call(INTAKE.years, r[2]) || ['EARLY', 'REGULAR'].indexOf(r[12]) < 0 || r[14] !== 'APPROVED' || r[15] !== 'VERIFIED_OFFLINE') throw new Error('Inconsistent confirmed ledger');
+    result[r[2]][r[12]].sold++;
+    result.totalSold++;
+  });
+  return result;
+}
+
+/** Run manually as the admin before deployment. Never creates or replaces Script A's ledger. */
+function setupWebsiteIntake_() {
+  if (Session.getActiveUser().getEmail().toLowerCase() !== 'iiitkalyanifreshers@gmail.com') throw new Error('Unauthorized');
+  var book = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
+  if (!headersMatch_(book.getSheetByName('Registrations'), REGISTRATION_HEADERS)) throw new Error('Canonical schema mismatch');
+  [['WebsiteIntake', REGISTRATION_HEADERS], ['WebsiteAudit', AUDIT_HEADERS]].forEach(function (pair) {
+    var sheet = book.getSheetByName(pair[0]);
+    if (sheet) { if (!headersMatch_(sheet, pair[1])) throw new Error('Schema mismatch'); return; }
+    sheet = book.insertSheet(pair[0]);
+    sheet.appendRow(pair[1]);
+    sheet.setFrozenRows(1);
+  });
 }

@@ -52,7 +52,7 @@ export const Registration = v.variant('type', [
     type: v.literal('website'),
     closesAt: v.optional(v.pipe(v.string(), v.isoTimestamp())),
     /** Apps Script web app `/exec`: GET = public pass counts, POST = registration requests. */
-    endpoint: v.nullable(url),
+    endpoint: v.nullable(v.literal('/api')),
     /** Google sign-in (OAuth web client) ID; the script verifies each student's ID token for it. */
     googleClientId: v.nullable(text),
     /** Organiser spreadsheet (requires an authorised Google account). */

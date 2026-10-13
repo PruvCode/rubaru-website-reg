@@ -167,10 +167,7 @@ const blank: Answers = {
   terms: false,
   privacy: false,
 };
-const randomId = () =>
-  crypto.randomUUID
-    ? crypto.randomUUID()
-    : Date.now().toString(36) + Math.random().toString(36).slice(2);
+const randomId = () => crypto.randomUUID();
 
 /** One year's registration form. The answers go to the Apps Script backend, never anywhere else. */
 export default function YearForm({
@@ -263,7 +260,7 @@ export default function YearForm({
     if (!values.residence) e.residence = 'Choose hostel or day scholar.';
     if (!values.ticket) e.ticket = 'Choose a pass.';
     const phone = values.phone.replace(/[\s()-]/g, '');
-    if (!/^(?:\+?91|0)?[6-9]\d{9}$/.test(phone))
+    if (values.whatsapp && !/^(?:\+?91|0)?[6-9]\d{9}$/.test(phone))
       e.phone = 'Enter your 10-digit WhatsApp number, with or without +91.';
     if (!values.terms) e.terms = 'Accept the Terms & Conditions to register.';
     if (!values.privacy) e.privacy = 'Accept the privacy notice to register.';
@@ -288,7 +285,12 @@ export default function YearForm({
       year: option.year,
       submissionId: submissionId.current,
       idToken: identity!.credential,
-      answers: { ...values, name: values.name.trim(), branch: values.branch.trim() },
+      answers: {
+        ...values,
+        phone: values.whatsapp ? values.phone : '',
+        name: values.name.trim(),
+        branch: values.branch.trim(),
+      },
       website: honeypot?.value || '',
     });
     setBusy(false);
@@ -501,8 +503,9 @@ export default function YearForm({
           label="WhatsApp number"
           value={values.phone}
           error={errors.phone}
-          hint="Required. The organisers contact you on this number to coordinate your offline payment."
-          required
+          hint="Only needed if you opt into the WhatsApp group. Otherwise, updates go to your college email."
+          optional={!values.whatsapp}
+          required={values.whatsapp}
           onInput={(v) => set('phone', v)}
           type="tel"
           inputMode="tel"
@@ -519,9 +522,16 @@ export default function YearForm({
             />
             <span>
               {WHATSAPP_GROUP} (Optional. You can register without joining; you will still be
-              contacted about your payment.)
+              contacted by email about your payment.)
             </span>
           </label>
+          <small>
+            To opt out later, email{' '}
+            <a href="mailto:iiitkalyanifreshers@gmail.com?subject=MAITRI%20WhatsApp%20opt-out">
+              iiitkalyanifreshers@gmail.com
+            </a>{' '}
+            with your registration ID.
+          </small>
         </div>
         <div class="rb-field">
           <label class="rb-check rb-check-required" for={id + '-terms'}>

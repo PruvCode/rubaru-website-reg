@@ -26,7 +26,7 @@ export type YearKey = keyof Counts['years'];
  */
 export async function fetchCounts(url: string, timeoutMs = 10000): Promise<Counts | null> {
   try {
-    const response = await fetch(url, {
+    const response = await fetch(url + '/availability', {
       credentials: 'omit',
       cache: 'no-store',
       signal: AbortSignal.timeout(timeoutMs),

@@ -9,11 +9,11 @@ const sections = [
   ],
   [
     'Information collected',
-    'Registration uses the form for your academic year on this website. You sign in with Google so that we receive your college email address as verified by Google (we do not receive your password). The form records your full name, registration number, branch/department, food preference, hostel/day-scholar status and your ticket preference. It also records your acceptance of the event terms and this notice. It also records your WhatsApp number, which is required because the organizers coordinate your offline payment on it, and whether you chose to join the event WhatsApp group. The organizers add your eligibility status, offline payment verification, the pass allocated, notes and an audit history of organizer actions.',
+    'Registration uses the form for your academic year on this website. You sign in with Google so that we receive your college email address as verified by Google (we do not receive your password). The form records your full name, registration number, branch/department, food preference, hostel/day-scholar status and your ticket preference. It also records your acceptance of the event terms and this notice. Your WhatsApp number is stored only if you voluntarily choose to join the event group; the choice starts unchecked. The organizers add your eligibility status, offline payment verification, the pass allocated, notes and an audit history of organizer actions.',
   ],
   [
     'Why we use the information',
-    'We use these details to verify eligibility, prevent duplicate registrations, allocate the correct pass, confirm offline payments, manage entry and communicate about the event. The organizers contact you on your WhatsApp number about your payment and essential updates.',
+    'We use these details to verify eligibility, prevent duplicate registrations, allocate the correct pass, confirm offline payments, manage entry and communicate about the event. Essential payment and event updates go to your college email; WhatsApp participation is optional.',
   ],
   [
     'Payments',
@@ -21,11 +21,11 @@ const sections = [
   ],
   [
     'WhatsApp groups',
-    'Joining the event WhatsApp group is optional. If you choose to join, the organizers may add you to an event-related group, where other members may be able to see your phone number. We record your choice, its time and the wording version. You can register without joining, and you can ask to be removed from a group at any time.',
+    'Joining the event WhatsApp group is optional. If you choose to join, the organizers may add you to an event-related group, where other members may be able to see your phone number. We record your choice, its time and the wording version. You can register without joining, and you can opt out at any time by emailing iiitkalyanifreshers@gmail.com with your registration ID.',
   ],
   [
     'Service providers',
-    'Google sign-in verifies your account. Your answers go directly from this website to a Google Apps Script service that stores them in a private Google Sheet in the organizers’ Google account; this website keeps no copy. The public pass counters on this website show only how many passes are sold and remaining, never student details. Google processes this information under its own policies. Public Instagram links take you to a separate service.',
+    'Google sign-in verifies your account. Your answers pass through a stateless Cloudflare Worker that verifies Google sign-in and forwards a signed request to a Google Apps Script service that stores them in a private Google Sheet in the organizers’ Google account; this website keeps no copy. The public pass counters on this website show only how many passes are sold and remaining, never student details. Google processes this information under its own policies. Public Instagram links take you to a separate service.',
   ],
   [
     'Who can access records',

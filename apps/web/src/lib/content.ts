@@ -39,7 +39,7 @@ function withFixtureBackend(e: Event): Event {
     ...e,
     registration: {
       ...e.registration,
-      endpoint: e.registration.endpoint || 'http://127.0.0.1:4331/macros/s/test/exec',
+      endpoint: '/api',
       googleClientId: e.registration.googleClientId || 'test-client',
     },
   };

@@ -93,8 +93,8 @@ export function checkAnswers(year: Year, a: Partial<FormAnswers>): { ok: true; v
   if (!/^\d{4}$/.test(number) || +number < min || +number > max)
     return bad(`Enter your ${rule.label} registration number (${min}–${max}).`);
   if (!branch) return bad('Enter your branch or department.');
-  const food = FOOD[String(a.food)];
-  const residency = RESIDENCE[String(a.residence)];
+  const food = Object.hasOwn(FOOD, String(a.food)) ? FOOD[String(a.food)] : undefined;
+  const residency = Object.hasOwn(RESIDENCE, String(a.residence)) ? RESIDENCE[String(a.residence)] : undefined;
   if (!food) return bad('Choose a food preference.');
   if (!residency) return bad('Choose hostel or day scholar.');
   const tier = a.ticket === 'early' ? 'EARLY' : a.ticket === 'regular' ? 'REGULAR' : null;
@@ -103,7 +103,6 @@ export function checkAnswers(year: Year, a: Partial<FormAnswers>): { ok: true; v
   const whatsappConsent = a.whatsapp === true;
   const phone = normalizePhone(a.phone);
   if (whatsappConsent && !phone) return bad('Enter a valid 10-digit WhatsApp number, or untick WhatsApp consent.');
-  if (!whatsappConsent && text(a.phone, 20) && !phone) return bad('Enter a valid 10-digit WhatsApp number, or leave it empty.');
   return {
     ok: true,
     value: {
@@ -122,11 +121,14 @@ export function checkAnswers(year: Year, a: Partial<FormAnswers>): { ok: true; v
 
 export type Mode = 'closed' | 'staging' | 'open';
 /**
- * REGISTRATION_MODE: "closed" (default), "staging" (only STAGING_TEST_EMAILS, if set), or "open".
+ * REGISTRATION_MODE: "closed" (default), "staging" (explicit STAGING_TEST_EMAILS only), or "open".
  * "open" is refused until the batch-email rule is confirmed, and everything closes at the deadline.
  */
 export function registrationMode(setting: string | undefined, now: number): Mode {
   if (now > Date.parse(config.deadline)) return 'closed';
-  if (setting === 'open') return config.eligibility.confirmed ? 'open' : 'closed';
+  if (setting === 'open') return config.eligibility.confirmed && YEARS.every((year) => {
+    const range = config.years[year].emailSerials as number[] | null;
+    return range?.length === 2 && range.every(Number.isInteger) && range[0] >= 0 && range[1] <= 999 && range[0] <= range[1];
+  }) ? 'open' : 'closed';
   return setting === 'staging' ? 'staging' : 'closed';
 }

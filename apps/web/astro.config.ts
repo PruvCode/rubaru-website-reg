@@ -65,7 +65,7 @@ export default defineConfig({
         `img-src 'self' data: blob: ${Array.from(mediaOrigins).join(' ')}`,
         "font-src 'self'",
         // Registration endpoint: Apps Script /exec redirects to script.googleusercontent.com.
-        `connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/${process.env.RUBARU_FIXTURES === '1' ? ' http://127.0.0.1:4331 http://127.0.0.1:4332' : ''}`,
+        "connect-src 'self' https://accounts.google.com/gsi/",
         'frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com',
         "media-src 'self' https:",
         "object-src 'none'",

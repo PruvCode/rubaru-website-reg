@@ -1,16 +1,8 @@
 import fs from 'node:fs';
-import http from 'node:http';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
-/**
- * MAITRI registration end to end against a local stand-in for the Apps Script web app.
- * :4331 plays script.google.com/macros/s/…/exec: GET and POST both answer with a cross-origin 302
- * (as Apps Script does) to :4332, which plays script.googleusercontent.com and returns the JSON with
- * Access-Control-Allow-Origin: *. The stand-in applies the same rules as Registrations.gs
- * (tests/unit/maitri-apps-script.test.ts runs the real script). The fixture build points the page
- * at it and uses the test Google sign-in (apps/web/src/lib/content.ts, withFixtureBackend).
- */
+/** Browser UI tests use a same-origin Worker stand-in. The real Worker, RSA verification and Script C run in native-registration.test.ts; these are not live Google tests. */
 const PAGE = '/events/freshers-party/register/';
 type Sold = { early: number; regular: number };
 type Year = 'first' | 'second';
@@ -23,7 +15,6 @@ let paused = false;
 let preflights: number;
 let posts: { contentType: string; body: any }[];
 let registered: Map<string, any>;
-const replies = new Map<string, string>();
 const caps = { first: { early: 25, regular: 75 }, second: { early: 10, regular: 65 } };
 const prices = { first: { early: 489, regular: 639 }, second: { early: 689, regular: 839 } };
 const ranges = { first: [1613, 1852], second: [1401, 1612] };
@@ -61,7 +52,7 @@ function counts() {
   };
 }
 function register(body: any) {
-  const year = body.year as Year;
+  const year = body.year.toLowerCase() as Year;
   const email = (() => {
     try {
       return JSON.parse(Buffer.from(String(body.idToken).split('.')[1], 'base64url').toString())
@@ -82,7 +73,12 @@ function register(body: any) {
   if (!/^\d{4}$/.test(a.number) || n < ranges[year][0] || n > ranges[year][1])
     return { ok: false, code: 'invalid', message: 'Registration number outside the year range' };
   if (paused) return { ok: false, code: 'closed', message: 'Registration is closed.' };
-  if (registered.has(email)) return { ...registered.get(email), duplicate: true };
+  if (registered.has(email))
+    return {
+      ok: false,
+      code: 'ALREADY_REGISTERED',
+      message: 'You have already registered for RUBARU: MAITRI.',
+    };
   if (a.ticket === 'early' && sold[year].early >= caps[year].early)
     return {
       ok: false,
@@ -107,55 +103,25 @@ function register(body: any) {
   registered.set(email, out);
   return out;
 }
-const servers = [
-  http.createServer((req, res) => {
-    if (req.method === 'OPTIONS') {
-      preflights++;
-      return res.writeHead(405).end();
-    }
-    if (!up) return res.writeHead(500).end();
-    let raw = '';
-    req.on('data', (c) => (raw += c));
-    req.on('end', () => {
-      const key = String(Math.random()).slice(2);
-      if (req.method === 'POST') {
-        const body = JSON.parse(raw);
-        posts.push({ contentType: String(req.headers['content-type']), body });
-        replies.set(key, JSON.stringify(register(body)));
-      } else replies.set(key, JSON.stringify(counts()));
-      res
-        .writeHead(302, {
-          Location: 'http://127.0.0.1:4332/macros/echo?user_content_key=' + key,
-          'Access-Control-Allow-Origin': '*',
-        })
-        .end();
-    });
-  }),
-  http.createServer((req, res) => {
-    const key = new URL(req.url || '', 'http://x').searchParams.get('user_content_key') || '';
-    res
-      .writeHead(200, {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Access-Control-Allow-Origin': '*',
-      })
-      .end(replies.get(key) || '{"ok":false}');
-  }),
-];
-test.beforeAll(async () => {
-  await Promise.all(
-    servers.map((s, i) => new Promise<void>((r) => s.listen(4331 + i, '127.0.0.1', r))),
-  );
-});
-test.afterAll(() => {
-  for (const s of servers) s.close();
-});
-test.beforeEach(() => {
+test.beforeEach(async ({ page }) => {
   sold = { first: { early: 0, regular: 0 }, second: { early: 0, regular: 0 } };
   up = true;
   paused = false;
   preflights = 0;
   posts = [];
   registered = new Map();
+  await page.route('**/api/**', async (route) => {
+    if (!up) return route.fulfill({ status: 503, body: 'Unavailable' });
+    const req = route.request();
+    if (req.url().endsWith('/config'))
+      return route.fulfill({ json: { ok: true, mode: 'staging', googleClientId: 'test-client' } });
+    if (req.method() === 'POST') {
+      const body = req.postDataJSON();
+      posts.push({ contentType: req.headers()['content-type'], body });
+      return route.fulfill({ json: register(body) });
+    }
+    return route.fulfill({ json: counts() });
+  });
 });
 const card = (page: Page, year: Year) => page.locator(`[data-year="${year}"]`);
 const form = (page: Page, year: Year) =>
@@ -173,7 +139,7 @@ async function fill(page: Page, year: Year, number: string) {
   await f.getByLabel('Branch / department *').fill('CSE');
   await f.getByLabel('Non-Vegetarian', { exact: true }).check();
   await f.getByLabel('Day Scholar', { exact: true }).check();
-  await f.getByLabel('WhatsApp number *').fill('98765 43210');
+  await f.getByLabel(/WhatsApp number/).fill('98765 43210');
   await f.getByLabel(/I have read and agree to the/).check();
   await f.getByLabel(/I have read the Privacy Policy/).check();
 }
@@ -236,7 +202,7 @@ test('a student registers on the page itself: sign in, fill, submit, see the reg
   const summary = f.getByRole('alert');
   await expect(summary).toContainText('Sign in with your college Google account.');
   await expect(summary).toContainText('Enter your First Year registration number (1613–1852).');
-  await expect(summary).toContainText('Enter your 10-digit WhatsApp number');
+  await expect(summary).not.toContainText('Enter your 10-digit WhatsApp number');
   await expect(summary).toContainText('Accept the Terms & Conditions to register.');
   expect(posts).toHaveLength(0);
   await signIn(page, 'first');
@@ -253,10 +219,9 @@ test('a student registers on the page itself: sign in, fill, submit, see the reg
   await expect(f).toContainText('Early Bird · ₹489');
   await expect(f).toContainText('Eligibility check pending');
   expect(posts).toHaveLength(1);
-  expect(posts[0].contentType).toBe('text/plain;charset=utf-8');
+  expect(posts[0].contentType).toBe('application/json');
   expect(posts[0].body).toMatchObject({
-    action: 'register',
-    year: 'first',
+    year: 'FIRST',
     website: '',
     answers: {
       name: 'Asha Das',
@@ -271,7 +236,7 @@ test('a student registers on the page itself: sign in, fill, submit, see the reg
       privacy: true,
     },
   });
-  expect(posts[0].body.submissionId).toMatch(/^[A-Za-z0-9-]{8,64}$/);
+  expect(posts[0].body.requestId).toMatch(/^[A-Za-z0-9-]{8,64}$/);
   expect(preflights).toBe(0);
   await expect(page).toHaveURL(new RegExp(PAGE + '$'));
   expect(requests.filter((r) => !/ http:\/\/127\.0\.0\.1:(4322|4331|4332)\//.test(r))).toEqual([]);
@@ -281,9 +246,9 @@ test('a student registers on the page itself: sign in, fill, submit, see the reg
   await fill(page, 'first', '1651');
   await form(page, 'first').getByRole('button', { name: 'Submit registration' }).click();
   await expect(form(page, 'first')).toContainText(
-    'You had already registered with this Google account.',
+    'You have already registered for RUBARU: MAITRI.',
   );
-  await expect(form(page, 'first').getByRole('heading', { name: 'MAITRI-FY-0001' })).toBeVisible();
+  expect(registered.size).toBe(1);
 });
 
 test('only a college Google account can register', async ({ page }) => {
@@ -416,7 +381,7 @@ test('the admin route hands organisers to the protected Google dashboard', async
   await page.goto('/admin/');
   await expect(page).toHaveURL(/\/admin\/registrations\/$/);
   await expect(page.getByRole('heading', { name: 'REGISTRATIONS DESK.' })).toBeVisible();
-  await expect(page.getByText('MAITRI → Open admin dashboard')).toBeVisible();
+  await expect(page.getByText('MAITRI Admin → View Dashboard')).toBeVisible();
   expect(await page.content()).not.toMatch(/@iiitkalyani\.ac\.in"|MAITRI-FY-/);
 });
 
