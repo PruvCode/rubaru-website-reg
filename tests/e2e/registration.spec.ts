@@ -366,7 +366,9 @@ test('a student registers on the page itself: sign in, fill, submit, see the reg
   expect(preflights).toBe(0);
   await expect(page).toHaveURL(new RegExp(PAGE + '$'));
   const pageOrigin = new URL(page.url()).origin;
-  expect(requests.filter((r) => new URL(r.slice(r.indexOf(' ') + 1)).origin !== pageOrigin)).toEqual([]);
+  expect(
+    requests.filter((r) => new URL(r.slice(r.indexOf(' ') + 1)).origin !== pageOrigin),
+  ).toEqual([]);
   await page.reload();
   await card(page, 'first')
     .getByRole('button', { name: /Register (?:now|for ₹\d+)/ })
