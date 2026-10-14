@@ -55,8 +55,7 @@ function text(value: unknown, max: number): string {
 }
 
 /**
- * Batch eligibility from the verified college email. The pattern and batches are provisional until
- * config.eligibility.confirmed is true; the Worker refuses public ("open") registration until then.
+ * Organizer-confirmed prefix, batch and serial eligibility from the verified college email.
  */
 export function checkEmail(email: string, year: Year): { ok: true } | Refusal {
   const { domain, localPart } = config.eligibility;
@@ -123,7 +122,7 @@ export function checkAnswers(year: Year, a: Partial<FormAnswers>): { ok: true; v
 export type Mode = 'closed' | 'staging' | 'open';
 /**
  * REGISTRATION_MODE: "closed" (default), "staging" (explicit STAGING_TEST_EMAILS only), or "open".
- * "open" is refused until the batch-email rule is confirmed, and everything closes at the deadline.
+ * "open" permits the shared administrator state to open registration; deadline and eligibility remain enforced.
  */
 export function registrationMode(setting: string | undefined, now: number): Mode {
   if (now > Date.parse(config.deadline)) return 'closed';

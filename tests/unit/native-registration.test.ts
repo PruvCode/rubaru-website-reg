@@ -219,9 +219,9 @@ describe('native intake and private import', () => {
     expect(await h.send({ ...p, requestId: randomUUID() })).toMatchObject({
       code: 'ALREADY_REGISTERED',
     });
-    h.properties.STAGING_TEST_EMAILS += ',other25188@iiitkalyani.ac.in';
+    h.properties.STAGING_TEST_EMAILS += ',cse25188@iiitkalyani.ac.in';
     expect(
-      await h.send({ ...p, requestId: randomUUID(), email: 'other25188@iiitkalyani.ac.in' }),
+      await h.send({ ...p, requestId: randomUUID(), email: 'cse25188@iiitkalyani.ac.in' }),
     ).toMatchObject({ code: 'NUMBER_REGISTERED' });
     expect(h.sheets.WebsiteIntake.rows).toHaveLength(2);
   });
@@ -240,7 +240,7 @@ describe('native intake and private import', () => {
     const h2 = harness();
     h2.properties.STAGING_TEST_EMAILS = Array.from(
       { length: 8 },
-      (_, i) => `test${String.fromCharCode(97 + i)}25188@iiitkalyani.ac.in`,
+      (_, i) => `ece25${String(180 + i).padStart(3, '0')}@iiitkalyani.ac.in`,
     ).join(',');
     const race = await Promise.all(
       h2.properties.STAGING_TEST_EMAILS.split(',').map((email) => h2.send({ ...payload(), email })),
@@ -272,14 +272,72 @@ describe('native intake and private import', () => {
     expect(h.context.intake_(JSON.stringify(e), NOW)).toMatchObject({ ok: true });
     expect(h.context.intake_(JSON.stringify(e), NOW)).toMatchObject({ code: 'REPLAYED' });
   });
+  it('enforces confirmed prefix and serial boundaries in both backends', () => {
+    const h = harness();
+    for (const prefix of ['ece', 'cse', 'cscy', 'csai']) {
+      for (const [year, first, last, outside] of [
+        ['FIRST', '26001', '26202', '26203'],
+        ['SECOND', '25001', '25212', '25213'],
+      ] as const) {
+        for (const suffix of [first, last]) {
+          const email = `${prefix}${suffix}@iiitkalyani.ac.in`;
+          expect(checkEmail(email, year).ok).toBe(true);
+          expect(h.context.checkEmail_(email, year).ok).toBe(true);
+        }
+        const email = `${prefix}${outside}@iiitkalyani.ac.in`;
+        expect(checkEmail(email, year).ok).toBe(false);
+        expect(h.context.checkEmail_(email, year).ok).toBe(false);
+      }
+    }
+    for (const email of [
+      'other25188@iiitkalyani.ac.in',
+      'ece25000@iiitkalyani.ac.in',
+      'ece25188@evil.test',
+    ]) {
+      expect(checkEmail(email, 'SECOND').ok).toBe(false);
+      expect(h.context.checkEmail_(email, 'SECOND').ok).toBe(false);
+    }
+  });
+  it('restricts one-time production intake setup to the owner and configured public audience', () => {
+    const h = harness();
+    h.context.Session = { getActiveUser: () => ({ getEmail: () => 'student@iiitkalyani.ac.in' }) };
+    expect(() => h.context.configureProductionIntake()).toThrow(/Unauthorized/);
+    h.context.Session = {
+      getActiveUser: () => ({ getEmail: () => 'iiitkalyanifreshers@gmail.com' }),
+    };
+    expect(() => h.context.configureProductionIntake()).toThrow(/not configured/);
+    h.sheets.RegistrationControl.rows[1][5] = 'PUBLIC';
+    h.context.PropertiesService.getScriptProperties = () => ({
+      getProperty: (key: string) => h.properties[key],
+      setProperty: (key: string, value: string) => {
+        h.properties[key] = value;
+      },
+    });
+    h.context.configureProductionIntake();
+    expect(h.properties.REGISTRATION_MODE).toBe('open');
+    expect(h.properties.STAGING_TEST_EMAILS).toBe('');
+  });
+  it('accepts public registrations only while the shared administrator state is open', async () => {
+    const h = harness();
+    h.properties.REGISTRATION_MODE = 'open';
+    h.properties.STAGING_TEST_EMAILS = '';
+    h.sheets.RegistrationControl.rows[1][5] = 'PUBLIC';
+    expect(await h.send({ ...payload(), policy: 'batch' })).toMatchObject({ ok: true });
+    h.sheets.RegistrationControl.rows[1][3] = 'CLOSED';
+    expect(await h.send({ ...payload(), requestId: randomUUID(), policy: 'batch' })).toMatchObject({
+      code: 'CLOSED',
+    });
+    expect(h.sheets.WebsiteIntake.rows).toHaveLength(2);
+  });
   it('requires its own allowlist and refuses public activation with unconfirmed ranges', async () => {
     const h = harness();
     h.properties.STAGING_TEST_EMAILS = '';
     expect(await h.send(payload())).toMatchObject({ code: 'NOT_ELIGIBLE' });
     h.properties.REGISTRATION_MODE = 'open';
+    h.context.INTAKE.eligibility.confirmed = false;
     h.sheets.RegistrationControl.rows[1][5] = 'PUBLIC';
     expect(await h.send({ ...payload(), policy: 'batch' })).toMatchObject({ code: 'NOT_ELIGIBLE' });
-    expect(registrationMode('open', NOW)).toBe('closed');
+    expect(registrationMode('open', NOW)).toBe('open');
     expect(registrationMode('staging', Date.parse(MAITRI.deadline) + 1)).toBe('closed');
   });
   it('protects formula cells, keeps the required number when group consent is declined, records opt-in only', async () => {
@@ -674,7 +732,7 @@ describe('Worker identity and server guards', () => {
     vi.unstubAllGlobals();
   });
   it('refuses invalid JSON, cross-origin, oversized requests and closed public mode', async () => {
-    expect((await worker.fetch(request('x'), { ...env, REGISTRATION_MODE: 'open' })).status).toBe(
+    expect((await worker.fetch(request('x'), { ...env, REGISTRATION_MODE: 'closed' })).status).toBe(
       403,
     );
     for (const [body, origin] of [

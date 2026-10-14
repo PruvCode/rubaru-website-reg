@@ -20,6 +20,19 @@ function setupRegistrationControl() {
   });
 }
 
+/** One-time owner-approved launch configuration; daily OPEN/CLOSE stays in the panel. */
+function configurePublicRegistrationControl() {
+  var actor = checkAdmin();
+  return withLock(function () {
+    var current = getRegistrationControl();
+    if (current.expired) throw new Error('The approved registration deadline has passed.');
+    props().setProperty('MAITRI_PUBLIC_LAUNCH_APPROVED', 'true');
+    spreadsheet().getSheetByName('RegistrationControl').appendRow([new Date(), 'PUBLIC_CONFIGURED', actor, 'CLOSED', REGISTRATION_DEADLINE, 'PUBLIC', Utilities.getUuid()]);
+    SpreadsheetApp.flush();
+    return getRegistrationControl();
+  });
+}
+
 function getRegistrationControl() {
   checkAdmin();
   var sheet = spreadsheet().getSheetByName('RegistrationControl');
@@ -74,4 +87,3 @@ function showRegistrationControlPanel(dashboard) {
   </script></body></html>`).setWidth(640).setHeight(680);
   SpreadsheetApp.getUi().showModalDialog(html, 'RUBARU: MAITRI — Private Administration');
 }
-

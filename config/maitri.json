@@ -6,16 +6,16 @@
   "whatsappConsentVersion": "maitri-whatsapp-v1",
   "eligibility": {
     "domain": "iiitkalyani.ac.in",
-    "$batchComment": "PROVISIONAL: inferred from the examples xxxxxx25001@ and xxxxx26202@ (letters, then a 2-digit batch, then a 3-digit serial). Public registration stays closed until confirmed is true.",
-    "confirmed": false,
-    "localPart": "^[a-z][a-z.]*(\\d{2})(\\d{3})$"
+    "$batchComment": "Organizer confirmed 14 October 2026: ece/cse/cscy/csai prefixes; batch 25 serials 001–212, batch 26 serials 001–202.",
+    "confirmed": true,
+    "localPart": "^(?:ece|cse|cscy|csai)(\\d{2})(\\d{3})$"
   },
   "years": {
     "FIRST": {
       "label": "First Year",
       "registrationNumbers": [1613, 1852],
       "emailBatch": "26",
-      "emailSerials": null,
+      "emailSerials": [1, 202],
       "tiers": {
         "EARLY": { "label": "Early Bird", "price": 489, "capacity": 25 },
         "REGULAR": { "label": "Regular", "price": 639, "capacity": 75 }
@@ -25,7 +25,7 @@
       "label": "Second Year",
       "registrationNumbers": [1401, 1612],
       "emailBatch": "25",
-      "emailSerials": null,
+      "emailSerials": [1, 212],
       "tiers": {
         "EARLY": { "label": "Early Bird", "price": 689, "capacity": 10 },
         "REGULAR": { "label": "Regular", "price": 839, "capacity": 65 }

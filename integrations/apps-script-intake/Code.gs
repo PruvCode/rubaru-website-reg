@@ -32,15 +32,15 @@ var INTAKE = {
   whatsappConsentVersion: 'maitri-whatsapp-v1',
   eligibility: {
     domain: 'iiitkalyani.ac.in',
-    confirmed: false,
-    localPart: '^[a-z][a-z.]*(\\d{2})(\\d{3})$',
+    confirmed: true,
+    localPart: '^(?:ece|cse|cscy|csai)(\\d{2})(\\d{3})$',
   },
   years: {
     FIRST: {
       label: 'First Year',
       registrationNumbers: [1613, 1852],
       emailBatch: '26',
-      emailSerials: null,
+      emailSerials: [1, 202],
       tiers: {
         EARLY: { label: 'Early Bird', price: 489, capacity: 25 },
         REGULAR: { label: 'Regular', price: 639, capacity: 75 },
@@ -50,7 +50,7 @@ var INTAKE = {
       label: 'Second Year',
       registrationNumbers: [1401, 1612],
       emailBatch: '25',
-      emailSerials: null,
+      emailSerials: [1, 212],
       tiers: {
         EARLY: { label: 'Early Bird', price: 689, capacity: 10 },
         REGULAR: { label: 'Regular', price: 839, capacity: 65 },
@@ -191,7 +191,16 @@ function clean_(value, max) {
 function invalid_(message) {
   return { ok: false, code: 'INVALID', message: message };
 }
-/** Batch eligibility from the verified college email (provisional until confirmed). */
+/** One-time setup after the owner confirms public launch rules and Script A configures PUBLIC state. */
+function configureProductionIntake() {
+  if (Session.getActiveUser().getEmail().toLowerCase() !== 'iiitkalyanifreshers@gmail.com') throw new Error('Unauthorized');
+  var properties = PropertiesService.getScriptProperties();
+  if (!INTAKE.eligibility.confirmed || registrationControl_(properties, Date.now()).audience !== 'PUBLIC') throw new Error('Public launch is not configured');
+  properties.setProperty('REGISTRATION_MODE', 'open');
+  properties.setProperty('STAGING_TEST_EMAILS', '');
+}
+
+/** Organizer-confirmed prefix, batch and serial eligibility from the verified college email. */
 function checkEmail_(email, year) {
   var domain = INTAKE.eligibility.domain;
   var at = email.lastIndexOf('@');

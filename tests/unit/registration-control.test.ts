@@ -46,7 +46,12 @@ function control() {
       return caller;
     },
     spreadsheet: () => ({ getSheetByName: () => sheet }),
-    props: () => ({ getProperty: (key: string) => properties[key] }),
+    props: () => ({
+      getProperty: (key: string) => properties[key],
+      setProperty: (key: string, value: string) => {
+        properties[key] = value;
+      },
+    }),
     withLock: (fn: () => any) => {
       held = true;
       try {
@@ -74,6 +79,20 @@ function control() {
 }
 
 describe('private administrator registration controls', () => {
+  it('configures the public audience closed, then uses the same audited buttons without deployment', () => {
+    const h = control();
+    h.caller('student@iiitkalyani.ac.in');
+    expect(() => h.context.configurePublicRegistrationControl()).toThrow(/Unauthorized/);
+    h.caller('iiitkalyanifreshers@gmail.com');
+    const ready = h.context.configurePublicRegistrationControl();
+    expect(ready).toMatchObject({ status: 'CLOSED', audience: 'PUBLIC' });
+    expect(h.rows.at(-1)?.[1]).toBe('PUBLIC_CONFIGURED');
+    const opened = h.context.setRegistrationControl('OPEN', ready.revision);
+    expect(opened).toMatchObject({ status: 'OPEN', audience: 'PUBLIC' });
+    expect(h.context.setRegistrationControl('CLOSED', opened.revision).status).toBe('CLOSED');
+    h.context.Date.now = () => Date.parse('2026-10-20T23:59:00+05:30');
+    expect(() => h.context.configurePublicRegistrationControl()).toThrow(/deadline/);
+  });
   it('requires an explicit in-panel confirmation and lets an administrator cancel', () => {
     const h = control();
     let html = '';
@@ -159,4 +178,3 @@ describe('private administrator registration controls', () => {
     );
   });
 });
-
