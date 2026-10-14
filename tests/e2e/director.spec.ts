@@ -3,11 +3,22 @@ import { assertStop, flick, open, state, swipe } from './helpers';
 
 test('T1 one wheel gesture completes exactly one stop', async ({ page }) => {
   await open(page);
+  await page.evaluate(() => {
+    const home = document.getElementById('home') as any;
+    home.addEventListener(
+      'rubaru:transition',
+      () => {
+        home.dataset.testTransitionPhase = home.__rubaru.state();
+      },
+      { once: true },
+    );
+  });
   await page.mouse.move(700, 450);
   await page.mouse.wheel(0, 100);
-  await expect
-    .poll(async () => (await state(page)).phase, { intervals: [25] })
-    .toBe('TRANSITIONING');
+  await expect(page.locator('#home')).toHaveAttribute(
+    'data-test-transition-phase',
+    'TRANSITIONING',
+  );
   await assertStop(page, 1);
 });
 test('T2 input during transition is discarded without a queue', async ({ page }) => {
@@ -32,12 +43,14 @@ for (const [name, start, decay] of [
   ['T3c long inertia', 4, 3200],
 ] as const)
   test(name, async ({ page }) => {
+    await page.clock.install();
     await open(page, start);
     await page.mouse.move(700, 450);
     await flick(page, 1, decay);
     await assertStop(page, start + 1);
   });
 test('T3b a fresh flick after settling is accepted', async ({ page }) => {
+  await page.clock.install();
   await open(page, 2);
   await flick(page, 1, 900);
   await assertStop(page, 3);

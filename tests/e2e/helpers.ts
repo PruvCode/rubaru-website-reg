@@ -40,28 +40,35 @@ export async function state(page: Page) {
     };
   });
 }
-// Replay recorded inertia in the browser so protocol round trips cannot turn one burst into many.
+// Synthetic inertia callers install Playwright's clock before navigation so runner stalls cannot split a burst.
 // Footer tests opt into native CDP scrolling; T1 and horizontal-wheel tests also use native input.
 export async function flick(page: Page, sign = 1, decay = 1500, peak = 38, native = false) {
   if (!native) {
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
     await page.evaluate(
-      async ({ sign, decay, peak }) => {
+      ({ sign, decay, peak }) => {
         const vp = document.querySelector('.rb-vp')!;
-        const send = async (d: number) => {
-          vp.dispatchEvent(
-            new WheelEvent('wheel', { deltaY: sign * d, bubbles: true, cancelable: true }),
-          );
-          await new Promise((r) => setTimeout(r, 16));
-        };
-        for (let k = 0; k < 10; k++) await send(2 + (peak * (k + 1)) / 10);
+        const samples: number[] = [];
+        for (let k = 0; k < 10; k++) samples.push(2 + (peak * (k + 1)) / 10);
         for (let k = 0, n = decay / 16; k < n; k++) {
           const d = peak * Math.exp((-4.2 * k) / n);
           if (d < 0.6) break;
-          await send(d);
+          samples.push(d);
         }
+        samples.forEach((d, i) => {
+          setTimeout(
+            () =>
+              vp.dispatchEvent(
+                new WheelEvent('wheel', { deltaY: sign * d, bubbles: true, cancelable: true }),
+              ),
+            i * 16,
+          );
+        });
       },
       { sign, decay, peak },
     );
+    await page.clock.runFor(decay + 176);
+    await page.clock.resume();
     return;
   }
   const cdp = await page.context().newCDPSession(page);
