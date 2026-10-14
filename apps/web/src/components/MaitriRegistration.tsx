@@ -89,27 +89,30 @@ export default function MaitriRegistration({
   const pastDeadline = !!deadline && Date.now() > Date.parse(deadline);
   const ready = !!endpoint && !!clientId && enabled && !pastDeadline;
 
-  useEffect(() => {
-    if (!endpoint || __RUBARU_FIXTURES__) return;
-    let cancelled = false;
-    fetch(endpoint + '/config', { cache: 'no-store' })
-      .then((r) => r.json())
-      .then((config) => {
-        if (cancelled || config.ok !== true) return;
-        setClientId(typeof config.googleClientId === 'string' ? config.googleClientId : null);
-        setEnabled(config.mode === 'staging' || config.mode === 'open');
-      })
-      .catch(() => setEnabled(false));
-    return () => {
-      cancelled = true;
-    };
-  }, [endpoint]);
-
   const refresh = useCallback(async () => {
     if (!endpoint) return;
-    const next = await fetchCounts(endpoint);
+    const [next, config] = await Promise.all([
+      fetchCounts(endpoint),
+      __RUBARU_FIXTURES__
+        ? null
+        : fetch(endpoint + '/config', {
+            cache: 'no-store',
+            credentials: 'omit',
+            signal: AbortSignal.timeout(30000),
+          })
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null),
+    ]);
+    if (!__RUBARU_FIXTURES__) {
+      setClientId(
+        config?.ok === true && typeof config.googleClientId === 'string'
+          ? config.googleClientId
+          : null,
+      );
+      setEnabled(config?.ok === true && (config.mode === 'staging' || config.mode === 'open'));
+    }
     setCounts(next);
-    setFailed(!next);
+    setFailed(!next || (!__RUBARU_FIXTURES__ && config?.ok !== true));
   }, [endpoint]);
 
   useEffect(() => {
@@ -128,10 +131,12 @@ export default function MaitriRegistration({
     };
     load();
     document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onVisible);
     return () => {
       stopped = true;
       window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onVisible);
     };
   }, [endpoint, refresh]);
 
@@ -167,12 +172,12 @@ export default function MaitriRegistration({
           const closed = live ? !live.open : false;
           const state = pastDeadline
             ? 'Registrations closed'
-            : !ready
-              ? 'Opening soon'
-              : live?.soldOut
-                ? 'Registrations sold out'
-                : closed
-                  ? 'Registration closed'
+            : closed
+              ? 'Registration closed'
+              : !ready
+                ? 'Opening soon'
+                : live?.soldOut
+                  ? 'Registrations sold out'
                   : live?.earlySoldOut
                     ? 'Early Bird sold out'
                     : null;

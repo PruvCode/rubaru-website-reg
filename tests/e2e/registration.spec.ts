@@ -113,7 +113,9 @@ test.beforeEach(async ({ page }) => {
     if (!up) return route.fulfill({ status: 503, body: 'Unavailable' });
     const req = route.request();
     if (req.url().endsWith('/config'))
-      return route.fulfill({ json: { ok: true, mode: 'staging', googleClientId: 'test-client' } });
+      return route.fulfill({
+        json: { ok: true, mode: paused ? 'closed' : 'open', googleClientId: 'test-client' },
+      });
     if (req.method() === 'POST') {
       const body = req.postDataJSON();
       posts.push({ contentType: req.headers()['content-type'], body });
@@ -123,6 +125,45 @@ test.beforeEach(async ({ page }) => {
   });
 });
 const card = (page: Page, year: Year) => page.locator(`[data-year="${year}"]`);
+test('production form refreshes administrator state and counters without reloading', async ({
+  page,
+}) => {
+  paused = true;
+  await page.clock.install();
+  await page.goto(
+    new URL(PAGE, process.env.RUBARU_PRODUCTION_TEST_URL || 'http://127.0.0.1:4321').href,
+  );
+  await expect(
+    card(page, 'first').getByRole('button', { name: 'Registration closed', exact: true }),
+  ).toBeDisabled();
+  paused = false;
+  sold.first.early = 4;
+  await page.clock.runFor(21000);
+  await expect(card(page, 'first').getByRole('button', { name: 'Register now' })).toBeEnabled();
+  await expect(card(page, 'first').locator('.maitri-counter').nth(0)).toContainText('4 / 25 SOLD');
+  paused = true;
+  await page.clock.runFor(21000);
+  await expect(
+    card(page, 'first').getByRole('button', { name: 'Registration closed', exact: true }),
+  ).toBeDisabled();
+});
+
+test('event details refresh and restore registration after an administrator change', async ({
+  page,
+}) => {
+  paused = true;
+  await page.clock.install();
+  await page.goto('/events/freshers-party/');
+  await expect(page.locator('[data-registration-pill]').first()).toHaveText('Registration closed');
+  await expect(page.locator('[data-register-cta]')).toBeHidden();
+  paused = false;
+  await page.clock.runFor(21000);
+  await expect(page.locator('[data-registration-pill]').first()).toHaveText('Registration open');
+  await expect(page.locator('[data-register-cta]')).toBeVisible();
+  paused = true;
+  await page.clock.runFor(21000);
+  await expect(page.locator('[data-register-cta]')).toBeHidden();
+});
 const form = (page: Page, year: Year) =>
   page.locator('.maitri-form').filter({ has: page.locator(`#maitri-${year}-title`) });
 async function signIn(page: Page, year: Year, email = 'fresher@iiitkalyani.ac.in') {
@@ -416,7 +457,7 @@ test('the event page follows live inventory: all passes allocated closes registr
   sold.second = { early: 10, regular: 65 };
   await page.reload();
   await expect(page.locator('[data-registration-pill]').first()).toHaveText('Sold out');
-  await expect(page.locator('[data-register-cta]')).toHaveCount(0);
+  await expect(page.locator('[data-register-cta]')).toBeHidden();
 });
 
 for (const width of [375, 430, 768, 1024, 1440])

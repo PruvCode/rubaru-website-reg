@@ -24,7 +24,7 @@ export type YearKey = keyof Counts['years'];
  * answers /exec with a redirect to script.googleusercontent.com that allows any origin. Returns
  * null when the counters are unreachable or malformed; the Forms still enforce availability.
  */
-export async function fetchCounts(url: string, timeoutMs = 10000): Promise<Counts | null> {
+export async function fetchCounts(url: string, timeoutMs = 30000): Promise<Counts | null> {
   try {
     const response = await fetch(url + '/availability', {
       credentials: 'omit',
