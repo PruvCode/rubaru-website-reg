@@ -20,9 +20,10 @@
   "vars": {
     "REGISTRATION_MODE": "closed",
     "STAGING_TEST_EMAILS": "",
-    "GOOGLE_CLIENT_ID": "",
+    "GOOGLE_CLIENT_ID": "1063647847116-er9r946s8e0l0ll9b1ukemrqmkj8rf97.apps.googleusercontent.com",
     "SCRIPT_C_URL": "https://script.google.com/macros/s/AKfycby9Q2fpssSC7-ndsa23P8ROVr972romxjuLPZo68xKsAIxXFgTmwCTmz8dlDSXAnVkJ/exec"
   }
   // Deliberately no domain route. Cutover requires the owner's final approval.
   // SCRIPT_C_SIGNING_SECRET is encrypted in Cloudflare, never committed.
 }
+
