@@ -20,8 +20,8 @@
     "REGISTRATION_MODE": "closed",
     "STAGING_TEST_EMAILS": "ece25188@iiitkalyani.ac.in",
     // Public values. Fill in after the Google setup (docs/GOOGLE-SETUP.md).
-    "GOOGLE_CLIENT_ID": "",
-    "SCRIPT_C_URL": ""
+    "GOOGLE_CLIENT_ID": "1063647847116-t090us1vu3aoncf8amscv5gie84obqp3.apps.googleusercontent.com",
+    "SCRIPT_C_URL": "https://script.google.com/macros/s/AKfycby9Q2fpssSC7-ndsa23P8ROVr972romxjuLPZo68xKsAIxXFgTmwCTmz8dlDSXAnVkJ/exec"
   }
   // Secret, never in this file: wrangler secret put SCRIPT_C_SIGNING_SECRET
 }

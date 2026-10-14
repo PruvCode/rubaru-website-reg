@@ -24,13 +24,33 @@ test('cursor gives the held world depth without advancing the story', async ({ p
 test('cursor resets during transitions and never queues narrative input', async ({ page }) => {
   await open(page, 0, true);
   await moved(page);
-  await page.keyboard.press('ArrowDown');
-  await page.waitForFunction(
-    () => (document.getElementById('home') as any).__rubaru.state() === 'TRANSITIONING',
-  );
-  await page.mouse.move(1000, 550);
-  await page.mouse.wheel(0, 150);
-  await page.keyboard.press('ArrowDown');
+  // Keep the burst in one browser task; slow protocol replies can outlast the transition.
+  const during = await page.evaluate(() => {
+    const home = document.getElementById('home') as any;
+    const vp = document.querySelector('.rb-vp')!;
+    const down = () =>
+      document.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: 'ArrowDown',
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    down();
+    const phase = home.__rubaru.state();
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        clientX: 1000,
+        clientY: 550,
+        pointerType: 'mouse',
+        bubbles: true,
+      }),
+    );
+    vp.dispatchEvent(new WheelEvent('wheel', { deltaY: 150, bubbles: true, cancelable: true }));
+    down();
+    return phase;
+  });
+  expect(during).toBe('TRANSITIONING');
   await expect(page.locator('html')).not.toHaveAttribute('data-story-pointer', 'on');
   const layer = page.locator('.rb-world:not([hidden]) > [data-l="far"]');
   expect(await layer.evaluate((e) => getComputedStyle(e).translate)).toBe('none');
@@ -110,8 +130,11 @@ test('keyboard focus gets feedback and clears magnetic cursor movement', async (
       .first()
       .evaluate((e) => getComputedStyle(e).opacity),
   ).toBe('1');
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/freshers-party\/register/);
+  await Promise.all([
+    page.waitForURL(/freshers-party\/register/, { waitUntil: 'domcontentloaded', timeout: 30000 }),
+    page.keyboard.press('Enter'),
+  ]);
+  await expect(page.getByRole('heading', { name: 'FIRST YEAR REGISTRATION' })).toBeVisible();
 });
 
 test('leaving the window clears the cursor and scenery offset', async ({ page }) => {

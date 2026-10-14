@@ -7,6 +7,17 @@ https://docs.google.com/spreadsheets/d/1p-sbPOl-cso31V4B2boQc7qA0rhHeZ2icGz44PoU
 
 ## 1. Private Script A importer (never deploy A publicly)
 
+### Verified account setup — 14 October 2026
+
+- The private `PrivateImport.gs` file is installed in Script A; the original admin code remains intact and private. Its one-minute `importWebsiteRequestsScheduled` trigger has a successful recorded execution and 0% reported errors. The two existing form triggers were preserved.
+- Script C is deployed separately as **MAITRI Website Intake — TEST (Script C)**, version 1: https://script.google.com/macros/s/AKfycby9Q2fpssSC7-ndsa23P8ROVr972romxjuLPZo68xKsAIxXFgTmwCTmz8dlDSXAnVkJ/exec . Its health request succeeds; an unsigned POST returns `UNAUTHORIZED`.
+- The owner authorized setup and entered the signing credential. It was transferred directly through browser memory to the isolated Worker's encrypted `SCRIPT_C_SIGNING_SECRET`, verified as a `secret_text` binding. No credential value is in this guide or repository.
+- C's `PRIVATE_IMPORT_READY` is `true`. Both C and the Worker remain `closed`; the only staging allowlisted email is `ece25188@iiitkalyani.ac.in`.
+- The separate OAuth client is `1063647847116-t090us1vu3aoncf8amscv5gie84obqp3.apps.googleusercontent.com`, restricted to `https://rubaru-reg-preview.iiitkalyanifreshers.workers.dev`. Its test-user entry is saved. The original client was not changed.
+- The test spreadsheet is restricted to its owner. Canonical Registrations and WebsiteIntake have the expected 22-column headers, and WebsiteAudit has its expected five headers. No student submission has yet been verified through the live website.
+
+Still required: verify signed Worker-to-C counts, enable allowlisted staging only, complete the legitimate student's Google sign-in and native submission, then verify import, opt-out phone retention and duplicate handling. Browser access to the preview currently reports `ERR_BLOCKED_BY_CLIENT`; this is not a successful smoke test. Full browser CI must also complete before release is reported ready. The steps below remain the setup/recovery procedure, not evidence that these pending checks passed.
+
 The actual existing private Script A is:
 https://script.google.com/home/projects/1OybQyVknvPx628IFqbnvEAApK39qWhE3W8btr82SGCELjCB_2qogDaOj/edit
 
