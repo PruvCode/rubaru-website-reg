@@ -113,6 +113,9 @@ test('production gallery consumes approved feed without unsafe caption HTML', as
   await page.goto(origin + '/media/');
   const tile = page.locator('[data-media-id="' + id + '"]');
   await expect(tile).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'THE MEMORIES ARE YET TO BE CAPTURED.' }),
+  ).toBeHidden();
   await tile.click();
   await expect(page.getByRole('dialog', { name: 'Media', exact: true })).toBeVisible();
   await expect(page.locator('[data-caption]')).toContainText('<script>unsafe</script>');
