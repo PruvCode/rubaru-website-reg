@@ -35,3 +35,6 @@ docs/verification/followup/design/
 .pnpm-store/
 apps/web/dist-production/
 reg-worker-build/
+reg-admin-worker-build/
+reg-production-worker-build/
+

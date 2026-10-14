@@ -74,6 +74,33 @@ function control() {
 }
 
 describe('private administrator registration controls', () => {
+  it('requires an explicit in-panel confirmation and lets an administrator cancel', () => {
+    const h = control();
+    let html = '';
+    h.context.HtmlService = { createHtmlOutput: (value: string) => {
+      html = value;
+      const output = { setWidth: () => output, setHeight: () => output };
+      return output;
+    } };
+    h.context.SpreadsheetApp.getUi = () => ({ showModalDialog: () => {} });
+    h.context.showRegistrationControlPanel('');
+    const elements: Record<string, any> = {};
+    const writes: string[] = [];
+    const runner = { withSuccessHandler: () => runner, withFailureHandler: () => runner, getRegistrationControl: () => {}, setRegistrationControl: (status: string, revision: string) => writes.push(status + ':' + revision) };
+    const ui = vm.createContext({ document: { getElementById: (id: string) => elements[id] ||= { focus: () => {} } }, google: { script: { run: runner } } });
+    vm.runInContext(html.match(/<script>([\s\S]*)<\/script>/)![1], ui);
+    ui.render(h.context.getRegistrationControl());
+    ui.change('OPEN');
+    expect(writes).toEqual([]);
+    expect(elements.confirmation.hidden).toBe(false);
+    ui.cancelChange();
+    ui.saveChange();
+    expect(writes).toEqual([]);
+    ui.change('CLOSED');
+    ui.saveChange();
+    expect(writes).toEqual(['CLOSED:' + h.rows[1][6]]);
+    expect(elements.confirmation.hidden).toBe(true);
+  });
   it('opens and closes with persistent actor, timestamp, revision and append-only history', () => {
     const h = control();
     const initial = h.context.getRegistrationControl();
@@ -121,3 +148,4 @@ describe('private administrator registration controls', () => {
     );
   });
 });
+
