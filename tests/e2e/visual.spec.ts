@@ -6,10 +6,11 @@ import { diffRatio } from './pixels';
 const FREEZE =
   '*,*::before,*::after{animation:none!important;transition:none!important}.rb-motion{display:none!important}';
 test.use({ bypassCSP: true });
-// These five stops contain the organizer-approved October 13 layout/content changes.
-const REFINED = [0, 5, 7, 10, 12];
+// These stops contain organizer-approved layout/content changes (13 Oct; stop 9 on 14 Oct: event
+// galleries replace the illustrated memory cards).
+const REFINED = [0, 5, 7, 9, 10, 12];
 const ART_ONLY =
-  '.rb-world [data-l="ui"],.rb-world [data-l="ui"] *,.rb-world [data-l="conn"],.rb-world [data-l="out"],.rb-world [data-pc="3"],.rb-world[data-w="0"]>[data-l="type"],.rb-footer{visibility:hidden!important}';
+  '.rb-world .rb-memcard,.rb-world [data-l="ui"],.rb-world [data-l="ui"] *,.rb-world [data-l="conn"],.rb-world [data-l="out"],.rb-world [data-pc="3"],.rb-world[data-w="0"]>[data-l="type"],.rb-footer{visibility:hidden!important}';
 for (const [mode, width, height] of [
   ['d', 1440, 900],
   ['m', 390, 844],
@@ -108,7 +109,7 @@ for (const [mode, width, height] of [
         await ref.waitForTimeout(40);
         // Keep the original character/camera parity check; revised UI and the card exit
         // depend on the new card geometry and have their own reviewed visual baselines.
-        const revised = [0, 4, 5, 6, 7, 9, 10, 11].includes(from);
+        const revised = [0, 4, 5, 6, 7, 8, 9, 10, 11].includes(from);
         const actualStyle = revised ? await page.addStyleTag({ content: ART_ONLY }) : null;
         const referenceStyle = revised ? await ref.addStyleTag({ content: ART_ONLY }) : null;
         const baseline = await ref.screenshot();

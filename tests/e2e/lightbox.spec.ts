@@ -133,7 +133,8 @@ for (const [width, height] of viewports) {
       await expect(cards).toHaveCount(3);
       for (const [i, id, title, status] of [
         [0, 'maitri', 'MAITRI 2026', 'Photos coming soon'],
-        [1, 'jamming-session', 'Jamming Session', 'Gallery coming soon'],
+        // The test build carries two approved test images for Jamming Session: the card counts them.
+        [1, 'jamming-session', 'Jamming Session', '2 photos'],
         [2, 'sports-event', 'Sports Event', 'Gallery coming soon'],
       ] as const) {
         await expect(cards.nth(i)).toHaveAttribute('href', '/media/#gallery-' + id);
@@ -174,7 +175,8 @@ for (const [width, height] of viewports) {
   });
 }
 
-for (const route of ['/', '/media/?event=jamming-session'])
+// The homepage no longer has a photo lightbox (its memories stop links to the galleries).
+for (const route of ['/media/?event=jamming-session'])
   test('lightbox swipe and focus containment ' + route, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     if (route === '/') await open(page, 9);

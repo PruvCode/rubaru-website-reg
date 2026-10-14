@@ -56,7 +56,7 @@ const photographer = svgDoc(
         ))}
       </ul>
     </section>
-    {realMedia.length > 0 && <MediaGallery items={realMedia} events={all} />}
+    <MediaGallery items={realMedia} events={all} hideEmpty />
   </main>
   <SiteFooter />
 </BaseLayout>

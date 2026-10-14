@@ -194,9 +194,6 @@ test('homepage media chapter opens the dedicated galleries and back restores the
     .getByRole('link', { name: 'View galleries' })
     .click();
   await expect(page).toHaveURL(/\/media\/$/);
-  await expect(
-    page.getByRole('heading', { name: 'THE MEMORIES ARE YET TO BE CAPTURED.' }),
-  ).toBeVisible();
   for (const id of ['maitri', 'jamming-session', 'sports-event'])
     await expect(page.locator('#gallery-' + id)).toBeVisible();
   await page.goBack();

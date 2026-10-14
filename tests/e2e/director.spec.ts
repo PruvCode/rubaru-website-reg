@@ -333,19 +333,6 @@ test('FOOTER next deliberate upward gesture returns a stop', async ({ page }) =>
   await page.mouse.wheel(0, -100);
   await assertStop(page, 11);
 });
-test('LIGHTBOX browse locks story and Escape restores focus', async ({ page }) => {
-  await open(page, 9);
-  await page.locator('.rb-world:not([hidden]) [data-mem="1"]').click();
-  expect((await state(page)).modal).toBe(true);
-  await page.mouse.wheel(0, 120);
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowRight');
-  await expect(page.locator('.rb-lightbox figcaption')).toContainText('3 / 4');
-  expect((await state(page)).index).toBe(9);
-  await page.keyboard.press('Escape');
-  expect((await state(page)).modal).toBe(false);
-  await expect(page.locator('.rb-world:not([hidden]) [data-mem="1"]')).toBeFocused();
-});
 test('HISTORY each stop supports back and forward', async ({ page }) => {
   await open(page);
   await page.keyboard.press('ArrowDown');

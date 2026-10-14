@@ -212,7 +212,7 @@ test('a student registers on the page itself: sign in, fill, submit, see the reg
   await f.getByRole('button', { name: 'Submit registration' }).click();
   await expect(summary).toContainText('(1613–1852)');
   await f.getByLabel('Registration number *').fill('1650');
-  await f.getByLabel(/I would like to be added to the RUBARU: MAITRI WhatsApp group/).check();
+  await f.getByLabel(/I agree to be added to the MAITRI WhatsApp group/).check();
   await f.getByRole('button', { name: 'Submit registration' }).click();
   await expect(f.getByRole('heading', { name: 'MAITRI-FY-0001' })).toBeVisible();
   await expect(f).toContainText(CONFIRMATION);
@@ -278,7 +278,7 @@ test('the WhatsApp number is required in both year forms; group consent stays op
     await expect(f.getByLabel(/WhatsApp group/)).not.toBeChecked();
     await f.getByLabel(/WhatsApp number/).fill('+91 98765 43210');
     await f.getByRole('button', { name: 'Submit registration' }).click();
-    await expect(f.getByRole('heading', { name: /^MAI-/ })).toBeVisible();
+    await expect(f.getByRole('heading', { name: /^MAI/ })).toBeVisible();
     expect(posts.at(-1)?.body.answers).toMatchObject({ phone: '+91 98765 43210', whatsapp: false });
     posts = [];
   }
