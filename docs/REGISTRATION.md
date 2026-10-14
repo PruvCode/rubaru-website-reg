@@ -24,7 +24,7 @@ A failed import after canonical append can be retried without duplicate rows; th
 
 ## Privacy and operational limits
 
-WhatsApp group consent starts unchecked. Declining clears the transmitted/stored number. Opting in records version/time and explains phone visibility; opt-out is by organizer email. Essential updates use college email.
+A valid WhatsApp number is mandatory for every year and tier and is normalized to +91XXXXXXXXXX. Optional group consent starts unchecked. Declining group membership preserves the number and records NO with blank group-consent version/time. Opting in records version/time and explains phone visibility; opt-out is by organizer email. Essential updates use college email.
 
 The Worker stores no registrations and logs event/status codes only. The public `/api/config` exposes a public OAuth client ID and closed/staging mode, never allowlist or secret. Google key cache contains only public keys. Same-origin checks, bounded body reading, strict schema checks and spreadsheet formula escaping apply at trust boundaries.
 

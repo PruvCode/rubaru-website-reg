@@ -30,3 +30,6 @@ docs/verification/followup/design/
 !/config/private/*.example.json
 !/config/private/README.md
 !**/.dev.vars.example
+
+# Local dependency cache (Windows sandbox installs)
+.pnpm-store/

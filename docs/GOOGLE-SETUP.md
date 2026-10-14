@@ -72,7 +72,7 @@ The UI reads the public client ID from `/api/config`. Keep the website endpoint 
 
 1. Check `/api/config` says staging; an unlisted account and all unauthenticated submissions must be refused.
 2. Sign in as `ece25188@iiitkalyani.ac.in`. Use Second Year and the tester's **actual** registration number within 1401–1612; do not invent ownership. First Year must reject this account.
-3. Submit without WhatsApp consent. Verify one 22-column row in WebsiteIntake with blank phone/consent timestamp, then one matching pending row in Registrations after private import. Sold remains unchanged.
+3. Submit without WhatsApp consent. Verify one 22-column row in WebsiteIntake with the normalized mandatory phone number preserved, WhatsApp consent NO, and blank optional group-consent version/timestamp, then one matching pending row in Registrations after private import. Sold remains unchanged.
 4. Retry the identical request; there must still be one row. A new request ID with the same email, or another allowlisted account with the same number, must fail. Test concurrent requests and an interrupted response against the real deployment.
 5. Only an authorized organizer may verify actual eligibility/payment. Do not mark a live ticket paid merely to test counts. For allocation and last-slot races use a separate disposable test ledger with deliberately labelled synthetic records; never production registrations. Compare canonical confirmed rows, Script B and native counters.
 6. Verify 25/10 early-bird popup behavior and ₹639/₹839 regular continuation. Close staging after testing if it is no longer needed.
