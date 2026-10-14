@@ -5,8 +5,9 @@ test('T1 one wheel gesture completes exactly one stop', async ({ page }) => {
   await open(page);
   await page.mouse.move(700, 450);
   await page.mouse.wheel(0, 100);
-  await page.waitForTimeout(150);
-  expect((await state(page)).phase).toBe('TRANSITIONING');
+  await expect
+    .poll(async () => (await state(page)).phase, { intervals: [25] })
+    .toBe('TRANSITIONING');
   await assertStop(page, 1);
 });
 test('T2 input during transition is discarded without a queue', async ({ page }) => {

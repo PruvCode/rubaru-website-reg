@@ -125,7 +125,9 @@ for (const [width, height] of viewports) {
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('console', (m) => {
-        if (m.type() === 'error') errors.push(m.text());
+        // Chromium logs an aborted cross-document view transition as an error; it is not the page's.
+        if (m.type() === 'error' && !m.text().startsWith('Transition was aborted'))
+          errors.push(m.text());
       });
       await open(page, 9, false, '/?quality=high');
       await page.addStyleTag({ content: FREEZE });

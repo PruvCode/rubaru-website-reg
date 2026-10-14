@@ -16,6 +16,7 @@ for (const [mode, width, height] of [
   ['m', 390, 844],
 ] as const)
   test('13 stop parity ' + mode, async ({ page, context }, info) => {
+    test.setTimeout(360000); // 13 screenshots against the prototype; slow on shared CI runners.
     await page.setViewportSize({ width, height });
     const ref = await context.newPage();
     await ref.setViewportSize({ width, height });
