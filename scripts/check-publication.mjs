@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const root = path.resolve('apps/web/dist');
+const root = path.resolve(process.argv[2] || 'apps/web/dist');
 const config = JSON.parse(fs.readFileSync('config/site.json', 'utf8'));
 const privateTerms = [
   'MAITRI',

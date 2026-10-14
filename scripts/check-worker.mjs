@@ -1,7 +1,14 @@
 // Refuses a Worker deploy that could touch the original site or open registration too early.
 import fs from 'node:fs';
 
-const text = fs.readFileSync(new URL('../apps/worker/wrangler.jsonc', import.meta.url), 'utf8');
+const production = process.argv.includes('--production');
+const text = fs.readFileSync(
+  new URL(
+    production ? '../apps/worker/wrangler.production.jsonc' : '../apps/worker/wrangler.jsonc',
+    import.meta.url,
+  ),
+  'utf8',
+);
 const config = JSON.parse(text.replace(/^\s*\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
 const maitri = JSON.parse(
   fs.readFileSync(new URL('../config/maitri.json', import.meta.url), 'utf8'),
@@ -13,6 +20,8 @@ const event = JSON.parse(
   ),
 );
 const problems = [];
+if (config.name !== (production ? 'rubaru-reg-production' : 'rubaru-reg-preview'))
+  problems.push('Unexpected release target');
 if (
   ['rubaru', 'rubaru-staging', 'rubaru-static'].includes(config.name) ||
   !config.name?.startsWith('rubaru-reg')
@@ -64,7 +73,14 @@ if (vars.REGISTRATION_MODE !== 'closed') {
     problems.push('Site googleClientId must equal the Worker GOOGLE_CLIENT_ID');
   if (site.endpoint !== '/api') problems.push('Site registration endpoint must be "/api"');
 }
-if (!fs.existsSync(new URL('../apps/web/dist/index.html', import.meta.url)))
+if (
+  !fs.existsSync(
+    new URL(
+      production ? '../apps/web/dist-production/index.html' : '../apps/web/dist/index.html',
+      import.meta.url,
+    ),
+  )
+)
   problems.push('Build the site first (pnpm build)');
 if (problems.length) {
   console.error('Worker deploy blocked:\n - ' + problems.join('\n - '));

@@ -85,6 +85,7 @@ var REGISTRATION_HEADERS = [
   'Consent At',
 ];
 var AUDIT_HEADERS = ['Timestamp', 'Action', 'Registration ID', 'Actor', 'Details'];
+var CONTROL_HEADERS = ['Timestamp', 'Action', 'Actor', 'Status', 'Deadline', 'Audience', 'Revision'];
 var COL = {};
 REGISTRATION_HEADERS.forEach(function (h, i) {
   COL[h] = i;
@@ -293,14 +294,18 @@ function intake_(raw, now) {
   var auth = authenticate_(raw, now);
   if (auth.refusal) return auth.refusal;
   var props = PropertiesService.getScriptProperties();
+  if (auth.payload && auth.payload.action === 'control') {
+    if (!consumeNonce_(auth.nonce)) return { ok: false, code: 'REPLAYED' };
+    return registrationControl_(props, now);
+  }
   if (auth.payload && auth.payload.action === 'counts') {
     if (!consumeNonce_(auth.nonce)) return { ok: false, code: 'REPLAYED' };
     var cache = CacheService.getScriptCache();
     var hit = cache.get('counts');
-    if (hit) return JSON.parse(hit);
+    if (hit) return Object.assign(JSON.parse(hit), { control: registrationControl_(props, now) });
     var counts = publicCounts_(props, now);
     if (counts.ok) cache.put('counts', JSON.stringify(counts), 15);
-    return counts;
+    return Object.assign(counts, { control: registrationControl_(props, now) });
   }
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return { ok: false, code: 'UNAVAILABLE' };
@@ -314,7 +319,11 @@ function intake_(raw, now) {
 }
 
 function lockedIntake_(payload, props, now) {
-  if (['staging', 'open'].indexOf(props.getProperty('REGISTRATION_MODE')) < 0 || props.getProperty('PRIVATE_IMPORT_READY') !== 'true' || now > Date.parse(INTAKE.deadline)) return { ok: false, code: 'CLOSED' };
+  now = Math.max(now, Date.now()); // Lock contention must not extend the official deadline.
+  if (['staging', 'open'].indexOf(props.getProperty('REGISTRATION_MODE')) < 0 || props.getProperty('PRIVATE_IMPORT_READY') !== 'true' || now >= Date.parse(INTAKE.deadline)) return { ok: false, code: 'CLOSED' };
+  // Fresh shared state on every write; never authorize from the cached aggregate counts.
+  var control = registrationControl_(props, now);
+  if (!control.ok || control.status !== 'OPEN' || !payload || (control.audience === 'STAGING' ? payload.policy !== 'staging-allowlist' : payload.policy !== 'batch')) return { ok: false, code: 'CLOSED' };
   var checked = validate_(payload);
   if (!checked.ok) return checked;
   var r = checked.value;
@@ -404,6 +413,26 @@ function lockedIntake_(payload, props, now) {
       'year=' + r.year + '; tier=' + r.tier + '; terms=' + INTAKE.termsVersion + '; privacy=accepted; whatsapp=' + (r.consent ? 'YES' : 'NO') + (review ? '; NEEDS_REVIEW: registration number already used by ' + conflict : ''),
     ]);
     return { ok: true, registrationId: registrationId, status: review ? 'NEEDS_REVIEW' : 'SUBMITTED' };
+}
+
+/** Script A alone appends this protected audit/state sheet. Public reads expose no administrator data. */
+function registrationControl_(props, now) {
+  var sheet = SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getSheetByName('RegistrationControl');
+  if (!headersMatch_(sheet, CONTROL_HEADERS) || sheet.getLastRow() < 2) return { ok: false, status: 'CLOSED' };
+  var row = sheet.getRange(sheet.getLastRow(), 1, 1, CONTROL_HEADERS.length).getValues()[0];
+  if (['OPEN', 'CLOSED'].indexOf(row[3]) < 0 || row[4] !== INTAKE.deadline || ['STAGING', 'PUBLIC'].indexOf(row[5]) < 0 || String(row[2]).toLowerCase() !== 'iiitkalyanifreshers@gmail.com' || !row[6] || !Number.isFinite(new Date(row[0]).getTime())) return { ok: false, status: 'CLOSED' };
+  return { ok: true, status: now >= Date.parse(INTAKE.deadline) ? 'CLOSED' : row[3], audience: row[5], deadline: INTAKE.deadline };
+}
+
+/** Editor-only acceptance check. No identity, registration row or payment is fabricated. */
+function verifyClosedRegistrationControl() {
+  if (Session.getActiveUser().getEmail().toLowerCase() !== 'iiitkalyanifreshers@gmail.com') throw new Error('Unauthorized');
+  var props = PropertiesService.getScriptProperties();
+  var control = registrationControl_(props, Date.now());
+  if (!control.ok || control.status !== 'CLOSED') throw new Error('Close registrations in the private dashboard first.');
+  var result = lockedIntake_({ policy: 'staging-allowlist' }, props, Date.now());
+  if (result.code !== 'CLOSED') throw new Error('Closed-state enforcement failed.');
+  console.log(JSON.stringify({ sharedState: control.status, submissionResult: result.code, rowsWritten: 0 }));
 }
 
 /** Same canonical confirmed ledger as Script B; callable only through an authenticated envelope. */

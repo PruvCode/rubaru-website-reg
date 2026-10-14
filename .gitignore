@@ -33,3 +33,5 @@ docs/verification/followup/design/
 
 # Local dependency cache (Windows sandbox installs)
 .pnpm-store/
+apps/web/dist-production/
+reg-worker-build/

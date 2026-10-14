@@ -1,0 +1,74 @@
+/** Install only in private Script A. No web-app deployment or secret is required. */
+var REGISTRATION_CONTROL_HEADERS = ['Timestamp', 'Action', 'Actor', 'Status', 'Deadline', 'Audience', 'Revision'];
+var REGISTRATION_DEADLINE = '2026-10-20T23:59:00+05:30';
+
+function setupRegistrationControl() {
+  var actor = checkAdmin();
+  return withLock(function () {
+    var sheet = ensureTab(spreadsheet(), 'RegistrationControl', REGISTRATION_CONTROL_HEADERS);
+    if (sheet.getLastRow() === 1) {
+      sheet.appendRow([new Date(), 'INITIALIZED', actor, 'CLOSED', REGISTRATION_DEADLINE, 'STAGING', Utilities.getUuid()]);
+    }
+    if (!sheet.getProtections(SpreadsheetApp.ProtectionType.SHEET).length) {
+      var protection = sheet.protect().setDescription('Private administrator registration-control audit');
+      protection.setWarningOnly(false);
+      var others = protection.getEditors().filter(function (u) { return u.getEmail().toLowerCase() !== CFG.admin; });
+      if (others.length) protection.removeEditors(others);
+      if (protection.canDomainEdit()) protection.setDomainEdit(false);
+    }
+    return getRegistrationControl();
+  });
+}
+
+function getRegistrationControl() {
+  checkAdmin();
+  var sheet = spreadsheet().getSheetByName('RegistrationControl');
+  if (!sheet || sheet.getLastRow() < 2 || JSON.stringify(sheet.getRange(1, 1, 1, 7).getValues()[0]) !== JSON.stringify(REGISTRATION_CONTROL_HEADERS)) {
+    throw new Error('Registration Control is not initialized or its schema changed.');
+  }
+  var row = sheet.getRange(sheet.getLastRow(), 1, 1, 7).getValues()[0];
+  if (['OPEN', 'CLOSED'].indexOf(row[3]) < 0 || row[4] !== REGISTRATION_DEADLINE || ['STAGING', 'PUBLIC'].indexOf(row[5]) < 0 || !row[6]) throw new Error('Invalid registration-control state.');
+  var expired = Date.now() >= Date.parse(REGISTRATION_DEADLINE);
+  return { status: expired ? 'CLOSED' : row[3], changedAt: new Date(row[0]).toISOString(), changedBy: row[2], deadline: REGISTRATION_DEADLINE, audience: row[5], revision: row[6], expired: expired };
+}
+
+function setRegistrationControl(status, revision) {
+  var actor = checkAdmin();
+  if (['OPEN', 'CLOSED'].indexOf(status) < 0) throw new Error('Choose OPEN or CLOSED.');
+  return withLock(function () {
+    var current = getRegistrationControl();
+    if (!revision || revision !== current.revision) throw new Error('Another administrator changed the status. Refresh and review it first.');
+    if (status === 'OPEN' && current.expired) {
+      logAction('REGISTRATION_OPEN_REFUSED', '', actor, 'Official deadline has passed.');
+      throw new Error('The 20 October 2026, 11:59 PM IST deadline has passed. A newly approved deadline must be configured before reopening.');
+    }
+    if (status === 'OPEN' && current.audience === 'PUBLIC' && props().getProperty('MAITRI_PUBLIC_LAUNCH_APPROVED') !== 'true') {
+      logAction('REGISTRATION_OPEN_REFUSED', '', actor, 'Public launch prerequisites not approved.');
+      throw new Error('Public launch is blocked until institutional email eligibility and launch prerequisites are approved and configured.');
+    }
+    spreadsheet().getSheetByName('RegistrationControl').appendRow([new Date(), status === 'OPEN' ? 'OPENED' : 'CLOSED', actor, status, REGISTRATION_DEADLINE, current.audience, Utilities.getUuid()]);
+    SpreadsheetApp.flush();
+    // This append-only protected sheet is the permanent audit and authoritative state together.
+    return getRegistrationControl();
+  });
+}
+
+function viewRegistrationControl() {
+  checkAdmin();
+  showRegistrationControlPanel('');
+}
+
+function showRegistrationControlPanel(dashboard) {
+  checkAdmin();
+  var html = HtmlService.createHtmlOutput(`<!doctype html><html><head><base target="_top"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+  body{font:15px system-ui,sans-serif;color:#17211c;padding:20px;margin:0;background:#faf8f1}h1{font-size:23px}button{font:inherit;padding:12px;margin:5px 8px 5px 0;cursor:pointer;border:1px solid #17211c;border-radius:5px;background:white}button:disabled{opacity:.5;cursor:wait}#status{font-weight:bold;font-size:25px}#message{white-space:pre-wrap;min-height:24px}pre{white-space:pre-wrap;font:inherit;border-top:1px solid #ccc;padding-top:15px}.error{color:#a32424}small{display:block;margin:10px 0;line-height:1.5}
+  </style></head><body><h1>Registration Control</h1><p>Current status: <span id="status">Loading…</span></p><small id="details"></small><small id="audience"></small><button id="open" disabled onclick="change('OPEN')">OPEN REGISTRATIONS</button><button id="close" disabled onclick="change('CLOSED')">CLOSE REGISTRATIONS</button><button onclick="load()">Refresh status</button><p id="message" role="status" aria-live="polite"></p><small>Deadline: 20 October 2026, 11:59 PM IST. Closing affects new website registrations only. Existing records and authorized offline-payment verification continue. Permanent change history: the protected RegistrationControl tab.</small><pre id="dashboard"></pre><script>
+  let state; const el=id=>document.getElementById(id); const busy=value=>{el('open').disabled=value||!!state?.expired;el('close').disabled=value;};
+  function render(value){state=value;el('status').textContent=value.status;el('details').textContent='Last changed by '+value.changedBy+' — '+new Date(value.changedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});el('audience').textContent=value.audience==='STAGING'?'Preview testing only — the named Google account allowlist remains enforced.':'Public audience — all verified eligibility and capacity rules remain enforced.';busy(false);}
+  function failed(error){el('message').className='error';el('message').textContent=error.message||'The change failed. Refresh status before retrying.';busy(false);}
+  function load(){busy(true);google.script.run.withSuccessHandler(render).withFailureHandler(failed).getRegistrationControl();}
+  function change(status){if(!state||!confirm((status==='OPEN'?'Open':'Close')+' registrations for '+state.audience.toLowerCase()+'?'))return;busy(true);el('message').className='';el('message').textContent='Saving…';google.script.run.withSuccessHandler(value=>{render(value);el('message').textContent='Registrations are now '+value.status+'. The change is recorded in the permanent audit.';}).withFailureHandler(failed).setRegistrationControl(status,state.revision);}
+  el('dashboard').textContent=${JSON.stringify(String(dashboard || '')).replace(/</g, '\\u003c')};load();
+  </script></body></html>`).setWidth(640).setHeight(680);
+  SpreadsheetApp.getUi().showModalDialog(html, 'RUBARU: MAITRI — Private Administration');
+}

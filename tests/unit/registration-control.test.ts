@@ -1,0 +1,123 @@
+// @vitest-environment node
+import { randomUUID } from 'node:crypto';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { describe, expect, it } from 'vitest';
+
+function control() {
+  const admin = 'iiitkalyanifreshers@gmail.com';
+  let caller = admin;
+  const rows: any[][] = [
+    ['Timestamp', 'Action', 'Actor', 'Status', 'Deadline', 'Audience', 'Revision'],
+    [
+      new Date('2026-10-14T00:00:00Z'),
+      'INITIALIZED',
+      admin,
+      'CLOSED',
+      '2026-10-20T23:59:00+05:30',
+      'STAGING',
+      randomUUID(),
+    ],
+  ];
+  const audit: string[] = [];
+  const properties: Record<string, string> = {};
+  let held = false;
+  class Clock extends Date {
+    static now() {
+      return Date.parse('2026-10-14T01:00:00Z');
+    }
+  }
+  const sheet = {
+    getLastRow: () => rows.length,
+    getRange: (r: number, _c: number, n: number) => ({
+      getValues: () => rows.slice(r - 1, r - 1 + n),
+    }),
+    appendRow: (row: any[]) => {
+      expect(held).toBe(true);
+      rows.push(row);
+    },
+  };
+  const context: any = vm.createContext({
+    Date: Clock,
+    Utilities: { getUuid: randomUUID },
+    CFG: { admin },
+    checkAdmin: () => {
+      if (caller !== admin) throw Error('Unauthorized');
+      return caller;
+    },
+    spreadsheet: () => ({ getSheetByName: () => sheet }),
+    props: () => ({ getProperty: (key: string) => properties[key] }),
+    withLock: (fn: () => any) => {
+      held = true;
+      try {
+        return fn();
+      } finally {
+        held = false;
+      }
+    },
+    SpreadsheetApp: { flush: () => {} },
+    logAction: (action: string) => audit.push(action),
+  });
+  vm.runInContext(
+    fs.readFileSync('integrations/apps-script-intake/RegistrationControl.gs', 'utf8'),
+    context,
+  );
+  return {
+    context,
+    rows,
+    audit,
+    properties,
+    caller: (value: string) => {
+      caller = value;
+    },
+  };
+}
+
+describe('private administrator registration controls', () => {
+  it('opens and closes with persistent actor, timestamp, revision and append-only history', () => {
+    const h = control();
+    const initial = h.context.getRegistrationControl();
+    const opened = h.context.setRegistrationControl('OPEN', initial.revision);
+    expect(opened).toMatchObject({
+      status: 'OPEN',
+      audience: 'STAGING',
+      changedBy: 'iiitkalyanifreshers@gmail.com',
+    });
+    expect(Number.isFinite(Date.parse(opened.changedAt))).toBe(true);
+    const closed = h.context.setRegistrationControl('CLOSED', opened.revision);
+    expect(closed.status).toBe('CLOSED');
+    expect(h.rows.map((r) => r[1])).toEqual(['Action', 'INITIALIZED', 'OPENED', 'CLOSED']);
+  });
+  it('refuses unauthorized callers and stale or invalid changes', () => {
+    const h = control();
+    const initial = h.context.getRegistrationControl();
+    expect(() => h.context.setRegistrationControl('OPEN', '')).toThrow(/changed/);
+    expect(() => h.context.setRegistrationControl('anything', initial.revision)).toThrow(/Choose/);
+    h.context.setRegistrationControl('CLOSED', initial.revision);
+    expect(() => h.context.setRegistrationControl('OPEN', initial.revision)).toThrow(/changed/);
+    h.caller('student@iiitkalyani.ac.in');
+    expect(() => h.context.getRegistrationControl()).toThrow(/Unauthorized/);
+    expect(() => h.context.setRegistrationControl('OPEN', initial.revision)).toThrow(
+      /Unauthorized/,
+    );
+  });
+  it('refuses reopening at or after the official deadline and audits the refusal', () => {
+    const h = control();
+    const initial = h.context.getRegistrationControl();
+    h.context.Date.now = () => Date.parse('2026-10-20T23:59:00+05:30');
+    expect(() => h.context.setRegistrationControl('OPEN', initial.revision)).toThrow(
+      /deadline has passed/,
+    );
+    expect(h.audit).toContain('REGISTRATION_OPEN_REFUSED');
+    expect(h.rows).toHaveLength(2);
+    expect(h.context.setRegistrationControl('CLOSED', initial.revision).status).toBe('CLOSED');
+  });
+  it('cannot use the open button to bypass public launch approval', () => {
+    const h = control();
+    h.rows[1][5] = 'PUBLIC';
+    const initial = h.context.getRegistrationControl();
+    expect(() => h.context.setRegistrationControl('OPEN', initial.revision)).toThrow(
+      /Public launch is blocked/,
+    );
+  });
+});

@@ -85,6 +85,11 @@ export async function signEnvelope(secret: string, payload: object, now = Date.n
 
 const RESULT_CODES = new Set(['ALREADY_REGISTERED', 'NUMBER_REGISTERED', 'IDEMPOTENCY_CONFLICT', 'NOT_ELIGIBLE', 'INVALID', 'EARLY_SOLD_OUT', 'SOLD_OUT', 'CLOSED', 'RATE_LIMITED', 'UNAVAILABLE']);
 
+function controlledMode(mode: string, control: any) {
+  if (!control || control.ok !== true || control.status !== 'OPEN' || control.deadline !== MAITRI.deadline) return 'closed';
+  return (mode === 'staging' && control.audience === 'STAGING') || (mode === 'open' && control.audience === 'PUBLIC') ? mode : 'closed';
+}
+
 async function intakeRequest(env: Env, payload: object) {
   if (!env.SCRIPT_C_URL || !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(env.SCRIPT_C_URL) || !env.SCRIPT_C_SIGNING_SECRET || env.SCRIPT_C_SIGNING_SECRET.length < 32) throw new Error('Intake not configured');
   const response = await fetch(env.SCRIPT_C_URL, {
@@ -203,7 +208,7 @@ function tierCounts(raw: any, capacity: number) {
 /** Script B → the site's availability shape. Throws on anything unexpected. */
 export function toAvailability(b: any, mode: string) {
   if (!b || typeof b !== 'object') throw new Error('not an object');
-  const open = mode !== 'closed';
+  const open = controlledMode(mode, b.control) !== 'closed';
   const years: Record<string, unknown> = {};
   for (const year of YEARS) {
     const rule = MAITRI.years[year];
@@ -233,11 +238,22 @@ async function availability(env: Env): Promise<Response> {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    if (url.hostname === 'www.rubaruiiitkalyani.live') {
+      url.hostname = 'rubaruiiitkalyani.live';
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 308);
+    }
+    const { pathname } = url;
     if (pathname === '/api/config' && request.method === 'GET') {
       const mode = registrationMode(env.REGISTRATION_MODE, Date.now());
       const ready = mode !== 'closed' && !!env.GOOGLE_CLIENT_ID && !!env.SCRIPT_C_URL && !!env.SCRIPT_C_SIGNING_SECRET && (mode !== 'staging' || !!env.STAGING_TEST_EMAILS?.trim());
-      return reply({ ok: true, mode: ready ? mode : 'closed', googleClientId: env.GOOGLE_CLIENT_ID || null });
+      let current = 'closed';
+      if (ready) {
+        try { current = controlledMode(mode, await intakeRequest(env, { action: 'control' })); }
+        catch { log('registration_control_unavailable'); }
+      }
+      return reply({ ok: true, mode: current, googleClientId: env.GOOGLE_CLIENT_ID || null });
     }
     if (pathname === '/api/registrations') {
       if (request.method !== 'POST') return refuse('INVALID', 'Use POST.');

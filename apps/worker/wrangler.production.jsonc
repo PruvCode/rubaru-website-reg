@@ -1,0 +1,28 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "rubaru-reg-production",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-14",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../web/dist-production",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": true }
+  },
+  "vars": {
+    "REGISTRATION_MODE": "closed",
+    "STAGING_TEST_EMAILS": "",
+    "GOOGLE_CLIENT_ID": "",
+    "SCRIPT_C_URL": "https://script.google.com/macros/s/AKfycby9Q2fpssSC7-ndsa23P8ROVr972romxjuLPZo68xKsAIxXFgTmwCTmz8dlDSXAnVkJ/exec"
+  }
+  // Deliberately no domain route. Cutover requires the owner's final approval.
+  // SCRIPT_C_SIGNING_SECRET is encrypted in Cloudflare, never committed.
+}

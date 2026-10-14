@@ -13,6 +13,7 @@
       "!**/dist",
       "!**/dist-test",
       "!**/dist-live",
+      "!**/dist-production",
       "!**/public",
       "!**/*.astro",
       "!**/.wrangler",

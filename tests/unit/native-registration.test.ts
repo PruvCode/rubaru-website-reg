@@ -70,6 +70,7 @@ function harness() {
     Audit: new Sheet(),
     WebsiteIntake: new Sheet(),
     WebsiteAudit: new Sheet(),
+    RegistrationControl: new Sheet(),
   };
   const cache = new Map();
   let held = false;
@@ -113,6 +114,18 @@ function harness() {
   for (const name of ['Registrations', 'WebsiteIntake'])
     sheets[name].rows.push([...context.REGISTRATION_HEADERS]);
   for (const name of ['Audit', 'WebsiteAudit']) sheets[name].rows.push([...context.AUDIT_HEADERS]);
+  sheets.RegistrationControl.rows.push(
+    [...context.CONTROL_HEADERS],
+    [
+      new Date(NOW),
+      'OPENED',
+      'iiitkalyanifreshers@gmail.com',
+      'OPEN',
+      MAITRI.deadline,
+      'STAGING',
+      randomUUID(),
+    ],
+  );
   const send = async (p: any, time = NOW) =>
     context.intake_(JSON.stringify(await signEnvelope(secret, p, time)), NOW);
   return {
@@ -132,6 +145,46 @@ beforeEach(() => {
 });
 
 describe('native intake and private import', () => {
+  it('enforces fresh shared closure even when counts are cached, preserving existing rows', async () => {
+    const h = harness();
+    await h.send(payload());
+    expect((await h.send({ action: 'counts' })).control.status).toBe('OPEN');
+    h.sheets.RegistrationControl.rows.push([
+      new Date(NOW),
+      'CLOSED',
+      'iiitkalyanifreshers@gmail.com',
+      'CLOSED',
+      MAITRI.deadline,
+      'STAGING',
+      randomUUID(),
+    ]);
+    expect((await h.send({ action: 'counts' })).control.status).toBe('CLOSED');
+    expect(await h.send(payload())).toMatchObject({ code: 'CLOSED' });
+    expect(h.sheets.WebsiteIntake.rows).toHaveLength(2);
+    h.sheets.RegistrationControl.rows[2][3] = 'OPEN';
+    expect(await h.send(payload())).toMatchObject({ code: 'ALREADY_REGISTERED' });
+  });
+  it('fails closed for missing or tampered shared state and at the deadline', async () => {
+    const h = harness();
+    h.sheets.RegistrationControl.rows = [];
+    expect(await h.send(payload())).toMatchObject({ code: 'CLOSED' });
+    const h2 = harness();
+    h2.sheets.RegistrationControl.rows[1][2] = 'stranger@example.com';
+    expect(await h2.send(payload())).toMatchObject({ code: 'CLOSED' });
+    expect(
+      h2.context.registrationControl_(
+        h2.context.PropertiesService.getScriptProperties(),
+        Date.parse(MAITRI.deadline),
+      ),
+    ).toMatchObject({ status: 'CLOSED' });
+    const h3 = harness();
+    expect(
+      h3.context.registrationControl_(
+        h3.context.PropertiesService.getScriptProperties(),
+        Date.parse(MAITRI.deadline),
+      ),
+    ).toMatchObject({ status: 'CLOSED' });
+  });
   it('has exactly the agreed rules and 22-column schema', () => {
     const h = harness();
     const { $comment: _, eligibility, ...rest } = MAITRI;
@@ -224,6 +277,7 @@ describe('native intake and private import', () => {
     h.properties.STAGING_TEST_EMAILS = '';
     expect(await h.send(payload())).toMatchObject({ code: 'NOT_ELIGIBLE' });
     h.properties.REGISTRATION_MODE = 'open';
+    h.sheets.RegistrationControl.rows[1][5] = 'PUBLIC';
     expect(await h.send({ ...payload(), policy: 'batch' })).toMatchObject({ code: 'NOT_ELIGIBLE' });
     expect(registrationMode('open', NOW)).toBe('closed');
     expect(registrationMode('staging', Date.parse(MAITRI.deadline) + 1)).toBe('closed');
@@ -490,6 +544,36 @@ describe('WhatsApp number required, group consent optional', () => {
 });
 
 describe('Worker identity and server guards', () => {
+  it('redirects only the approved www hostname to HTTPS apex, preserving path and query', async () => {
+    const result = await worker.fetch(
+      new Request('https://www.rubaruiiitkalyani.live/events/?year=second'),
+      {},
+    );
+    expect(result.status).toBe(308);
+    expect(result.headers.get('Location')).toBe(
+      'https://rubaruiiitkalyani.live/events/?year=second',
+    );
+  });
+  it('uses shared admin state for configuration and fails closed on control outages', async () => {
+    const h = harness();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url, init) => Response.json(h.context.intake_(String(init?.body), Date.now()))),
+    );
+    const config = () =>
+      worker.fetch(new Request('https://preview.test/api/config'), env).then((r) => r.json());
+    expect(await config()).toMatchObject({ mode: 'staging' });
+    h.sheets.RegistrationControl.rows[1][3] = 'CLOSED';
+    expect(await config()).toMatchObject({ mode: 'closed' });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw Error('offline');
+      }),
+    );
+    expect(await config()).toMatchObject({ mode: 'closed' });
+    vi.unstubAllGlobals();
+  });
   async function google(claims: Record<string, unknown> = {}) {
     const pair = await crypto.subtle.generateKey(
       {
