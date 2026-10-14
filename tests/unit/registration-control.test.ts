@@ -20,6 +20,7 @@ function control() {
     ],
   ];
   const audit: string[] = [];
+  const tierRows: any[][] = [];
   const properties: Record<string, string> = {};
   let held = false;
   class Clock extends Date {
@@ -45,7 +46,13 @@ function control() {
       if (caller !== admin) throw Error('Unauthorized');
       return caller;
     },
-    spreadsheet: () => ({ getSheetByName: () => sheet }),
+    spreadsheet: () => ({
+      getSheetByName: (name: string) => (name === 'TicketAvailability' ? tierSheet : sheet),
+    }),
+    ensureTab: (_book: unknown, _name: string, headers: string[]) => {
+      if (!tierRows.length) tierRows.push(headers);
+      return tierSheet;
+    },
     props: () => ({
       getProperty: (key: string) => properties[key],
       setProperty: (key: string, value: string) => {
@@ -60,9 +67,27 @@ function control() {
         held = false;
       }
     },
-    SpreadsheetApp: { flush: () => {} },
+    SpreadsheetApp: { flush: () => {}, ProtectionType: { SHEET: 'SHEET' } },
     logAction: (action: string) => audit.push(action),
   });
+  const protection: any = {
+    setDescription: () => protection,
+    setWarningOnly: () => {},
+    getEditors: () => [],
+    canDomainEdit: () => false,
+  };
+  const tierSheet = {
+    getLastRow: () => tierRows.length,
+    getRange: (r: number, _c: number, n: number) => ({
+      getValues: () => tierRows.slice(r - 1, r - 1 + n),
+    }),
+    appendRow: (r: any[]) => {
+      expect(held).toBe(true);
+      tierRows.push(r);
+    },
+    getProtections: () => [],
+    protect: () => protection,
+  };
   vm.runInContext(
     fs.readFileSync('integrations/apps-script-intake/RegistrationControl.gs', 'utf8'),
     context,
@@ -71,6 +96,7 @@ function control() {
     context,
     rows,
     audit,
+    tierRows,
     properties,
     caller: (value: string) => {
       caller = value;
@@ -79,6 +105,22 @@ function control() {
 }
 
 describe('private administrator registration controls', () => {
+  it('audits both Early Bird closures without changing global state or reopening them on global OPEN', () => {
+    const h = control();
+    h.caller('student@iiitkalyani.ac.in');
+    expect(() => h.context.closeEarlyBirdSales()).toThrow(/Unauthorized/);
+    h.caller('iiitkalyanifreshers@gmail.com');
+    const state = h.context.closeEarlyBirdSales();
+    expect(state.status).toBe('CLOSED');
+    expect(h.tierRows.slice(1).map((r) => r.slice(1, 6))).toEqual([
+      ['EARLY_BIRD_SALES_CLOSED', 'iiitkalyanifreshers@gmail.com', 'FIRST', 'CLOSED', 'OPEN'],
+      ['EARLY_BIRD_SALES_CLOSED', 'iiitkalyanifreshers@gmail.com', 'SECOND', 'CLOSED', 'OPEN'],
+    ]);
+    h.context.closeEarlyBirdSales();
+    expect(h.tierRows).toHaveLength(3);
+    h.context.setRegistrationControl('OPEN', state.revision);
+    expect(h.tierRows.every((r, i) => !i || r[4] === 'CLOSED')).toBe(true);
+  });
   it('configures the public audience closed, then uses the same audited buttons without deployment', () => {
     const h = control();
     h.caller('student@iiitkalyani.ac.in');

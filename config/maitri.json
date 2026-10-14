@@ -4,6 +4,7 @@
   "deadline": "2026-10-20T23:59:00+05:30",
   "termsVersion": "maitri-2026-v3",
   "whatsappConsentVersion": "maitri-whatsapp-v1",
+  "earlyBirdSalesClosed": true,
   "eligibility": {
     "domain": "iiitkalyani.ac.in",
     "$batchComment": "Organizer confirmed 14 October 2026: ece/cse/cscy/csai prefixes; batch 25 serials 001–212, batch 26 serials 001–202.",

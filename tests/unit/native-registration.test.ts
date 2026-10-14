@@ -71,6 +71,7 @@ function harness() {
     WebsiteIntake: new Sheet(),
     WebsiteAudit: new Sheet(),
     RegistrationControl: new Sheet(),
+    TicketAvailability: new Sheet(),
   };
   const cache = new Map();
   let held = false;
@@ -128,6 +129,18 @@ function harness() {
   );
   const send = async (p: any, time = NOW) =>
     context.intake_(JSON.stringify(await signEnvelope(secret, p, time)), NOW);
+  sheets.TicketAvailability.rows.push(
+    [...context.TICKET_SALES_HEADERS],
+    ...['FIRST', 'SECOND'].map((year) => [
+      new Date(NOW),
+      'TEST_POLICY',
+      'iiitkalyanifreshers@gmail.com',
+      year,
+      'OPEN',
+      'OPEN',
+      randomUUID(),
+    ]),
+  );
   return {
     context,
     properties,
@@ -145,6 +158,78 @@ beforeEach(() => {
 });
 
 describe('native intake and private import', () => {
+  it('normalizes whitespace in actual payment-status fields without changing ledger rows', async () => {
+    const h = harness();
+    const row = Array(22).fill('');
+    row[2] = 'FIRST';
+    row[12] = 'EARLY ';
+    row[14] = 'APPROVED ';
+    row[15] = 'VERIFIED_OFFLINE';
+    row[16] = 'PAID_CONFIRMED';
+    h.sheets.Registrations.rows.push(row);
+    const before = JSON.stringify(h.sheets.Registrations.rows);
+    const result = await h.send({ action: 'counts' });
+    expect(result.FIRST.EARLY.sold).toBe(1);
+    expect(JSON.stringify(h.sheets.Registrations.rows)).toBe(before);
+    row[14] = 'REJECTED';
+    expect(() =>
+      h.context.publicCounts_(h.context.PropertiesService.getScriptProperties(), NOW),
+    ).toThrow(/Inconsistent/);
+  });
+  it('enforces fresh audited tier closure without inventing sales and preserves accepted-request retries', async () => {
+    const h = harness();
+    const first = payload();
+    const saved = await h.send(first);
+    h.sheets.TicketAvailability.rows[1][4] = 'CLOSED';
+    h.sheets.TicketAvailability.rows[2][4] = 'CLOSED';
+    expect(
+      await h.send({
+        ...payload(),
+        email: 'cse25180@iiitkalyani.ac.in',
+        registrationNumber: '1451',
+      }),
+    ).toMatchObject({ code: 'NOT_ELIGIBLE' });
+    h.properties.STAGING_TEST_EMAILS += ',cse25180@iiitkalyani.ac.in';
+    expect(
+      await h.send({
+        ...payload(),
+        email: 'cse25180@iiitkalyani.ac.in',
+        registrationNumber: '1451',
+      }),
+    ).toMatchObject({ code: 'EARLY_SOLD_OUT' });
+    expect(await h.send(first)).toMatchObject({
+      registrationId: saved.registrationId,
+      replay: true,
+    });
+    expect(
+      await h.send({
+        ...payload(),
+        email: 'cse25180@iiitkalyani.ac.in',
+        registrationNumber: '1451',
+        tier: 'REGULAR',
+      }),
+    ).toMatchObject({ ok: true });
+    const result = await h.send({ action: 'counts' });
+    result.updatedAt = new Date().toISOString();
+    expect(result.SECOND.EARLY.sold).toBe(0);
+    expect(toAvailability(result, 'staging').years.second).toMatchObject({
+      earlySoldOut: true,
+      early: { sold: 0, remaining: 10, salesOpen: false },
+      regular: { salesOpen: true },
+    });
+    h.sheets.RegistrationControl.rows[1][3] = 'CLOSED';
+    expect(await h.send({ ...payload(), tier: 'REGULAR' })).toMatchObject({ code: 'CLOSED' });
+    expect(await h.send(payload())).toMatchObject({ code: 'CLOSED' });
+    h.sheets.RegistrationControl.rows[1][3] = 'OPEN';
+    h.sheets.TicketAvailability.rows = [];
+    expect(
+      await h.send({
+        ...payload(),
+        email: 'cse25181@iiitkalyani.ac.in',
+        registrationNumber: '1452',
+      }),
+    ).not.toMatchObject({ ok: true });
+  });
   it('enforces fresh shared closure even when counts are cached, preserving existing rows', async () => {
     const h = harness();
     await h.send(payload());
@@ -718,6 +803,24 @@ describe('Worker identity and server guards', () => {
     );
     expect(result.every((r: any) => r.ok)).toBe(true);
     expect(h.sheets.WebsiteIntake.rows).toHaveLength(2);
+    vi.unstubAllGlobals();
+  });
+  it('rejects direct stale Early Bird API submissions and returns the Regular price', async () => {
+    const h = harness();
+    h.sheets.TicketAvailability.rows[2][4] = 'CLOSED';
+    const g = await google();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url, init) =>
+        String(url).includes('googleapis.com')
+          ? Response.json({ keys: [g.jwk] })
+          : Response.json(h.context.intake_(String(init?.body), Date.now())),
+      ),
+    );
+    const response = await worker.fetch(request(g.token), env);
+    expect(response.status).toBe(409);
+    expect(await response.json()).toMatchObject({ code: 'EARLY_SOLD_OUT', regularPrice: 839 });
+    expect(h.sheets.WebsiteIntake.rows).toHaveLength(1);
     vi.unstubAllGlobals();
   });
   it('empty staging allowlist denies a verified student', async () => {

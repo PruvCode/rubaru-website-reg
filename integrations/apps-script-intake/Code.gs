@@ -30,6 +30,7 @@ var INTAKE = {
   deadline: '2026-10-20T23:59:00+05:30',
   termsVersion: 'maitri-2026-v3',
   whatsappConsentVersion: 'maitri-whatsapp-v1',
+  earlyBirdSalesClosed: true,
   eligibility: {
     domain: 'iiitkalyani.ac.in',
     confirmed: true,
@@ -382,6 +383,10 @@ function lockedIntake_(payload, props, now) {
     }
     if (conflict) return { ok: false, code: 'NUMBER_REGISTERED' };
     var tiers = INTAKE.years[r.year].tiers;
+    // Read tier policy again immediately before acceptance, independently of cached counts.
+    var sales = ticketSales_(book);
+    if (!sales) return { ok: false, code: 'UNAVAILABLE' };
+    if (!sales[r.year][r.tier]) return { ok: false, code: r.tier === 'EARLY' ? 'EARLY_SOLD_OUT' : 'SOLD_OUT' };
     if (sold[r.year].EARLY >= tiers.EARLY.capacity && sold[r.year].REGULAR >= tiers.REGULAR.capacity) return { ok: false, code: 'SOLD_OUT' };
     if (r.tier === 'EARLY' && sold[r.year].EARLY >= tiers.EARLY.capacity) return { ok: false, code: 'EARLY_SOLD_OUT' };
     if (r.tier === 'REGULAR' && sold[r.year].REGULAR >= tiers.REGULAR.capacity) return { ok: false, code: 'SOLD_OUT' };
@@ -426,11 +431,26 @@ function lockedIntake_(payload, props, now) {
 
 /** Script A alone appends this protected audit/state sheet. Public reads expose no administrator data. */
 function registrationControl_(props, now) {
-  var sheet = SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getSheetByName('RegistrationControl');
+  var book = SpreadsheetApp.openById(props.getProperty('SHEET_ID'));
+  var sheet = book.getSheetByName('RegistrationControl');
   if (!headersMatch_(sheet, CONTROL_HEADERS) || sheet.getLastRow() < 2) return { ok: false, status: 'CLOSED' };
   var row = sheet.getRange(sheet.getLastRow(), 1, 1, CONTROL_HEADERS.length).getValues()[0];
   if (['OPEN', 'CLOSED'].indexOf(row[3]) < 0 || row[4] !== INTAKE.deadline || ['STAGING', 'PUBLIC'].indexOf(row[5]) < 0 || String(row[2]).toLowerCase() !== 'iiitkalyanifreshers@gmail.com' || !row[6] || !Number.isFinite(new Date(row[0]).getTime())) return { ok: false, status: 'CLOSED' };
-  return { ok: true, status: now >= Date.parse(INTAKE.deadline) ? 'CLOSED' : row[3], audience: row[5], deadline: INTAKE.deadline };
+  return { ok: true, status: now >= Date.parse(INTAKE.deadline) ? 'CLOSED' : row[3], audience: row[5], deadline: INTAKE.deadline, sales: ticketSales_(book) };
+}
+
+var TICKET_SALES_HEADERS = ['Timestamp', 'Action', 'Actor', 'Year', 'Early Bird Sales', 'Regular Sales', 'Revision'];
+function ticketSales_(book) {
+  var sheet = book.getSheetByName('TicketAvailability');
+  if (!headersMatch_(sheet, TICKET_SALES_HEADERS) || sheet.getLastRow() < 3) return null;
+  var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 7).getValues();
+  var sales = {};
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    if (!['FIRST', 'SECOND'].includes(r[3]) || !['OPEN', 'CLOSED'].includes(r[4]) || !['OPEN', 'CLOSED'].includes(r[5]) || String(r[2]).toLowerCase() !== 'iiitkalyanifreshers@gmail.com' || !r[6] || !Number.isFinite(new Date(r[0]).getTime())) return null;
+    sales[r[3]] = { EARLY: r[4] === 'OPEN', REGULAR: r[5] === 'OPEN' };
+  }
+  return sales.FIRST && sales.SECOND ? sales : null;
 }
 
 /** Editor-only acceptance check. No identity, registration row or payment is fabricated. */
@@ -455,9 +475,12 @@ function publicCounts_(props, now) {
   });
   var rows = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, REGISTRATION_HEADERS.length).getValues() : [];
   rows.forEach(function (r) {
-    if (r[16] !== 'PAID_CONFIRMED') return;
-    if (!Object.prototype.hasOwnProperty.call(INTAKE.years, r[2]) || ['EARLY', 'REGULAR'].indexOf(r[12]) < 0 || r[14] !== 'APPROVED' || r[15] !== 'VERIFIED_OFFLINE') throw new Error('Inconsistent confirmed ledger');
-    result[r[2]][r[12]].sold++;
+    var state = String(r[16]).trim().toUpperCase();
+    if (state !== 'PAID_CONFIRMED') return;
+    var year = String(r[2]).trim().toUpperCase();
+    var tier = String(r[12]).trim().toUpperCase();
+    if (!Object.prototype.hasOwnProperty.call(INTAKE.years, year) || ['EARLY', 'REGULAR'].indexOf(tier) < 0 || String(r[14]).trim().toUpperCase() !== 'APPROVED' || String(r[15]).trim().toUpperCase() !== 'VERIFIED_OFFLINE') throw new Error('Inconsistent confirmed ledger');
+    result[year][tier].sold++;
     result.totalSold++;
   });
   return result;

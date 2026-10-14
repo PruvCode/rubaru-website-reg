@@ -1173,6 +1173,24 @@ html[data-motion="off"] .payment-pixels {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 24px;
 }
+.maitri-sales-announcement h2 {
+  margin: 0 0 10px;
+}
+.maitri-sales-announcement p {
+  margin: 8px 0 0;
+}
+.maitri-tier-closed {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.maitri-counter[data-sold-out] {
+  color: var(--ink-muted);
+  background: var(--glass-strong);
+}
+.maitri-counter:not([data-sold-out]) {
+  border-color: var(--primary);
+}
 .maitri-card {
   display: grid;
   align-content: start;

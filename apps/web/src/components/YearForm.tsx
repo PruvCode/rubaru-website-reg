@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import maitri from '../../../../config/maitri.json';
 import type { Counts } from '../lib/counters';
 import {
   type Answers,
@@ -204,13 +205,13 @@ export default function YearForm({
   const summary = useRef<HTMLDivElement>(null);
   const [min, max] = option.numbers;
   const testSignIn = __RUBARU_FIXTURES__ && googleClientId === 'test-client';
-  const earlyGone = !!live?.earlySoldOut;
+  const earlyGone = (maitri.earlyBirdSalesClosed && !__RUBARU_FIXTURES__) || !!live?.earlySoldOut;
   const set = <K extends keyof Answers>(key: K, value: Answers[K]) =>
     setValues((v) => ({ ...v, [key]: value }));
 
   useEffect(() => setValues((v) => ({ ...v, ticket })), [ticket]);
   useEffect(() => {
-    if (earlyGone && values.ticket === 'early') set('ticket', '');
+    if (earlyGone && values.ticket === 'early') set('ticket', 'regular');
   }, [earlyGone]);
   useEffect(() => heading.current?.focus(), [option.year, done]);
 

@@ -1,6 +1,30 @@
 /** Install only in private Script A. No web-app deployment or secret is required. */
 var REGISTRATION_CONTROL_HEADERS = ['Timestamp', 'Action', 'Actor', 'Status', 'Deadline', 'Audience', 'Revision'];
 var REGISTRATION_DEADLINE = '2026-10-20T23:59:00+05:30';
+var TICKET_SALES_HEADERS = ['Timestamp', 'Action', 'Actor', 'Year', 'Early Bird Sales', 'Regular Sales', 'Revision'];
+
+/** Organizer-approved tier closure; never changes students, payments or global OPEN/CLOSE. */
+function closeEarlyBirdSales() {
+  var actor = checkAdmin();
+  return withLock(function () {
+    var sheet = ensureTab(spreadsheet(), 'TicketAvailability', TICKET_SALES_HEADERS);
+    if (JSON.stringify(sheet.getRange(1, 1, 1, 7).getValues()[0]) !== JSON.stringify(TICKET_SALES_HEADERS)) throw new Error('Invalid tier-control schema.');
+    var rows = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, 7).getValues() : [];
+    ['FIRST', 'SECOND'].forEach(function (year) {
+      var previous = rows.filter(function (r) { return r[3] === year; }).pop();
+      if (!previous || previous[4] !== 'CLOSED') sheet.appendRow([new Date(), 'EARLY_BIRD_SALES_CLOSED', actor, year, 'CLOSED', previous ? previous[5] : 'OPEN', Utilities.getUuid()]);
+    });
+    if (!sheet.getProtections(SpreadsheetApp.ProtectionType.SHEET).length) {
+      var protection = sheet.protect().setDescription('Private append-only ticket-sales audit');
+      protection.setWarningOnly(false);
+      var others = protection.getEditors().filter(function (u) { return u.getEmail().toLowerCase() !== CFG.admin; });
+      if (others.length) protection.removeEditors(others);
+      if (protection.canDomainEdit()) protection.setDomainEdit(false);
+    }
+    SpreadsheetApp.flush();
+    return getRegistrationControl();
+  });
+}
 
 function setupRegistrationControl() {
   var actor = checkAdmin();
@@ -33,6 +57,16 @@ function configurePublicRegistrationControl() {
   });
 }
 
+function ticketSalesSummary_() {
+  var sheet = spreadsheet().getSheetByName('TicketAvailability');
+  if (!sheet || sheet.getLastRow() < 3 || JSON.stringify(sheet.getRange(1, 1, 1, 7).getValues()[0]) !== JSON.stringify(TICKET_SALES_HEADERS)) return '';
+  var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 7).getValues();
+  return ['FIRST', 'SECOND'].map(function (year) {
+    var row = rows.filter(function (r) { return r[3] === year; }).pop();
+    return year + ' YEAR: Early Bird sales ' + (row ? row[4] : 'UNKNOWN') + ' · Regular sales ' + (row ? row[5] : 'UNKNOWN');
+  }).join('\n');
+}
+
 function getRegistrationControl() {
   checkAdmin();
   var sheet = spreadsheet().getSheetByName('RegistrationControl');
@@ -42,7 +76,7 @@ function getRegistrationControl() {
   var row = sheet.getRange(sheet.getLastRow(), 1, 1, 7).getValues()[0];
   if (['OPEN', 'CLOSED'].indexOf(row[3]) < 0 || row[4] !== REGISTRATION_DEADLINE || ['STAGING', 'PUBLIC'].indexOf(row[5]) < 0 || !row[6]) throw new Error('Invalid registration-control state.');
   var expired = Date.now() >= Date.parse(REGISTRATION_DEADLINE);
-  return { status: expired ? 'CLOSED' : row[3], changedAt: new Date(row[0]).toISOString(), changedBy: row[2], deadline: REGISTRATION_DEADLINE, audience: row[5], revision: row[6], expired: expired };
+  return { status: expired ? 'CLOSED' : row[3], changedAt: new Date(row[0]).toISOString(), changedBy: row[2], deadline: REGISTRATION_DEADLINE, audience: row[5], revision: row[6], expired: expired, ticketSales: ticketSalesSummary_() };
 }
 
 function setRegistrationControl(status, revision) {
@@ -75,9 +109,9 @@ function showRegistrationControlPanel(dashboard) {
   checkAdmin();
   var html = HtmlService.createHtmlOutput(`<!doctype html><html><head><base target="_top"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
   body{font:15px system-ui,sans-serif;color:#17211c;padding:20px;margin:0;background:#faf8f1}h1{font-size:23px}button{font:inherit;padding:12px;margin:5px 8px 5px 0;cursor:pointer;border:1px solid #17211c;border-radius:5px;background:white}button:disabled{opacity:.5;cursor:wait}#status{font-weight:bold;font-size:25px}#message{white-space:pre-wrap;min-height:24px}pre{white-space:pre-wrap;font:inherit;border-top:1px solid #ccc;padding-top:15px}.error{color:#a32424}small{display:block;margin:10px 0;line-height:1.5}
-  </style></head><body><h1>Registration Control</h1><p>Current status: <span id="status">Loading…</span></p><small id="details"></small><small id="audience"></small><button id="open" disabled onclick="change('OPEN')">OPEN REGISTRATIONS</button><button id="close" disabled onclick="change('CLOSED')">CLOSE REGISTRATIONS</button><button onclick="load()">Refresh status</button><div id="confirmation" hidden><p id="question"></p><button id="confirm" onclick="saveChange()">Confirm change</button><button onclick="cancelChange()">Cancel</button></div><p id="message" role="status" aria-live="polite"></p><small>Deadline: 20 October 2026, 11:59 PM IST. Closing affects new website registrations only. Existing records and authorized offline-payment verification continue. Permanent change history: the protected RegistrationControl tab.</small><pre id="dashboard"></pre><script>
+  </style></head><body><h1>Registration Control</h1><p>Current status: <span id="status">Loading…</span></p><small id="details"></small><small id="audience"></small><small id="tiers"></small><button id="open" disabled onclick="change('OPEN')">OPEN REGISTRATIONS</button><button id="close" disabled onclick="change('CLOSED')">CLOSE REGISTRATIONS</button><button onclick="load()">Refresh status</button><div id="confirmation" hidden><p id="question"></p><button id="confirm" onclick="saveChange()">Confirm change</button><button onclick="cancelChange()">Cancel</button></div><p id="message" role="status" aria-live="polite"></p><small>Deadline: 20 October 2026, 11:59 PM IST. Closing affects new website registrations only. Existing records and authorized offline-payment verification continue. Permanent change history: the protected RegistrationControl tab.</small><pre id="dashboard"></pre><script>
   let state,pending; const el=id=>document.getElementById(id); const busy=value=>{el('open').disabled=value||!!state?.expired;el('close').disabled=value;};
-  function render(value){state=value;el('status').textContent=value.status;el('details').textContent='Last changed by '+value.changedBy+' — '+new Date(value.changedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});el('audience').textContent=value.audience==='STAGING'?'Preview testing only — the named Google account allowlist remains enforced.':'Public audience — all verified eligibility and capacity rules remain enforced.';busy(false);}
+  function render(value){state=value;el('status').textContent=value.status;el('details').textContent='Last changed by '+value.changedBy+' — '+new Date(value.changedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});el('audience').textContent=value.audience==='STAGING'?'Preview testing only — the named Google account allowlist remains enforced.':'Public audience — all verified eligibility and capacity rules remain enforced.';el('tiers').textContent=value.ticketSales||'Ticket-sales policy not configured.';busy(false);}
   function failed(error){el('message').className='error';el('message').textContent=error.message||'The change failed. Refresh status before retrying.';busy(false);}
   function cancelChange(){pending=undefined;el('confirmation').hidden=true;busy(false);}
   function load(){cancelChange();busy(true);google.script.run.withSuccessHandler(render).withFailureHandler(failed).getRegistrationControl();}

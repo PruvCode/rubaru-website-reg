@@ -209,13 +209,16 @@ function tierCounts(raw: any, capacity: number) {
 export function toAvailability(b: any, mode: string) {
   if (!b || typeof b !== 'object') throw new Error('not an object');
   const open = controlledMode(mode, b.control) !== 'closed';
+  const sales = b.control?.sales;
+  if (!sales || YEARS.some((y) => typeof sales[y]?.EARLY !== 'boolean' || typeof sales[y]?.REGULAR !== 'boolean')) throw new Error('Invalid tier policy');
   const years: Record<string, unknown> = {};
   for (const year of YEARS) {
     const rule = MAITRI.years[year];
-    const early = { price: rule.tiers.EARLY.price, capacity: rule.tiers.EARLY.capacity, ...tierCounts(b[year]?.EARLY, rule.tiers.EARLY.capacity) };
-    const regular = { price: rule.tiers.REGULAR.price, capacity: rule.tiers.REGULAR.capacity, ...tierCounts(b[year]?.REGULAR, rule.tiers.REGULAR.capacity) };
-    const soldOut = early.remaining === 0 && regular.remaining === 0;
-    years[year.toLowerCase()] = { label: rule.label, early, regular, earlySoldOut: early.remaining === 0, soldOut, open: open && !soldOut };
+    const early = { price: rule.tiers.EARLY.price, capacity: rule.tiers.EARLY.capacity, ...tierCounts(b[year]?.EARLY, rule.tiers.EARLY.capacity), salesOpen: sales[year].EARLY };
+    const regular = { price: rule.tiers.REGULAR.price, capacity: rule.tiers.REGULAR.capacity, ...tierCounts(b[year]?.REGULAR, rule.tiers.REGULAR.capacity), salesOpen: sales[year].REGULAR };
+    const earlySoldOut = !early.salesOpen || early.remaining === 0;
+    const soldOut = earlySoldOut && (!regular.salesOpen || regular.remaining === 0);
+    years[year.toLowerCase()] = { label: rule.label, early, regular, earlySoldOut, soldOut, open: open && !soldOut };
   }
   if (typeof b.updatedAt !== 'string' || !Number.isFinite(Date.parse(b.updatedAt)) || Math.abs(Date.now() - Date.parse(b.updatedAt)) > 60000) throw new Error('stale counts');
   const updatedAt = new Date(b.updatedAt).toISOString();

@@ -11,6 +11,7 @@ let sold: Record<Year, Sold> = {
 };
 let up: boolean;
 let paused = false;
+let earlyClosed = false;
 let preflights: number;
 let posts: { contentType: string; body: any }[];
 let registered: Map<string, any>;
@@ -37,7 +38,7 @@ function counts() {
       label: labels[y],
       early,
       regular,
-      earlySoldOut: early.remaining === 0,
+      earlySoldOut: earlyClosed || early.remaining === 0,
       soldOut,
       open: !soldOut && !paused,
     };
@@ -85,6 +86,13 @@ function register(body: any) {
       message: 'Early Bird sold out',
       regularPrice: prices[year].regular,
     };
+  if (a.ticket === 'early' && earlyClosed)
+    return {
+      ok: false,
+      code: 'early_sold_out',
+      regularPrice: prices[year].regular,
+      message: 'Early Bird sales have ended.',
+    };
   const id =
     'MAITRI-' +
     (year === 'first' ? 'FY' : 'SY') +
@@ -106,6 +114,7 @@ test.beforeEach(async ({ page }) => {
   sold = { first: { early: 0, regular: 0 }, second: { early: 0, regular: 0 } };
   up = true;
   paused = false;
+  earlyClosed = false;
   preflights = 0;
   posts = [];
   registered = new Map();
@@ -139,7 +148,9 @@ test('production form refreshes administrator state and counters without reloadi
   paused = false;
   sold.first.early = 4;
   await page.clock.runFor(21000);
-  await expect(card(page, 'first').getByRole('button', { name: 'Register now' })).toBeEnabled();
+  await expect(
+    card(page, 'first').getByRole('button', { name: /Register (?:now|for ₹\d+)/ }),
+  ).toBeEnabled();
   await expect(card(page, 'first').locator('.maitri-counter').nth(0)).toContainText('4 / 25 SOLD');
   paused = true;
   await page.clock.runFor(21000);
@@ -166,6 +177,76 @@ test('event details refresh and restore registration after an administrator chan
 });
 const form = (page: Page, year: Year) =>
   page.locator('.maitri-form').filter({ has: page.locator(`#maitri-${year}-title`) });
+for (const width of [390, 1440])
+  test(`production Early Bird closure and Regular defaults at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(
+      new URL(PAGE, process.env.RUBARU_PRODUCTION_TEST_URL || 'http://127.0.0.1:4321').href,
+    );
+    await expect(
+      page.getByRole('heading', { name: 'EARLY BIRD? YOU MISSED IT. 👀' }),
+    ).toBeVisible();
+    await expect(
+      page.getByText('REGULAR REGISTRATIONS ARE NOW OPEN.', { exact: true }),
+    ).toBeVisible();
+    for (const y of ['first', 'second'] as const) {
+      const c = card(page, y);
+      await expect(c.locator('.maitri-tier-closed')).toHaveText('SOLD OUT');
+      await expect(c.locator('.maitri-counter').nth(0)).toContainText(`0 / ${caps[y].early} SOLD`);
+      await c.getByRole('button', { name: `Register for ₹${prices[y].regular}` }).click();
+      const f = form(page, y);
+      await expect(f.getByRole('radio', { name: /Early Bird/ })).toBeDisabled();
+      await expect(
+        f.getByRole('radio', { name: new RegExp('Regular · ₹' + prices[y].regular) }),
+      ).toBeChecked();
+      await expect(f.getByLabel(/WhatsApp number/)).toBeVisible();
+      await expect(f.locator('input[type="checkbox"]').first()).not.toBeChecked();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    expect(
+      (
+        await new AxeBuilder({ page })
+          .include('.maitri-reg')
+          .exclude('iframe[src^="https://accounts.google.com/"]')
+          .analyze()
+      ).violations,
+    ).toEqual([]);
+  });
+test('production Early Bird stays sold out during unavailable counts without fabricated quantities', async ({
+  page,
+}) => {
+  up = false;
+  await page.goto(
+    new URL(PAGE, process.env.RUBARU_PRODUCTION_TEST_URL || 'http://127.0.0.1:4321').href,
+  );
+  await expect(page.locator('.maitri-updated')).toContainText('temporarily unavailable');
+  await expect(page.locator('.maitri-tier-closed')).toHaveCount(2);
+  await expect(page.locator('.maitri-counter-sold').first()).toContainText(
+    'Confirmed count temporarily unavailable',
+  );
+  await expect(card(page, 'first').getByRole('button')).toBeDisabled();
+  await expect(page.getByText('REGULAR REGISTRATIONS ARE NOW OPEN.', { exact: true })).toHaveCount(
+    0,
+  );
+});
+test('an old Early Bird form switches to Regular after backend closure without losing answers', async ({
+  page,
+}) => {
+  await page.goto(PAGE);
+  await card(page, 'first')
+    .getByRole('button', { name: /Register now/ })
+    .click();
+  await signIn(page, 'first');
+  await fill(page, 'first', '1700');
+  earlyClosed = true;
+  await form(page, 'first').getByRole('button', { name: 'Submit registration' }).click();
+  await page.getByRole('button', { name: /Continue with Regular/ }).click();
+  await expect(form(page, 'first').getByLabel('Registration number *')).toHaveValue('1700');
+  await expect(form(page, 'first').getByRole('radio', { name: /Regular · ₹639/ })).toBeChecked();
+  await expect(form(page, 'first').getByRole('radio', { name: /Early Bird/ })).toBeDisabled();
+});
 async function signIn(page: Page, year: Year, email = 'fresher@iiitkalyani.ac.in') {
   await page.evaluate((e) => {
     (window as any).__MAITRI_TEST_EMAIL = e;
@@ -233,7 +314,9 @@ test('a student registers on the page itself: sign in, fill, submit, see the reg
   const requests: string[] = [];
   page.on('request', (r) => requests.push(r.method() + ' ' + r.url()));
   await page.goto(PAGE);
-  await card(page, 'first').getByRole('button', { name: 'Register now' }).click();
+  await card(page, 'first')
+    .getByRole('button', { name: /Register (?:now|for ₹\d+)/ })
+    .click();
   const f = form(page, 'first');
   await expect(f.getByRole('heading', { name: 'FIRST YEAR REGISTRATION FORM' })).toBeFocused();
   await expect(page).toHaveURL(new RegExp(PAGE + '$'));
@@ -252,8 +335,10 @@ test('a student registers on the page itself: sign in, fill, submit, see the reg
   await fill(page, 'first', '1500');
   await f.getByRole('button', { name: 'Submit registration' }).click();
   await expect(summary).toContainText('(1613–1852)');
-  await f.getByLabel('Registration number *').fill('1650');
+  await f.getByLabel('Registration number *').press('ControlOrMeta+A');
+  await f.getByLabel('Registration number *').pressSequentially('1650');
   await f.getByLabel(/I agree to be added to the MAITRI WhatsApp group/).check();
+  await expect(f.getByLabel('Registration number *')).toHaveValue('1650');
   await f.getByRole('button', { name: 'Submit registration' }).click();
   await expect(f.getByRole('heading', { name: 'MAITRI-FY-0001' })).toBeVisible();
   await expect(f).toContainText(CONFIRMATION);
@@ -280,9 +365,12 @@ test('a student registers on the page itself: sign in, fill, submit, see the reg
   expect(posts[0].body.requestId).toMatch(/^[A-Za-z0-9-]{8,64}$/);
   expect(preflights).toBe(0);
   await expect(page).toHaveURL(new RegExp(PAGE + '$'));
-  expect(requests.filter((r) => !/ http:\/\/127\.0\.0\.1:(4322|4331|4332)\//.test(r))).toEqual([]);
+  const pageOrigin = new URL(page.url()).origin;
+  expect(requests.filter((r) => new URL(r.slice(r.indexOf(' ') + 1)).origin !== pageOrigin)).toEqual([]);
   await page.reload();
-  await card(page, 'first').getByRole('button', { name: 'Register now' }).click();
+  await card(page, 'first')
+    .getByRole('button', { name: /Register (?:now|for ₹\d+)/ })
+    .click();
   await signIn(page, 'first');
   await fill(page, 'first', '1651');
   await form(page, 'first').getByRole('button', { name: 'Submit registration' }).click();
@@ -300,7 +388,9 @@ test('the WhatsApp number is required in both year forms; group consent stays op
     ['second', '1450'],
   ] as const) {
     await page.goto(PAGE);
-    await card(page, year).getByRole('button', { name: 'Register now' }).click();
+    await card(page, year)
+      .getByRole('button', { name: /Register (?:now|for ₹\d+)/ })
+      .click();
     const f = form(page, year);
     await signIn(
       page,
@@ -327,7 +417,9 @@ test('the WhatsApp number is required in both year forms; group consent stays op
 
 test('only a college Google account can register', async ({ page }) => {
   await page.goto(PAGE);
-  await card(page, 'second').getByRole('button', { name: 'Register now' }).click();
+  await card(page, 'second')
+    .getByRole('button', { name: /Register (?:now|for ₹\d+)/ })
+    .click();
   await signIn(page, 'second', 'someone@gmail.com');
   await expect(form(page, 'second')).toContainText(
     'Sign in with your @iiitkalyani.ac.in Google account, not someone@gmail.com.',
@@ -348,8 +440,8 @@ for (const [year, label, cap, regular] of [
     await page.goto(PAGE);
     const c = card(page, year);
     await expect(c.locator('.rb-pill')).toHaveText('Early Bird sold out');
-    await expect(c.locator('.maitri-counter').nth(0)).toContainText('Sold out');
-    await c.getByRole('button', { name: 'Register now' }).click();
+    await expect(c.locator('.maitri-counter').nth(0)).toContainText('SOLD OUT');
+    await c.getByRole('button', { name: /Register (?:now|for ₹\d+)/ }).click();
     const dialog = page.getByRole('dialog', { name: `${label} EARLY BIRD — SOLD OUT!` });
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText(
@@ -358,9 +450,9 @@ for (const [year, label, cap, regular] of [
     expect((await new AxeBuilder({ page }).include('dialog').analyze()).violations).toEqual([]);
     await dialog.getByRole('button', { name: 'Go back' }).click();
     await expect(dialog).toBeHidden();
-    await expect(c.getByRole('button', { name: 'Register now' })).toBeFocused();
+    await expect(c.getByRole('button', { name: /Register (?:now|for ₹\d+)/ })).toBeFocused();
     await expect(page.locator('.maitri-form')).toHaveCount(0);
-    await c.getByRole('button', { name: 'Register now' }).click();
+    await c.getByRole('button', { name: /Register (?:now|for ₹\d+)/ }).click();
     await dialog.getByRole('button', { name: 'Continue with Regular Pass' }).click();
     await expect(dialog).toBeHidden();
     const f = form(page, year);
@@ -373,7 +465,9 @@ test('an Early Bird sell-out between page load and submit asks before switching 
   page,
 }) => {
   await page.goto(PAGE);
-  await card(page, 'second').getByRole('button', { name: 'Register now' }).click();
+  await card(page, 'second')
+    .getByRole('button', { name: /Register (?:now|for ₹\d+)/ })
+    .click();
   await signIn(page, 'second');
   await fill(page, 'second', '1450');
   sold.second.early = 10;
@@ -396,7 +490,9 @@ test('a full year or paused registration disables only the right years', async (
   await expect(
     card(page, 'second').getByRole('button', { name: 'Registrations sold out' }),
   ).toBeDisabled();
-  await expect(card(page, 'first').getByRole('button', { name: 'Register now' })).toBeEnabled();
+  await expect(
+    card(page, 'first').getByRole('button', { name: /Register (?:now|for ₹\d+)/ }),
+  ).toBeEnabled();
   paused = true;
   await page.reload();
   await expect(
@@ -425,7 +521,9 @@ test('one minute before the deadline registration is still open', async ({ page 
   await page.clock.install({ time: new Date('2026-10-20T23:58:00+05:30') });
   await page.goto(PAGE);
   await expect(page.getByRole('heading', { name: 'REGISTRATIONS CLOSED' })).toHaveCount(0);
-  await expect(card(page, 'first').getByRole('button', { name: 'Register now' })).toBeEnabled();
+  await expect(
+    card(page, 'first').getByRole('button', { name: /Register (?:now|for ₹\d+)/ }),
+  ).toBeEnabled();
 });
 
 test('when the backend is unreachable the page says so and keeps the answers', async ({ page }) => {
@@ -434,8 +532,12 @@ test('when the backend is unreachable the page says so and keeps the answers', a
   await expect(page.locator('.maitri-updated')).toContainText(
     'Live availability is temporarily unavailable',
   );
-  await expect(card(page, 'first').locator('.maitri-counter').nth(0)).toContainText('– / 25 SOLD');
-  await card(page, 'first').getByRole('button', { name: 'Register now' }).click();
+  await expect(card(page, 'first').locator('.maitri-counter').nth(0)).toContainText(
+    'Confirmed count temporarily unavailable',
+  );
+  await card(page, 'first')
+    .getByRole('button', { name: /Register (?:now|for ₹\d+)/ })
+    .click();
   await signIn(page, 'first');
   await fill(page, 'first', '1700');
   await form(page, 'first').getByRole('button', { name: 'Submit registration' }).click();
@@ -465,7 +567,9 @@ for (const width of [375, 430, 768, 1024, 1440])
     await page.setViewportSize({ width, height: 900 });
     await page.goto(PAGE);
     await expect(page.locator('.maitri-updated')).toContainText('updated');
-    await card(page, 'first').getByRole('button', { name: 'Register now' }).click();
+    await card(page, 'first')
+      .getByRole('button', { name: /Register (?:now|for ₹\d+)/ })
+      .click();
     await signIn(page, 'first');
     await form(page, 'first').getByRole('button', { name: 'Submit registration' }).click();
     await expect(form(page, 'first').getByRole('alert')).toBeVisible();

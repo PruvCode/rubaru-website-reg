@@ -340,7 +340,6 @@ const num = () => String(++section).padStart(2, '0');
 )}
 {(selling || e.registration.type === 'website') && <script>
   // The organisers' live inventory wins over the build: a full or paused registration closes the page.
-  import { StatusPill } from '@rubaru/ui';
   import { fetchCounts } from '../lib/counters';
   const holder = document.querySelector<HTMLElement>('[data-counter-url]');
   if (holder) {
@@ -361,8 +360,10 @@ const num = () => String(++section).padStart(2, '0');
           : years.every((y) => y.soldOut)
             ? 'Sold out'
             : 'Registration closed';
-      for (const pill of document.querySelectorAll('[data-registration-pill]'))
-        pill.innerHTML = StatusPill({ status: open ? 'open' : 'soon', label });
+      for (const pill of document.querySelectorAll('[data-registration-pill] .rb-pill')) {
+        pill.className = 'rb-pill rb-pill--' + (open ? 'open' : 'soon');
+        pill.textContent = label;
+      }
       for (const cta of document.querySelectorAll<HTMLElement>('[data-register-cta]'))
         cta.hidden = !open;
       for (const note of document.querySelectorAll('.rb-evp-cta .rb-deadline'))
