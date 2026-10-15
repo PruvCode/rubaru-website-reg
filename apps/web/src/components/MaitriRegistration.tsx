@@ -47,7 +47,7 @@ function Counter({
           <span class="body-sm">Confirmed count temporarily unavailable</span>
         ) : (
           <>
-            <strong>{sold}</strong> / {capacity} SOLD
+            <strong>{sold}</strong> {salesClosed ? 'confirmed passes' : `/ ${capacity} SOLD`}
           </>
         )}
       </p>
@@ -60,7 +60,7 @@ function Counter({
       </div>
       <p class="body-sm maitri-counter-left">
         {salesClosed
-          ? 'Early Bird sales have ended · capacity ' + capacity
+          ? 'Early Bird sales have ended. No more Early Bird passes are available.'
           : left === null
             ? 'Capacity: ' + capacity + ' passes'
             : left === 0

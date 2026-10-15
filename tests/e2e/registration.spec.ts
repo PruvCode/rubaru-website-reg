@@ -179,6 +179,8 @@ const form = (page: Page, year: Year) =>
   page.locator('.maitri-form').filter({ has: page.locator(`#maitri-${year}-title`) });
 for (const width of [390, 1440])
   test(`production Early Bird closure and Regular defaults at ${width}px`, async ({ page }) => {
+    sold.first.early = 24;
+    sold.second.early = 10;
     await page.setViewportSize({ width, height: 900 });
     await page.goto(
       new URL(PAGE, process.env.RUBARU_PRODUCTION_TEST_URL || 'http://127.0.0.1:4321').href,
@@ -192,7 +194,10 @@ for (const width of [390, 1440])
     for (const y of ['first', 'second'] as const) {
       const c = card(page, y);
       await expect(c.locator('.maitri-tier-closed')).toHaveText('SOLD OUT');
-      await expect(c.locator('.maitri-counter').nth(0)).toContainText(`0 / ${caps[y].early} SOLD`);
+      const early = c.locator('.maitri-counter').nth(0);
+      await expect(early).toContainText(`${sold[y].early} confirmed passes`);
+      await expect(early).not.toContainText(`/ ${caps[y].early} SOLD`);
+      await expect(early).toContainText('No more Early Bird passes are available.');
       await c.getByRole('button', { name: `Register for ₹${prices[y].regular}` }).click();
       const f = form(page, y);
       await expect(f.getByRole('radio', { name: /Early Bird/ })).toBeDisabled();
