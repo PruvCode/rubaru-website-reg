@@ -171,10 +171,31 @@ describe('native intake and private import', () => {
     const result = await h.send({ action: 'counts' });
     expect(result.FIRST.EARLY.sold).toBe(1);
     expect(JSON.stringify(h.sheets.Registrations.rows)).toBe(before);
-    row[14] = 'REJECTED';
+    row[15] = 'UNVERIFIED';
     expect(() =>
       h.context.publicCounts_(h.context.PropertiesService.getScriptProperties(), NOW),
     ).toThrow(/Inconsistent/);
+  });
+  it('keeps confirmed payment reservations counted through eligibility review without approving or changing records', async () => {
+    const h = harness();
+    for (const eligibility of ['', 'PENDING_REVIEW', 'APPROVED', 'REJECTED']) {
+      const row = Array(22).fill('');
+      row[2] = 'FIRST';
+      row[12] = 'REGULAR';
+      row[14] = eligibility;
+      row[15] = 'VERIFIED_OFFLINE';
+      row[16] = 'PAID_CONFIRMED';
+      h.sheets.Registrations.rows.push(row);
+    }
+    const before = JSON.stringify(h.sheets.Registrations.rows);
+    const counts = await h.send({ action: 'counts' });
+    expect(counts).toMatchObject({ ok: true, totalSold: 4, FIRST: { REGULAR: { sold: 4 } } });
+    expect(JSON.stringify(h.sheets.Registrations.rows)).toBe(before);
+    h.sheets.Registrations.rows[4][16] = 'REJECTED';
+    expect(
+      h.context.publicCounts_(h.context.PropertiesService.getScriptProperties(), NOW).FIRST.REGULAR
+        .sold,
+    ).toBe(3);
   });
   it('enforces fresh audited tier closure without inventing sales and preserves accepted-request retries', async () => {
     const h = harness();

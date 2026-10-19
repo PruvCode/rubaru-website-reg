@@ -479,7 +479,8 @@ function publicCounts_(props, now) {
     if (state !== 'PAID_CONFIRMED') return;
     var year = String(r[2]).trim().toUpperCase();
     var tier = String(r[12]).trim().toUpperCase();
-    if (!Object.prototype.hasOwnProperty.call(INTAKE.years, year) || ['EARLY', 'REGULAR'].indexOf(tier) < 0 || String(r[14]).trim().toUpperCase() !== 'APPROVED' || String(r[15]).trim().toUpperCase() !== 'VERIFIED_OFFLINE') throw new Error('Inconsistent confirmed ledger');
+    // A confirmed payment reserves capacity even while eligibility is being reviewed; counting never approves eligibility.
+    if (!Object.prototype.hasOwnProperty.call(INTAKE.years, year) || ['EARLY', 'REGULAR'].indexOf(tier) < 0 || String(r[15]).trim().toUpperCase() !== 'VERIFIED_OFFLINE') throw new Error('Inconsistent confirmed ledger');
     result[year][tier].sold++;
     result.totalSold++;
   });

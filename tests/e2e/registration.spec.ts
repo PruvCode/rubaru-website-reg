@@ -151,12 +151,37 @@ test('production form refreshes administrator state and counters without reloadi
   await expect(
     card(page, 'first').getByRole('button', { name: /Register (?:now|for ₹\d+)/ }),
   ).toBeEnabled();
-  await expect(card(page, 'first').locator('.maitri-counter').nth(0)).toContainText('4 / 25 SOLD');
+  await expect(card(page, 'first').locator('.maitri-counter').nth(0)).toContainText(
+    '4 confirmed passes',
+  );
   paused = true;
   await page.clock.runFor(21000);
   await expect(
     card(page, 'first').getByRole('button', { name: 'Registration closed', exact: true }),
   ).toBeDisabled();
+});
+
+test('production availability recovers from an outage without reloading or inventing counts', async ({
+  page,
+}) => {
+  up = false;
+  await page.clock.install();
+  await page.goto(
+    new URL(PAGE, process.env.RUBARU_PRODUCTION_TEST_URL || 'http://127.0.0.1:4321').href,
+  );
+  await expect(page.locator('.maitri-updated')).toContainText('temporarily unavailable');
+  await expect(card(page, 'first').getByRole('button')).toBeDisabled();
+  up = true;
+  sold.first = { early: 25, regular: 30 };
+  await page.clock.runFor(21000);
+  await expect(card(page, 'first').locator('.maitri-counter').nth(0)).toContainText(
+    '25 confirmed passes',
+  );
+  await expect(card(page, 'first').locator('.maitri-counter').nth(1)).toContainText('30 / 75 SOLD');
+  await expect(
+    card(page, 'first').getByRole('button', { name: 'Register for ₹639' }),
+  ).toBeEnabled();
+  await expect(page.locator('.maitri-updated')).not.toContainText('temporarily unavailable');
 });
 
 test('event details refresh and restore registration after an administrator change', async ({
