@@ -527,9 +527,9 @@ describe('native intake and private import', () => {
 });
 
 describe('deadline, scheduled import and lock-free counts', () => {
-  it('closes at 20 October 2026, 11:59 PM IST in the Worker and in Script C', async () => {
+  it('closes at 21 October 2026, 11:59 PM IST in the Worker and in Script C', async () => {
     const deadline = Date.parse(MAITRI.deadline);
-    expect(new Date(deadline).toISOString()).toBe('2026-10-20T18:29:00.000Z');
+    expect(new Date(deadline).toISOString()).toBe('2026-10-21T18:29:00.000Z');
     expect(registrationMode('staging', deadline - 60000)).toBe('staging');
     expect(registrationMode('staging', deadline)).toBe('staging');
     expect(registrationMode('staging', deadline + 1)).toBe('closed');
@@ -554,7 +554,7 @@ describe('deadline, scheduled import and lock-free counts', () => {
       expect(await response.json()).toMatchObject({
         code: 'CLOSED',
         reason: 'DEADLINE',
-        message: 'Registration for RUBARU: MAITRI closed on 20 October 2026 at 11:59 PM IST.',
+        message: 'Registration for RUBARU: MAITRI closed on 21 October 2026 at 11:59 PM IST.',
       });
     } finally {
       vi.useRealTimers();

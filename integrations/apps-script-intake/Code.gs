@@ -27,7 +27,7 @@
 /* ── Rules: a copy of config/maitri.json in the website repository (a unit test keeps them equal) ── */
 var INTAKE = {
   event: 'RUBARU: MAITRI',
-  deadline: '2026-10-20T23:59:00+05:30',
+  deadline: '2026-10-21T23:59:00+05:30',
   termsVersion: 'maitri-2026-v3',
   whatsappConsentVersion: 'maitri-whatsapp-v1',
   earlyBirdSalesClosed: true,

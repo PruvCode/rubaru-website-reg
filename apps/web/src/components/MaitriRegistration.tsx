@@ -193,7 +193,7 @@ export default function MaitriRegistration({
         <div class="maitri-closed rb-glass rb-glass--strong" role="status">
           <h2 class="heading-md">REGISTRATIONS CLOSED</h2>
           <p class="body-lg">
-            Registration for RUBARU: MAITRI closed on 20 October 2026 at 11:59 PM IST.
+            Registration for RUBARU: MAITRI closed on 21 October 2026 at 11:59 PM IST.
           </p>
         </div>
       )}

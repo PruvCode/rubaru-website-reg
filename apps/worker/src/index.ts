@@ -48,7 +48,7 @@ const MESSAGES: Record<string, string> = {
   EARLY_SOLD_OUT: 'Early Bird passes for your year are sold out.',
   SOLD_OUT: 'All passes for your year are allocated.',
   CLOSED: 'Registration is not open right now.',
-  DEADLINE: 'Registration for RUBARU: MAITRI closed on 20 October 2026 at 11:59 PM IST.',
+  DEADLINE: 'Registration for RUBARU: MAITRI closed on 21 October 2026 at 11:59 PM IST.',
   RATE_LIMITED: 'Too many attempts. Please wait a few minutes and try again.',
   UNAVAILABLE: 'Registration could not be saved right now. Your answers are still here; please try again.',
   AUTH: 'Your Google sign-in has expired. Sign in again with your college account.',

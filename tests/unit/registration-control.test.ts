@@ -14,7 +14,7 @@ function control() {
       'INITIALIZED',
       admin,
       'CLOSED',
-      '2026-10-20T23:59:00+05:30',
+      '2026-10-21T23:59:00+05:30',
       'STAGING',
       randomUUID(),
     ],
@@ -105,6 +105,28 @@ function control() {
 }
 
 describe('private administrator registration controls', () => {
+  it('extends the approved deadline once, preserves either stored status and refuses unauthorized changes', () => {
+    for (const status of ['OPEN', 'CLOSED']) {
+      const h = control();
+      h.rows[1][3] = status;
+      h.rows[1][4] = '2026-10-20T23:59:00+05:30';
+      h.caller('student@iiitkalyani.ac.in');
+      expect(() => h.context.extendRegistrationDeadline()).toThrow(/Unauthorized/);
+      h.caller('iiitkalyanifreshers@gmail.com');
+      expect(h.context.extendRegistrationDeadline()).toMatchObject({
+        status,
+        deadline: '2026-10-21T23:59:00+05:30',
+      });
+      expect(h.rows.at(-1)?.[1]).toBe('DEADLINE_EXTENDED');
+      expect(h.audit).toContain('REGISTRATION_DEADLINE_EXTENDED');
+      h.context.extendRegistrationDeadline();
+      expect(h.rows).toHaveLength(3);
+    }
+    const h = control();
+    h.rows[1][4] = '2026-10-19T23:59:00+05:30';
+    expect(() => h.context.extendRegistrationDeadline()).toThrow(/Unexpected/);
+    expect(h.rows).toHaveLength(2);
+  });
   it('audits both Early Bird closures without changing global state or reopening them on global OPEN', () => {
     const h = control();
     h.caller('student@iiitkalyani.ac.in');
@@ -132,7 +154,7 @@ describe('private administrator registration controls', () => {
     const opened = h.context.setRegistrationControl('OPEN', ready.revision);
     expect(opened).toMatchObject({ status: 'OPEN', audience: 'PUBLIC' });
     expect(h.context.setRegistrationControl('CLOSED', opened.revision).status).toBe('CLOSED');
-    h.context.Date.now = () => Date.parse('2026-10-20T23:59:00+05:30');
+    h.context.Date.now = () => Date.parse('2026-10-21T23:59:00+05:30');
     expect(() => h.context.configurePublicRegistrationControl()).toThrow(/deadline/);
   });
   it('requires an explicit in-panel confirmation and lets an administrator cancel', () => {
@@ -203,7 +225,7 @@ describe('private administrator registration controls', () => {
   it('refuses reopening at or after the official deadline and audits the refusal', () => {
     const h = control();
     const initial = h.context.getRegistrationControl();
-    h.context.Date.now = () => Date.parse('2026-10-20T23:59:00+05:30');
+    h.context.Date.now = () => Date.parse('2026-10-21T23:59:00+05:30');
     expect(() => h.context.setRegistrationControl('OPEN', initial.revision)).toThrow(
       /deadline has passed/,
     );

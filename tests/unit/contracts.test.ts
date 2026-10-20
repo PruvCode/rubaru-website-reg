@@ -135,7 +135,7 @@ describe('event status model', () => {
     }
   });
   it('MAITRI: registration open before the deadline, upcoming (not ended) after it', () => {
-    expect(new Date(deadline).toISOString()).toBe('2026-10-20T18:29:00.000Z');
+    expect(new Date(deadline).toISOString()).toBe('2026-10-21T18:29:00.000Z');
     expect(displayStatus(maitri, true, deadline - 60000)).toBe('open');
     expect(displayStatus(maitri, true, deadline + 60000)).toBe('next');
     expect(displayStatus(maitri, false, deadline - 60000)).toBe('next');

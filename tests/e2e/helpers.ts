@@ -155,7 +155,7 @@ export async function stubCounters(page: Page) {
         ok: true,
         event: 'RUBARU: MAITRI',
         updatedAt: new Date().toISOString(),
-        deadline: '2026-10-20T23:59:00+05:30',
+        deadline: '2026-10-21T23:59:00+05:30',
         years: {
           first: year('First Year', [489, 25], [639, 75]),
           second: year('Second Year', [689, 10], [839, 65]),
