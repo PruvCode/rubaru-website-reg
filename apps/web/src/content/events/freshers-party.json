@@ -9,7 +9,7 @@
   "venue": "UTSAV BANQUET HALL",
   "startsAt": "2026-10-25T12:00:00+05:30",
   "endsAt": "2026-10-25T20:00:00+05:30",
-  "deadline": "Wednesday, 21 October 2026 · 11:59 PM IST",
+  "deadline": "Friday, 23 October 2026 · 11:59 PM IST",
   "blurb": "A celebration of new beginnings — where unfamiliar faces meet and meaningful friendships begin.",
   "about": [
     "Maitri (मैत्री): friendliness, goodwill, and warmth extended to others — even before a formal friendship exists.",
@@ -133,7 +133,7 @@
   ],
   "registration": {
     "type": "website",
-    "closesAt": "2026-10-21T23:59:00+05:30",
+    "closesAt": "2026-10-23T23:59:00+05:30",
     "endpoint": "/api",
     "googleClientId": null,
     "adminUrl": null,

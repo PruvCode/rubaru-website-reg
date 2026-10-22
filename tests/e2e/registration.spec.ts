@@ -47,7 +47,7 @@ function counts() {
     ok: true,
     event: 'RUBARU: MAITRI',
     updatedAt: new Date().toISOString(),
-    deadline: '2026-10-21T23:59:00+05:30',
+    deadline: '2026-10-23T23:59:00+05:30',
     years,
   };
 }
@@ -532,15 +532,15 @@ test('a full year or paused registration disables only the right years', async (
   ).toBeDisabled();
 });
 
-test('after 21 October 2026, 11:59 PM IST the page shows REGISTRATIONS CLOSED and keeps live counts', async ({
+test('after 23 October 2026, 11:59 PM IST the page shows REGISTRATIONS CLOSED and keeps live counts', async ({
   page,
 }) => {
   sold.first.early = 4;
-  await page.clock.install({ time: new Date('2026-10-21T23:59:30+05:30') });
+  await page.clock.install({ time: new Date('2026-10-23T23:59:30+05:30') });
   await page.goto(PAGE);
   await expect(page.getByRole('heading', { name: 'REGISTRATIONS CLOSED' })).toBeVisible();
   await expect(
-    page.getByText('Registration for RUBARU: MAITRI closed on 21 October 2026 at 11:59 PM IST.'),
+    page.getByText('Registration for RUBARU: MAITRI closed on 23 October 2026 at 11:59 PM IST.'),
   ).toBeVisible();
   for (const year of ['first', 'second'] as const)
     await expect(
@@ -550,7 +550,7 @@ test('after 21 October 2026, 11:59 PM IST the page shows REGISTRATIONS CLOSED an
 });
 
 test('one minute before the deadline registration is still open', async ({ page }) => {
-  await page.clock.install({ time: new Date('2026-10-21T23:58:00+05:30') });
+  await page.clock.install({ time: new Date('2026-10-23T23:58:00+05:30') });
   await page.goto(PAGE);
   await expect(page.getByRole('heading', { name: 'REGISTRATIONS CLOSED' })).toHaveCount(0);
   await expect(
