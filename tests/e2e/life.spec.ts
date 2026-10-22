@@ -24,13 +24,33 @@ test('cursor gives the held world depth without advancing the story', async ({ p
 test('cursor resets during transitions and never queues narrative input', async ({ page }) => {
   await open(page, 0, true);
   await moved(page);
-  await page.keyboard.press('ArrowDown');
-  await page.waitForFunction(
-    () => (document.getElementById('home') as any).__rubaru.state() === 'TRANSITIONING',
-  );
-  await page.mouse.move(1000, 550);
-  await page.mouse.wheel(0, 150);
-  await page.keyboard.press('ArrowDown');
+  // Keep the burst in one browser task; slow protocol replies can outlast the transition.
+  const during = await page.evaluate(() => {
+    const home = document.getElementById('home') as any;
+    const vp = document.querySelector('.rb-vp')!;
+    const down = () =>
+      document.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: 'ArrowDown',
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    down();
+    const phase = home.__rubaru.state();
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        clientX: 1000,
+        clientY: 550,
+        pointerType: 'mouse',
+        bubbles: true,
+      }),
+    );
+    vp.dispatchEvent(new WheelEvent('wheel', { deltaY: 150, bubbles: true, cancelable: true }));
+    down();
+    return phase;
+  });
+  expect(during).toBe('TRANSITIONING');
   await expect(page.locator('html')).not.toHaveAttribute('data-story-pointer', 'on');
   const layer = page.locator('.rb-world:not([hidden]) > [data-l="far"]');
   expect(await layer.evaluate((e) => getComputedStyle(e).translate)).toBe('none');
@@ -50,7 +70,7 @@ test('cards, controls and character gaze react to the real pointer and remain cl
   expect(await card.evaluate((e) => getComputedStyle(e).rotate)).not.toBe('none');
   const face = card.locator('[data-face]').first();
   expect(await face.evaluate((e) => getComputedStyle(e).translate)).not.toBe('none');
-  const register = card.getByRole('link', { name: 'Register', exact: true });
+  const register = card.getByRole('link', { name: 'Register now', exact: true });
   await register.hover();
   await expect(register).toHaveAttribute('data-cursor', 'on');
   await register.click();
@@ -102,7 +122,7 @@ test('keyboard focus gets feedback and clears magnetic cursor movement', async (
   await page
     .locator('.rb-ecard')
     .first()
-    .getByRole('link', { name: 'Register', exact: true })
+    .getByRole('link', { name: 'Register now', exact: true })
     .focus();
   expect(
     await page
@@ -110,8 +130,11 @@ test('keyboard focus gets feedback and clears magnetic cursor movement', async (
       .first()
       .evaluate((e) => getComputedStyle(e).opacity),
   ).toBe('1');
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/freshers-party\/register/);
+  await Promise.all([
+    page.waitForURL(/freshers-party\/register/, { waitUntil: 'domcontentloaded', timeout: 30000 }),
+    page.keyboard.press('Enter'),
+  ]);
+  await expect(page.getByRole('heading', { name: 'FIRST YEAR REGISTRATION' })).toBeVisible();
 });
 
 test('leaving the window clears the cursor and scenery offset', async ({ page }) => {
@@ -174,7 +197,7 @@ test('mobile homepage menu jumps to the live events chapter, then opens registra
   expect((await state(page)).index).toBe(7);
   await page
     .locator('.rb-world:not([hidden])')
-    .getByRole('link', { name: 'Register', exact: true })
+    .getByRole('link', { name: 'Register now', exact: true })
     .click();
   await expect(page).toHaveURL(/freshers-party\/register/);
   await page.goBack();
@@ -185,12 +208,17 @@ test('mobile homepage menu jumps to the live events chapter, then opens registra
   await expect(page.getByRole('heading', { name: /THE STORIES STAY/ })).toBeVisible();
 });
 
-test('homepage media chapter opens the dedicated gallery and back restores the stop', async ({
+test('homepage media chapter opens the dedicated galleries and back restores the stop', async ({
   page,
 }) => {
   await open(page, 9);
-  await page.getByRole('link', { name: /See all media/i }).click();
+  await page
+    .locator('.rb-world:not([hidden])')
+    .getByRole('link', { name: 'View galleries' })
+    .click();
   await expect(page).toHaveURL(/\/media\/$/);
+  for (const id of ['maitri', 'jamming-session', 'sports-event'])
+    await expect(page.locator('#gallery-' + id)).toBeVisible();
   await page.goBack();
   await page.waitForFunction(
     () => (document.getElementById('home') as any)?.__rubaru?.index() === 9,

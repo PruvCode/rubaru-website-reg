@@ -4,13 +4,15 @@ interface Props {
   items: RealMediaContent[];
   events: Event[];
   strip?: boolean;
+  /** The page shows its own empty state (event galleries), so skip the generic one. */
+  hideEmpty?: boolean;
 }
 import RealMediaCard from './RealMediaCard.astro';
 import MediaEmpty from './MediaEmpty.astro';
 import { jsonScript } from '../lib/content';
 import { mediaItem } from '../lib/media';
 import { Chip } from '@rubaru/ui';
-const { items, events, strip = false } = Astro.props;
+const { items, events, strip = false, hideEmpty = false } = Astro.props;
 const data = items.map((m) => ({
   ...mediaItem(m),
   eventTitle: events.find((e) => e.slug === m.event)?.title || m.event,
@@ -45,7 +47,7 @@ const filters = events.filter((e) => items.some((m) => m.event === e.slug));
       ))}
     </div>
   ) : (
-    <MediaEmpty />
+    !hideEmpty && <MediaEmpty />
   )}
   <p class="rb-notice" data-filter-empty hidden>
     Photos for this event are coming soon.

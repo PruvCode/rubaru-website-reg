@@ -44,14 +44,6 @@ export const collections = {
     ),
     schema: bridge(MediaContent),
   }),
-  storyMedia: defineCollection({
-    loader: file(
-      process.env.RUBARU_FIXTURES === '1'
-        ? 'src/content/legacy-story-media.json'
-        : 'src/content/story-media.json',
-    ),
-    schema: bridge(MediaContent),
-  }),
   media: defineCollection({
     loader: glob({
       pattern:

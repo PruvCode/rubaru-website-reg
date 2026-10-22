@@ -21,6 +21,18 @@ const facts = [
   ['Dress code', e.dressCode],
   ...(!ended ? [['Registration closes', e.deadline]] : []),
 ].filter(([, v]) => v && v !== '????');
+// Brochure highlight icons, drawn in the site's 1.6px line style.
+const EXPERIENCE_ICONS: Record<string, string> = {
+  music:
+    '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  dance:
+    '<circle cx="13" cy="4.5" r="1.8"/><path d="M13 7l-2 5 3 3-1 5M11 12l-4 1M14 9l4-2M14 15l3 4"/>',
+  games:
+    '<rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4M15.5 12h.01M18 14h.01"/>',
+  buffet: '<path d="M4 15h16M5 15a7 7 0 0114 0M12 6v2M3 19h18"/>',
+  mocktails: '<path d="M6 4h12l-6 8zM12 12v7M8.5 19h7M15 4l2-2"/>',
+  dj: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v2M18 12h2"/>',
+};
 const mediaItems = (ids: string[]) =>
   ids.map((id) => media.find((m) => m.id === id)).filter((m): m is MediaContent => !!m);
 let section = 0;
@@ -94,6 +106,33 @@ const num = () => String(++section).padStart(2, '0');
         <p class:list={['rb-about-text', i === 0 ? 'body-lg' : 'body rb-body']}>{p}</p>
       ))}
     </div>
+  </section>
+)}
+{e.experiences?.length && (
+  <section class="rb-evp-sec">
+    <div>
+      <p class="meta rb-eyebrow">{num()}</p>
+      <h2 class="heading-lg">The {e.lines.at(-1)} experience</h2>
+    </div>
+    <ul class="rb-evp-experiences">
+      {e.experiences.map((x) => (
+        <li>
+          {x.icon && (
+            <span
+              class="rb-evp-experience-icon"
+              aria-hidden="true"
+              set:html={
+                '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+                EXPERIENCE_ICONS[x.icon] +
+                '</svg>'
+              }
+            />
+          )}
+          <h3 class="heading-sm">{x.title}</h3>
+          <p class="body-sm rb-body">{x.text}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 )}
 {e.tickets?.length && (
@@ -247,6 +286,11 @@ const num = () => String(++section).padStart(2, '0');
     </ul>
   </section>
 )}
+{e.closing && !ended && (
+  <section class="rb-evp-closing">
+    <p class="rb-serif serif-aside">{e.closing}</p>
+  </section>
+)}
 {e.contacts?.length && (
   <section class="rb-evp-sec">
     <div>
@@ -283,8 +327,8 @@ const num = () => String(++section).padStart(2, '0');
           </span>
         )}
       </div>
-      {selling && (
-        <span data-register-cta>
+      {(selling || e.registration.type === 'website') && (
+        <span data-register-cta hidden={!selling}>
           <Fragment
             set:html={Button({ label: 'Register now', variant: 'accent', size: 'sm', href })}
           />
@@ -294,21 +338,49 @@ const num = () => String(++section).padStart(2, '0');
     <div style="height:32px" />
   </Fragment>
 )}
-{selling && <script>
+{(selling || e.registration.type === 'website') && <script>
   // The organisers' live inventory wins over the build: a full or paused registration closes the page.
-  import { StatusPill } from '@rubaru/ui';
   import { fetchCounts } from '../lib/counters';
   const holder = document.querySelector<HTMLElement>('[data-counter-url]');
-  if (holder)
-    fetchCounts(holder.dataset.counterUrl!).then((counts) => {
+  if (holder) {
+    const deadline = document.querySelector('.rb-evp-cta .rb-deadline')?.textContent || '';
+    let timer = 0;
+    let loading = false;
+    const refresh = async () => {
+      if (loading) return;
+      loading = true;
+      window.clearTimeout(timer);
+      const counts = await fetchCounts(holder.dataset.counterUrl!);
       const years = counts && Object.values(counts.years);
-      if (!years || years.some((y) => y.open)) return;
-      const label = years.every((y) => y.soldOut) ? 'Sold out' : 'Registration closed';
-      for (const pill of document.querySelectorAll('[data-registration-pill]'))
-        pill.innerHTML = StatusPill({ status: 'soon', label });
-      for (const cta of document.querySelectorAll('[data-register-cta]')) cta.remove();
+      const open = !!years?.some((y) => y.open);
+      const label = !years
+        ? 'Availability unavailable'
+        : open
+          ? 'Registration open'
+          : years.every((y) => y.soldOut)
+            ? 'Sold out'
+            : 'Registration closed';
+      for (const pill of document.querySelectorAll('[data-registration-pill] .rb-pill')) {
+        pill.className = 'rb-pill rb-pill--' + (open ? 'open' : 'soon');
+        pill.textContent = label;
+      }
+      for (const cta of document.querySelectorAll<HTMLElement>('[data-register-cta]'))
+        cta.hidden = !open;
       for (const note of document.querySelectorAll('.rb-evp-cta .rb-deadline'))
-        note.textContent =
-          label === 'Sold out' ? 'All passes are allocated' : 'Registration is not open right now';
-    });
+        note.textContent = open
+          ? deadline.replace('Registration opens soon', 'Closes 23 October 2026 · 11:59 PM IST')
+          : label === 'Sold out'
+            ? 'All passes are allocated'
+            : label;
+      loading = false;
+      if (document.visibilityState === 'visible') timer = window.setTimeout(refresh, 20000);
+    };
+    const visible = () => {
+      if (document.visibilityState === 'visible') void refresh();
+      else window.clearTimeout(timer);
+    };
+    document.addEventListener('visibilitychange', visible);
+    window.addEventListener('focus', visible);
+    void refresh();
+  }
 </script>}

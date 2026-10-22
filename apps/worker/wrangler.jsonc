@@ -5,7 +5,7 @@
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "rubaru-reg-preview",
   "main": "src/index.ts",
-  "compatibility_date": "2026-10-09",
+  "compatibility_date": "2026-10-13",
   "workers_dev": true,
   "assets": {
     "directory": "../web/dist",
@@ -14,15 +14,14 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  "observability": { "enabled": true },
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false }, "traces": { "enabled": false } },
   "vars": {
-    // Registrations stay closed until the organisers say otherwise ("staging" for test accounts).
-    "REGISTRATION_MODE": "closed",
-    "STAGING_TEST_EMAILS": "",
+    // Deployment safety policy. The private shared RegistrationControl state starts CLOSED.
+    "REGISTRATION_MODE": "staging",
+    "STAGING_TEST_EMAILS": "ece25188@iiitkalyani.ac.in",
     // Public values. Fill in after the Google setup (docs/GOOGLE-SETUP.md).
-    "GOOGLE_CLIENT_ID": "",
-    "SCRIPT_C_URL": "",
-    "SCRIPT_B_URL": "https://script.google.com/macros/s/AKfycbwDjUKfPE-NS-1KflsCqtjxqkKigP1WgG5kBnXYN1BixQfGCXutIORFztTNTLS8hwjQhg/exec"
+    "GOOGLE_CLIENT_ID": "1063647847116-t090us1vu3aoncf8amscv5gie84obqp3.apps.googleusercontent.com",
+    "SCRIPT_C_URL": "https://script.google.com/macros/s/AKfycby9Q2fpssSC7-ndsa23P8ROVr972romxjuLPZo68xKsAIxXFgTmwCTmz8dlDSXAnVkJ/exec"
   }
   // Secret, never in this file: wrangler secret put SCRIPT_C_SIGNING_SECRET
 }

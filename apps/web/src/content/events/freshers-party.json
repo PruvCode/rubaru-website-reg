@@ -1,6 +1,6 @@
 {
   "title": "RUBARU: MAITRI",
-  "category": "Freshers Party",
+  "category": "Freshers’ Party",
   "lines": ["RUBARU:", "MAITRI"],
   "status": "open",
   "art": "party",
@@ -10,19 +10,46 @@
   "startsAt": "2026-10-25T12:00:00+05:30",
   "endsAt": "2026-10-25T20:00:00+05:30",
   "deadline": "Friday, 23 October 2026 · 11:59 PM IST",
-  "blurb": "A new chapter. New friendships. One unforgettable celebration. RUBARU brings freshers together for MAITRI — a day of connections, music, memories and experiences.",
+  "blurb": "A celebration of new beginnings — where unfamiliar faces meet and meaningful friendships begin.",
   "about": [
-    "Maitri (मैत्री): the attitude of friendliness, goodwill, and warmth extended to others—even before a formal friendship exists.",
-    "More than just a fresher’s party, MAITRI is a warm welcome to a new chapter — where strangers become friends, moments turn into stories, and every individual becomes a part of something bigger."
+    "Maitri (मैत्री): friendliness, goodwill, and warmth extended to others — even before a formal friendship exists.",
+    "More than a freshers’ party, MAITRI is where strangers become stories: a day of friendship, togetherness and new beginnings, where a warm welcome turns into connections that last.",
+    "One beginning. Countless connections. A bond called MAITRI."
   ],
+  "experiences": [
+    {
+      "icon": "music",
+      "title": "Music",
+      "text": "Performances and melodies that bring everyone together."
+    },
+    {
+      "icon": "dance",
+      "title": "Dance",
+      "text": "A celebration of rhythm, movement and student talent."
+    },
+    {
+      "icon": "games",
+      "title": "Games & Challenges",
+      "text": "Activities that break the ice and spark new connections."
+    },
+    {
+      "icon": "buffet",
+      "title": "Unlimited Buffet",
+      "text": "An unlimited buffet spread."
+    },
+    {
+      "icon": "mocktails",
+      "title": "Welcome Mocktails",
+      "text": "Refreshing mocktails to welcome you in."
+    },
+    {
+      "icon": "dj",
+      "title": "DJ Showcase",
+      "text": "A high-energy set of favourite tracks and dance music."
+    }
+  ],
+  "closing": "Walk in as strangers. Leave with stories.",
   "venueMap": "https://maps.app.goo.gl/3KdE3whiuAV9pJeb8?g_st=iw",
-  "activities": [
-    "Music: melodies that set the mood and bring everyone together",
-    "Dance: feel the rhythm and celebrate every beat",
-    "Games & challenges to break the ice",
-    "DJ showcase",
-    "The MAITRI celebration: a grand welcome filled with friendship and joy"
-  ],
   "inclusions": [
     "Event entry",
     "Unlimited buffet",
@@ -83,7 +110,7 @@
       },
       {
         "heading": "9. Registration data and privacy",
-        "body": "Registration details you enter on this website are stored in a private Google Sheet managed by the organisers, and are used to verify eligibility, confirm passes, coordinate offline payments and run the event. Your WhatsApp number is required: the organisers contact you on it to coordinate your offline payment. Joining the event WhatsApp group is optional and separate. Read the Privacy Policy for details. Privacy questions can be sent to iiitkalyanifreshers@gmail.com."
+        "body": "Registration details you enter on this website are stored in a private Google Sheet managed by the organisers, and are used to verify eligibility, confirm passes, coordinate offline payments and run the event. A valid WhatsApp number is required to register and is used only for coordinating your registration and the event. Joining the event WhatsApp group is separate, optional and unchecked by default; group members may see each other’s numbers, and you will not be added to a group without your consent. To withdraw consent, email iiitkalyanifreshers@gmail.com with your registration ID. Read the Privacy Policy for details. Privacy questions can be sent to iiitkalyanifreshers@gmail.com."
       }
     ],
     "footer": "Organised by RUBARU — an unofficial, student-led community of IIIT Kalyani."
@@ -107,7 +134,7 @@
   "registration": {
     "type": "website",
     "closesAt": "2026-10-23T23:59:00+05:30",
-    "endpoint": null,
+    "endpoint": "/api",
     "googleClientId": null,
     "adminUrl": null,
     "years": [

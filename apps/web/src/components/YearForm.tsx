@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import maitri from '../../../../config/maitri.json';
 import type { Counts } from '../lib/counters';
 import {
   type Answers,
@@ -15,7 +16,7 @@ const DOMAIN = 'iiitkalyani.ac.in';
 export const CONFIRMATION =
   'Your MAITRI registration request has been received. Your ticket will be confirmed after eligibility and offline payment verification by the organizers. Submission does not guarantee availability.';
 const WHATSAPP_GROUP =
-  'I would like to be added to the RUBARU: MAITRI WhatsApp group. I understand that other group members may be able to view my phone number.';
+  'I agree to be added to the MAITRI WhatsApp group. I understand that other group members may be able to see my phone number.';
 
 const stroke = {
   fill: 'none',
@@ -167,10 +168,7 @@ const blank: Answers = {
   terms: false,
   privacy: false,
 };
-const randomId = () =>
-  crypto.randomUUID
-    ? crypto.randomUUID()
-    : Date.now().toString(36) + Math.random().toString(36).slice(2);
+const randomId = () => crypto.randomUUID();
 
 /** One year's registration form. The answers go to the Apps Script backend, never anywhere else. */
 export default function YearForm({
@@ -207,13 +205,13 @@ export default function YearForm({
   const summary = useRef<HTMLDivElement>(null);
   const [min, max] = option.numbers;
   const testSignIn = __RUBARU_FIXTURES__ && googleClientId === 'test-client';
-  const earlyGone = !!live?.earlySoldOut;
+  const earlyGone = (maitri.earlyBirdSalesClosed && !__RUBARU_FIXTURES__) || !!live?.earlySoldOut;
   const set = <K extends keyof Answers>(key: K, value: Answers[K]) =>
     setValues((v) => ({ ...v, [key]: value }));
 
   useEffect(() => setValues((v) => ({ ...v, ticket })), [ticket]);
   useEffect(() => {
-    if (earlyGone && values.ticket === 'early') set('ticket', '');
+    if (earlyGone && values.ticket === 'early') set('ticket', 'regular');
   }, [earlyGone]);
   useEffect(() => heading.current?.focus(), [option.year, done]);
 
@@ -264,7 +262,7 @@ export default function YearForm({
     if (!values.ticket) e.ticket = 'Choose a pass.';
     const phone = values.phone.replace(/[\s()-]/g, '');
     if (!/^(?:\+?91|0)?[6-9]\d{9}$/.test(phone))
-      e.phone = 'Enter your 10-digit WhatsApp number, with or without +91.';
+      e.phone = 'Please enter a valid 10-digit WhatsApp number.';
     if (!values.terms) e.terms = 'Accept the Terms & Conditions to register.';
     if (!values.privacy) e.privacy = 'Accept the privacy notice to register.';
     return e;
@@ -288,7 +286,12 @@ export default function YearForm({
       year: option.year,
       submissionId: submissionId.current,
       idToken: identity!.credential,
-      answers: { ...values, name: values.name.trim(), branch: values.branch.trim() },
+      answers: {
+        ...values,
+        phone: values.phone,
+        name: values.name.trim(),
+        branch: values.branch.trim(),
+      },
       website: honeypot?.value || '',
     });
     setBusy(false);
@@ -501,7 +504,7 @@ export default function YearForm({
           label="WhatsApp number"
           value={values.phone}
           error={errors.phone}
-          hint="Required. The organisers contact you on this number to coordinate your offline payment."
+          hint="Required for registration and essential event coordination."
           required
           onInput={(v) => set('phone', v)}
           type="tel"
@@ -517,11 +520,15 @@ export default function YearForm({
               checked={values.whatsapp}
               onChange={(e) => set('whatsapp', e.currentTarget.checked)}
             />
-            <span>
-              {WHATSAPP_GROUP} (Optional. You can register without joining; you will still be
-              contacted about your payment.)
-            </span>
+            <span>{WHATSAPP_GROUP} (Optional. You can register without joining the group.)</span>
           </label>
+          <small>
+            To opt out later, email{' '}
+            <a href="mailto:iiitkalyanifreshers@gmail.com?subject=MAITRI%20WhatsApp%20opt-out">
+              iiitkalyanifreshers@gmail.com
+            </a>{' '}
+            with your registration ID.
+          </small>
         </div>
         <div class="rb-field">
           <label class="rb-check rb-check-required" for={id + '-terms'}>

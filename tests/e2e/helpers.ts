@@ -40,28 +40,35 @@ export async function state(page: Page) {
     };
   });
 }
-// Replay recorded inertia in the browser so protocol round trips cannot turn one burst into many.
+// Synthetic inertia callers install Playwright's clock before navigation so runner stalls cannot split a burst.
 // Footer tests opt into native CDP scrolling; T1 and horizontal-wheel tests also use native input.
 export async function flick(page: Page, sign = 1, decay = 1500, peak = 38, native = false) {
   if (!native) {
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
     await page.evaluate(
-      async ({ sign, decay, peak }) => {
+      ({ sign, decay, peak }) => {
         const vp = document.querySelector('.rb-vp')!;
-        const send = async (d: number) => {
-          vp.dispatchEvent(
-            new WheelEvent('wheel', { deltaY: sign * d, bubbles: true, cancelable: true }),
-          );
-          await new Promise((r) => setTimeout(r, 16));
-        };
-        for (let k = 0; k < 10; k++) await send(2 + (peak * (k + 1)) / 10);
+        const samples: number[] = [];
+        for (let k = 0; k < 10; k++) samples.push(2 + (peak * (k + 1)) / 10);
         for (let k = 0, n = decay / 16; k < n; k++) {
           const d = peak * Math.exp((-4.2 * k) / n);
           if (d < 0.6) break;
-          await send(d);
+          samples.push(d);
         }
+        samples.forEach((d, i) => {
+          setTimeout(
+            () =>
+              vp.dispatchEvent(
+                new WheelEvent('wheel', { deltaY: sign * d, bubbles: true, cancelable: true }),
+              ),
+            i * 16,
+          );
+        });
       },
       { sign, decay, peak },
     );
+    await page.clock.runFor(decay + 176);
+    await page.clock.resume();
     return;
   }
   const cdp = await page.context().newCDPSession(page);
@@ -116,7 +123,10 @@ export async function assertStop(page: Page, index: number) {
   expect((await state(page)).index).toBe(index);
 }
 
-/** Answers the fixture build's live pass counter (tests/e2e/registration.spec.ts runs the real stand-in). */
+/**
+ * Stands in for the Worker's same-origin /api/config and /api/availability on the static test
+ * servers. The real Worker and Script C are covered by tests/unit/native-registration.test.ts.
+ */
 export async function stubCounters(page: Page) {
   const tier = (price: number, capacity: number) => ({
     price,
@@ -132,10 +142,15 @@ export async function stubCounters(page: Page) {
     soldOut: false,
     open: true,
   });
-  await page.route('http://127.0.0.1:4331/**', (route) =>
+  await page.route('**/api/config', (route) =>
     route.fulfill({
       contentType: 'application/json',
-      headers: { 'Access-Control-Allow-Origin': '*' },
+      body: JSON.stringify({ ok: true, mode: 'closed', googleClientId: null }),
+    }),
+  );
+  await page.route('**/api/availability', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
       body: JSON.stringify({
         ok: true,
         event: 'RUBARU: MAITRI',

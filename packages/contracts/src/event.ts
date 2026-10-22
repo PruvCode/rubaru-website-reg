@@ -19,6 +19,7 @@ export const EventArt = v.picklist([
   'connect',
   'gang',
   'selfie',
+  'sports',
 ]);
 const text = v.pipe(v.string(), v.minLength(1));
 const url = v.pipe(
@@ -52,7 +53,7 @@ export const Registration = v.variant('type', [
     type: v.literal('website'),
     closesAt: v.optional(v.pipe(v.string(), v.isoTimestamp())),
     /** Apps Script web app `/exec`: GET = public pass counts, POST = registration requests. */
-    endpoint: v.nullable(url),
+    endpoint: v.nullable(v.literal('/api')),
     /** Google sign-in (OAuth web client) ID; the script verifies each student's ID token for it. */
     googleClientId: v.nullable(text),
     /** Organiser spreadsheet (requires an authorised Google account). */
@@ -98,6 +99,18 @@ export const EventContent = v.object({
   endsAt: v.optional(v.pipe(v.string(), v.isoTimestamp())),
   venueMap: v.optional(url),
   activities: v.optional(v.array(text)),
+  /** Highlights from the official brochure, shown as an icon grid ("The MAITRI experience"). */
+  experiences: v.optional(
+    v.array(
+      v.object({
+        title: text,
+        text,
+        icon: v.optional(v.picklist(['music', 'dance', 'games', 'buffet', 'mocktails', 'dj'])),
+      }),
+    ),
+  ),
+  /** One closing line at the end of the event page. */
+  closing: v.optional(text),
   inclusions: v.optional(v.array(text)),
   eligibility: v.optional(text),
   entry: v.optional(v.array(text)),
@@ -163,6 +176,23 @@ export const EventContent = v.object({
 export type EventContent = v.InferOutput<typeof EventContent>;
 export type Event = EventContent & { slug: string };
 export type MediaContent = v.InferOutput<typeof MediaContent>;
+/**
+ * Upcoming vs past comes only from the event's explicit status ("ended" or "memories"), never from
+ * a missing, TBA or old date: a teaser with no confirmed date stays upcoming.
+ */
+export function isPast(e: Pick<Event, 'status'>): boolean {
+  return e.status === 'ended' || e.status === 'memories';
+}
+/**
+ * Badge/card state. "Registration open" only while registration is released and before it closes;
+ * afterwards an upcoming event shows as upcoming ("next"), never as ended.
+ */
+export function displayStatus(e: Event, released: boolean, now = Date.now()): Event['status'] {
+  if (e.status !== 'open' && e.status !== 'closing') return e.status;
+  const closes = e.registration.type === 'website' ? e.registration.closesAt : undefined;
+  if (!released || (closes && now > Date.parse(closes))) return 'next';
+  return e.status;
+}
 export function registrationHref(e: Event): string | null {
   // This build registers through the site's own forms only; 'native' (online checkout) events get no link.
   return e.registration.type === 'website'

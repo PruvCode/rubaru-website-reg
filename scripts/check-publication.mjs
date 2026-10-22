@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const root = path.resolve('apps/web/dist');
+const root = path.resolve(process.argv[2] || 'apps/web/dist');
 const config = JSON.parse(fs.readFileSync('config/site.json', 'utf8'));
 const privateTerms = [
   'MAITRI',
@@ -21,6 +21,11 @@ const retiredTerms = [
   'razorpay.me/',
   // Cancelled, renamed or superseded event details (13 Oct 2026 correction).
   'Garba Night',
+  // Superseded registration deadline (moved to 23 October 2026).
+  '20 October 2026',
+  '2026-10-20',
+  '21 October 2026',
+  '2026-10-21',
   'garba-night',
   'Esports Night',
   'Gaming Night',
@@ -35,7 +40,8 @@ const retiredTerms = [
   // This build has no online payment: no gateway SDK, checkout or payment API may ship.
   'razorpay',
   'cashfree',
-  '/api/registrations',
+  'docs.google.com/forms',
+  'forms.gle/',
   '/api/webhooks',
   'Pay now',
   '₹449',

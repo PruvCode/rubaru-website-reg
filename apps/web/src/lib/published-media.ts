@@ -62,7 +62,12 @@ export async function loadPublishedMedia(root: HTMLElement) {
       button.append(figure);
       wall.append(button);
     }
-    root.querySelector('.media-empty')?.replaceWith(wall);
+    const empty = root.querySelector('.media-empty');
+    if (empty) empty.replaceWith(wall);
+    // The media page hides the generic empty state (it shows its own intro), so add the wall itself.
+    else if (!root.querySelector('.real-media-wall'))
+      root.querySelector('[data-filter-empty]')?.before(wall);
+    document.querySelector('.media-empty-intro')?.setAttribute('hidden', '');
     const script = root.querySelector('[data-media-items]');
     if (script) script.textContent = JSON.stringify(selected);
     const events = Array.from(new Set<string>(items.map((m: any) => m.event))).map((slug) => ({

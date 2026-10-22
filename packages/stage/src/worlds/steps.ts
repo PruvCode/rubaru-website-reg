@@ -1,5 +1,5 @@
 import { ST, bump, bush, campus, ease, eo, esc, haloSVG, lampLit, lerp, nf, packDown, pixelDissolve, pixelEdge, puppetSVG, rect, ringsSVG, seg, star4, stepsBand, tree } from '@rubaru/art';
-import { BrandLine, Button, MediaCard, SectionHeader, STORY_MEDIA } from '@rubaru/ui';
+import { BrandLine, Button, GALLERIES, GalleryCard, SectionHeader } from '@rubaru/ui';
 import { $l, $q, $qa, setT } from '../dom/refs';
 import { L, abs, actor, blob, gridLines, place, svgL, typeBlock } from '../scene/markup';
 import { WORLD_LEN } from './lengths';
@@ -98,9 +98,9 @@ export function worldSteps(m) {
       { p: 0.81, pose: 'stand-back', look: 0.2 }, { p: 0.822, pose: 'stand-back', look: 0, walk: { back: true, dist: 4 * 46, slump: 0.1, pack: 'hand' } },  /* he walks up to the gap */
       { p: 0.88, x: SEAT.x[2], y: SEAT.y, s: SEAT.s, pose: 'stand-back', ease: 'cruise' },
       { p: 0.89, pose: 'sit-back-down', pack: 'off', ease: 'soft' }, { p: 0.903, pose: 'sit-back-look', face: 'grin', ease: 'inOut' }, { p: 0.92, pose: 'sit-back', ease: 'soft' }]);
-  /* memories: four photos from her camera */
-  const MEM = STORY_MEDIA;
-  const mem = MEM.map(function (it, k) { return '<div class="rb-memcard' + (m ? ' is-m' : '') + '" data-mem="' + k + '" role="button" tabindex="-1" aria-label="Open photo: ' + esc(it.title) + (it.meta ? ', ' + esc(it.meta) : '') + '" style="width:' + (m ? 170 : 250) + 'px;opacity:0">' + MediaCard({ item: it, rot: 0 }) + '</div>'; }).join('');
+  /* memories: her camera delivers the event galleries (honest empty states until approved photos exist) */
+  const MEM = GALLERIES.slice(0, 4);
+  const mem = MEM.map(function (it, k) { return '<a class="rb-memcard rb-memcard--gallery' + (m ? ' is-m' : '') + '" data-mem="' + k + '" href="/media/#gallery-' + esc(it.id) + '" tabindex="-1" aria-label="' + esc(it.title + ': ' + (it.count ? it.count + ' photos' : it.status)) + '" style="width:' + (m ? 170 : 250) + 'px;opacity:0">' + GalleryCard({ gallery: it }) + '</a>'; }).join('');
   const SLOT = m ? { x: [106, 284, 106, 284], y: [424, 438, 652, 666], r: [-3, 2, 2.5, -2], s: 0.86 } : { x: [576, 804, 1032, 1260], y: [552, 570, 556, 572], r: [-4, 2.5, -2, 3.5], s: 0.8 };
   const veil = '<div class="rb-layer" data-l="veil" style="z-index:33;pointer-events:none;opacity:0;background:linear-gradient(to bottom, transparent ' + (m ? '30%' : '38%') + ', var(--cream-50) ' + (m ? '46%' : '62%') + ')"></div>';
   const labs = Object.keys(LAB).map(function (k) { return '<span class="rb-wlabel rb-glass" data-lab="' + k + '" style="opacity:0"><i style="width:7px;height:7px;background:var(--highlight);display:inline-block"></i><span class="meta">' + LAB[k] + '</span></span>'; }).join('');
@@ -121,10 +121,10 @@ export function worldSteps(m) {
       TB('display-lg', ['YOU CAME', 'AS STRANGERS.'], 76, 168, 'ta', 'font-size:82px') + TB('display-lg', ['YOU LEAVE', 'WITH STORIES.'], 76, 344, 'tz', 'font-size:82px;color:var(--accent-ink)') +
       abs(80, 536, '<p class="rb-serif serif-quote" data-l="q2" style="width:440px;font-size:46px;line-height:50px;color:var(--accent-ink);opacity:0">Now someone<br>saves you a seat.</p>');
   const ui = m
-    ? abs(20, 250, '<div data-l="ua" style="opacity:0">' + Button({ label: 'Open the archive', variant: 'glass', size: 'sm', attrs: ' data-rb-archive="1"' }) + '<a class="meta rb-all-media" href="/media/">See all media →</a></div>') +
+    ? abs(20, 250, '<div data-l="ua" style="opacity:0"><p class="meta rb-eyebrow" style="margin:0 0 8px">Gallery coming soon</p>' + Button({ label: 'View galleries', variant: 'glass', size: 'sm', href: '/media/' }) + '</div>') +
       abs(20, 240, '<div data-l="uc" style="opacity:0;width:350px"><p class="body-sm rb-body" style="margin-bottom:12px">Rubaru is a way in to every circle on campus.</p>' + Button({ label: 'Join the Rubaru community', size: 'sm' }) + '</div>') +
       abs(20, 350, '<div data-l="uj" style="opacity:0">' + '<div class="rb-ctas">' + Button({ label: 'Join Rubaru' }) + '</div><div style="margin-top:14px">' + BrandLine({}) + '</div></div>')
-    : abs(80, 420, '<div data-l="ua" style="opacity:0;width:330px"><p class="rb-serif serif-aside" style="margin-bottom:6px">What happened here stays here. Sort of.</p><div style="margin-top:14px">' + Button({ label: 'Open the archive', variant: 'glass', size: 'sm', attrs: ' data-rb-archive="1"' }) + '<a class="meta rb-all-media" href="/media/">See all media →</a></div></div>') +
+    : abs(80, 420, '<div data-l="ua" style="opacity:0;width:340px"><p class="rb-serif serif-aside" style="margin-bottom:10px">The best moments deserve to be remembered.</p><p class="meta rb-eyebrow" style="margin:0 0 4px">Gallery coming soon</p><p class="body-sm rb-body" style="margin:0">The memories are yet to be captured. Photos and highlights will find their home here soon.</p><div style="margin-top:14px">' + Button({ label: 'View galleries', variant: 'glass', size: 'sm', href: '/media/' }) + '</div></div>') +
       abs(80, 430, '<div data-l="uc" style="opacity:0;width:420px"><p class="body-lg rb-body" style="margin-bottom:18px">Rubaru is not one club. It is a way in to all of them.</p><div class="rb-ctas">' + Button({ label: 'Join the Rubaru community' }) + Button({ label: 'Follow Rubaru on Instagram', variant: 'outline' }) + '</div></div>') +
       abs(80, 700, '<div data-l="uj" style="opacity:0"><div class="rb-ctas">' + Button({ label: 'Join Rubaru' }) + Button({ label: 'See what is on', variant: 'outline', href: '#events' }) + '</div></div>') + abs(80, 836, '<div data-l="ub" style="opacity:0">' + BrandLine({}) + '</div>');
   const O0 = 'transform-origin:0 0';

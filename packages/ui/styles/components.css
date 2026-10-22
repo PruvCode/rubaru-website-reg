@@ -181,3 +181,22 @@
 .rb-footer-motion { align-self: flex-start; border: 0; padding: 0; background: none; color: var(--cream-50); font: 400 15px/normal var(--font-sans); text-align: left; cursor: pointer; }
 .rb-footer-motion:hover { color: var(--mustard-300); }
 .rb-footer-motion:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+/* Event galleries: an editorial empty state until approved photos are published. */
+.rb-gallery { margin: 0; padding: 10px 10px 0; background: var(--cream-50); border-radius: var(--radius-card); box-shadow: var(--shadow-card); color: var(--forest-950); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.rb-gallery-art { position: relative; aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; display: grid; place-items: center; background: var(--cream-100); border: 1px solid var(--line); }
+.rb-gallery-art svg { width: 82%; height: auto; }
+.rb-gallery--rings .rb-gallery-art { color: var(--terracotta-500); background: radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--mustard-300, #e8c46a) 35%, var(--cream-100)) 0, var(--cream-100) 62%); }
+.rb-gallery--waves .rb-gallery-art { color: var(--forest-700); background: linear-gradient(180deg, var(--cream-100), color-mix(in srgb, var(--forest-100) 70%, var(--cream-100))); }
+.rb-gallery--field .rb-gallery-art { color: var(--forest-700); background: linear-gradient(160deg, var(--cream-100) 40%, color-mix(in srgb, var(--terracotta-100) 55%, var(--cream-100))); }
+.rb-gallery-status { position: absolute; left: 12px; bottom: 12px; padding: 7px 12px; border-radius: var(--radius-pill); background: var(--cream-50); color: var(--forest-950); border: 1px solid var(--line); }
+.rb-gallery figcaption { display: grid; gap: 4px; padding: 12px 4px 14px; }
+.rb-gallery-title { font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; }
+.rb-gallery-copy { color: #465950; }
+a:hover > .rb-gallery, a:focus-visible > .rb-gallery { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .rb-gallery { transition: none; } }
+html[data-motion="off"] .rb-gallery { transition: none; }
+.rb-memcard--gallery { display: block; color: inherit; text-decoration: none; }
+.rb-memcard--gallery.is-m .rb-gallery-copy { display: none; }
+.rb-memcard--gallery.is-m .rb-gallery-status { left: 8px; bottom: 8px; padding: 5px 9px; font-size: 9px; }
+.rb-memcard--gallery.is-m .rb-gallery-title { font-size: 13px; }

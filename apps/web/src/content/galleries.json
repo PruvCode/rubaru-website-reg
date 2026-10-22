@@ -1,0 +1,26 @@
+[
+  {
+    "id": "maitri",
+    "event": "freshers-party",
+    "title": "MAITRI 2026",
+    "status": "Photos coming soon",
+    "copy": "The celebration is just around the corner. The memories will follow.",
+    "motif": "rings"
+  },
+  {
+    "id": "jamming-session",
+    "event": "jamming-session",
+    "title": "Jamming Session",
+    "status": "Gallery coming soon",
+    "copy": "The music hasn’t started yet. Stay tuned for the moments to come.",
+    "motif": "waves"
+  },
+  {
+    "id": "sports-event",
+    "event": "sports-event",
+    "title": "Sports Event",
+    "status": "Gallery coming soon",
+    "copy": "The action is yet to begin. The highlights will follow.",
+    "motif": "field"
+  }
+]

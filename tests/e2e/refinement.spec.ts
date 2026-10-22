@@ -127,7 +127,18 @@ for (const [width, height] of sizes)
       if (route === '/events/freshers-party/') {
         for (const price of ['₹489', '₹639', '₹689', '₹839'])
           await expect(page.getByText(price, { exact: false }).first()).toBeVisible();
-        for (const title of ['What’s happening', 'Your pass includes', 'Before you arrive']) {
+        const experiences = page.locator('.rb-evp-experiences li');
+        await expect(experiences).toHaveCount(6);
+        for (const name of [
+          'Music',
+          'Dance',
+          'Games & Challenges',
+          'Unlimited Buffet',
+          'Welcome Mocktails',
+          'DJ Showcase',
+        ])
+          await expect(experiences.getByRole('heading', { name, exact: true })).toBeVisible();
+        for (const title of ['Your pass includes', 'Before you arrive']) {
           const section = page
             .locator('.rb-evp-sec')
             .filter({ has: page.getByRole('heading', { name: title, exact: true }) });

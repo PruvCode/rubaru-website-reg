@@ -19,7 +19,7 @@ function json(part: string): any {
 
 async function keys(url: string, now: number, refresh: boolean) {
   if (!refresh && cache && cache.url === url && cache.expires > now) return cache.keys;
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error('Google keys unavailable: ' + response.status);
   const body = (await response.json()) as { keys: (JsonWebKey & { kid: string })[] };
   const imported = new Map<string, CryptoKey>();
@@ -57,22 +57,25 @@ export async function verifyGoogleIdToken(
   } catch {
     return null;
   }
-  if (header.alg !== 'RS256' || typeof header.kid !== 'string') return null;
+  if (!header || !claims || header.alg !== 'RS256' || typeof header.kid !== 'string') return null;
   const url = options.jwksUrl || GOOGLE_JWKS;
   let key = (await keys(url, now, false)).get(header.kid);
   if (!key) key = (await keys(url, now, true)).get(header.kid); // Google rotates keys.
   if (!key) return null;
-  const valid = await crypto.subtle.verify(
+  let valid = false;
+  try { valid = await crypto.subtle.verify(
     'RSASSA-PKCS1-v1_5',
     key,
     b64url(parts[2]),
     new TextEncoder().encode(parts[0] + '.' + parts[1]),
-  );
+  ); } catch { return null; }
   if (!valid) return null;
   const audience = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
   const nowS = now / 1000;
   if (!ISSUERS.has(claims.iss)) return null;
   if (!clientId || !audience.includes(clientId)) return null;
+  if ((audience.length > 1 || claims.azp !== undefined) && claims.azp !== clientId) return null;
+  if (claims.hd !== 'iiitkalyani.ac.in' || typeof claims.sub !== 'string' || !claims.sub) return null;
   if (typeof claims.exp !== 'number' || claims.exp + SKEW_S < nowS) return null;
   if (typeof claims.iat === 'number' && claims.iat - SKEW_S > nowS) return null;
   if (claims.email_verified !== true && claims.email_verified !== 'true') return null;

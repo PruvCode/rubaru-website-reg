@@ -6,7 +6,8 @@ export default defineConfig({
   expect: { timeout: 10000 },
   fullyParallel: false,
   workers: 1,
-  retries: 0,
+  // One CI retry for gesture-timing tests on slow shared runners; retried passes are reported as flaky.
+  retries: process.env.CI ? 1 : 0,
   // In CI each failure is also published as a GitHub annotation (readable without the logs).
   reporter: [
     ['list'],

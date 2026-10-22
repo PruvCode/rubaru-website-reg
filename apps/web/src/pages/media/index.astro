@@ -3,10 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navigation from '../../components/Navigation.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import MediaGallery from '../../components/MediaGallery.astro';
-import { SectionHeader } from '@rubaru/ui';
+import { GalleryCard, SectionHeader } from '@rubaru/ui';
 import { figure, footShadow, svgDoc } from '@rubaru/art';
 import { siteContent } from '../../lib/content';
-const { realMedia, all } = await siteContent();
+const { realMedia, all, galleries } = await siteContent();
 const photographer = svgDoc(
   '0 0 260 260',
   footShadow(130, 246, 30) + figure('lens', { x: 130, y: 246, pose: 'p-shoot' }),
@@ -28,7 +28,35 @@ const photographer = svgDoc(
       </div>
       <div class="media-photographer" aria-hidden="true" set:html={photographer} />
     </header>
-    <MediaGallery items={realMedia} events={all} />
+    <section class="media-collections" aria-labelledby="media-collections-title">
+      <p class="body-lg rb-body media-lede">The best moments deserve to be remembered.</p>
+      {realMedia.length === 0 && (
+        <div class="media-empty-intro">
+          <p class="meta rb-eyebrow">Gallery coming soon</p>
+          <h2 class="heading-lg" id="media-collections-title">
+            THE MEMORIES ARE YET TO BE CAPTURED.
+          </h2>
+          <p class="body rb-body">Photos and highlights will find their home here soon.</p>
+        </div>
+      )}
+      {realMedia.length > 0 && (
+        <h2 class="heading-lg" id="media-collections-title">
+          Event galleries
+        </h2>
+      )}
+      <ul class="media-galleries">
+        {galleries.map((g) => (
+          <li id={'gallery-' + g.id}>
+            <a
+              href={g.count ? '/media/?event=' + g.event : '/events/' + g.event + '/'}
+              aria-label={g.title + ': ' + (g.count ? g.count + ' photos' : g.status)}
+              set:html={GalleryCard({ gallery: g })}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+    <MediaGallery items={realMedia} events={all} hideEmpty />
   </main>
   <SiteFooter />
 </BaseLayout>

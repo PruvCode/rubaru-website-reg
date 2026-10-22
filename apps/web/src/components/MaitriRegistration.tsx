@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import maitri from '../../../../config/maitri.json';
 import { type Counts, fetchCounts, type YearKey } from '../lib/counters';
 import YearForm from './YearForm';
 
@@ -25,21 +26,30 @@ function Counter({
   price,
   capacity,
   sold,
+  salesClosed = false,
 }: {
   name: string;
   price: number;
   capacity: number;
   sold: number | null;
+  salesClosed?: boolean;
 }) {
   const left = sold === null ? null : Math.max(capacity - sold, 0);
   return (
-    <div class="maitri-counter" data-sold-out={left === 0 || undefined}>
+    <div class="maitri-counter" data-sold-out={salesClosed || left === 0 || undefined}>
       <div class="maitri-counter-head">
         <span class="meta">{name}</span>
         <span class="heading-sm">{rupees(price)}</span>
       </div>
+      {salesClosed && <p class="meta maitri-tier-closed">SOLD OUT</p>}
       <p class="maitri-counter-sold">
-        <strong>{sold === null ? '–' : sold}</strong> / {capacity} SOLD
+        {sold === null ? (
+          <span class="body-sm">Confirmed count temporarily unavailable</span>
+        ) : (
+          <>
+            <strong>{sold}</strong> {salesClosed ? 'confirmed passes' : `/ ${capacity} SOLD`}
+          </>
+        )}
       </p>
       <div class="maitri-bar" aria-hidden="true">
         <span
@@ -49,11 +59,13 @@ function Counter({
         />
       </div>
       <p class="body-sm maitri-counter-left">
-        {left === null
-          ? capacity + ' passes'
-          : left === 0
-            ? 'Sold out'
-            : sold + ' of ' + capacity + ' sold · ' + left + ' remaining'}
+        {salesClosed
+          ? 'Early Bird sales have ended. No more Early Bird passes are available.'
+          : left === null
+            ? 'Capacity: ' + capacity + ' passes'
+            : left === 0
+              ? 'Sold out'
+              : sold + ' of ' + capacity + ' sold · ' + left + ' remaining'}
       </p>
     </div>
   );
@@ -68,26 +80,51 @@ export default function MaitriRegistration({
   endpoint,
   googleClientId,
   termsHref,
+  deadline,
 }: {
   years: YearOption[];
   endpoint: string | null;
   googleClientId: string | null;
   termsHref: string;
+  /** ISO time registration closes (IST offset); the Worker and Script C enforce the same time. */
+  deadline?: string;
 }) {
   const [counts, setCounts] = useState<Counts | null>(null);
   const [failed, setFailed] = useState(false);
+  const [clientId, setClientId] = useState(googleClientId);
+  const [enabled, setEnabled] = useState(__RUBARU_FIXTURES__);
   const [open, setOpen] = useState<{ year: YearKey; ticket: 'early' | 'regular' } | null>(null);
   const [soldOut, setSoldOut] = useState<YearOption | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const formSlot = useRef<HTMLDivElement>(null);
-  const ready = !!endpoint && !!googleClientId;
+  const pastDeadline = !!deadline && Date.now() > Date.parse(deadline);
+  const ready = !!endpoint && !!clientId && enabled && !pastDeadline;
 
   const refresh = useCallback(async () => {
     if (!endpoint) return;
-    const next = await fetchCounts(endpoint);
-    if (next) setCounts(next);
-    setFailed(!next);
+    const [next, config] = await Promise.all([
+      fetchCounts(endpoint),
+      __RUBARU_FIXTURES__
+        ? null
+        : fetch(endpoint + '/config', {
+            cache: 'no-store',
+            credentials: 'omit',
+            signal: AbortSignal.timeout(30000),
+          })
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null),
+    ]);
+    if (!__RUBARU_FIXTURES__) {
+      setClientId(
+        config?.ok === true && typeof config.googleClientId === 'string'
+          ? config.googleClientId
+          : null,
+      );
+      setEnabled(config?.ok === true && (config.mode === 'staging' || config.mode === 'open'));
+    }
+    setCounts(next);
+    setFailed(!next || (!__RUBARU_FIXTURES__ && config?.ok !== true));
   }, [endpoint]);
 
   useEffect(() => {
@@ -106,10 +143,12 @@ export default function MaitriRegistration({
     };
     load();
     document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onVisible);
     return () => {
       stopped = true;
       window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onVisible);
     };
   }, [endpoint, refresh]);
 
@@ -127,24 +166,62 @@ export default function MaitriRegistration({
 
   return (
     <section class="maitri-reg" aria-label="Choose your registration">
+      {maitri.earlyBirdSalesClosed && !__RUBARU_FIXTURES__ && (
+        <aside class="maitri-note maitri-sales-announcement" aria-label="Ticket sales update">
+          <h2 class="heading-sm">EARLY BIRD? YOU MISSED IT. 👀</h2>
+          <p>Both First Year and Second Year Early Bird passes are sold out.</p>
+          <p class="meta">
+            {ready &&
+            counts &&
+            Object.values(counts.years).some(
+              (y) => y.open && y.regular.salesOpen !== false && y.regular.remaining > 0,
+            )
+              ? 'REGULAR REGISTRATIONS ARE NOW OPEN.'
+              : counts && Object.values(counts.years).every((y) => !y.open)
+                ? 'REGISTRATIONS CURRENTLY CLOSED.'
+                : failed
+                  ? 'Regular availability is temporarily unavailable.'
+                  : 'Checking Regular pass availability…'}
+          </p>
+        </aside>
+      )}
       <p class="maitri-note body-sm" role="note">
         Registration is completed online. Payments are coordinated separately by authorized event
         organizers. No payment is collected on this website.
       </p>
+      {pastDeadline && (
+        <div class="maitri-closed rb-glass rb-glass--strong" role="status">
+          <h2 class="heading-md">REGISTRATIONS CLOSED</h2>
+          <p class="body-lg">
+            Registration for RUBARU: MAITRI closed on 23 October 2026 at 11:59 PM IST.
+          </p>
+        </div>
+      )}
       <div class="maitri-years">
         {years.map((y) => {
           const live = counts?.years[y.year];
           const closed = live ? !live.open : false;
-          const state = !ready
-            ? 'Opening soon'
-            : live?.soldOut
-              ? 'Sold out'
-              : closed
-                ? 'Registration closed'
-                : live?.earlySoldOut
-                  ? 'Early Bird sold out'
-                  : null;
-          const usable = ready && !live?.soldOut && !closed;
+          const state = pastDeadline
+            ? 'Registrations closed'
+            : !live && !__RUBARU_FIXTURES__
+              ? failed
+                ? 'Availability unavailable'
+                : 'Checking availability'
+              : live?.soldOut
+                ? 'Registrations sold out'
+                : closed
+                  ? 'Registration closed'
+                  : !ready
+                    ? 'Opening soon'
+                    : live?.earlySoldOut
+                      ? 'Early Bird sold out'
+                      : null;
+          const usable =
+            ready &&
+            !live?.soldOut &&
+            !closed &&
+            (__RUBARU_FIXTURES__ ||
+              (!!live && live.regular.salesOpen !== false && live.regular.remaining > 0));
           return (
             <article
               key={y.year}
@@ -173,6 +250,9 @@ export default function MaitriRegistration({
                   price={live?.early.price ?? y.early.price}
                   capacity={live?.early.capacity ?? y.early.capacity}
                   sold={live ? live.early.sold : null}
+                  salesClosed={
+                    (maitri.earlyBirdSalesClosed && !__RUBARU_FIXTURES__) || live?.earlySoldOut
+                  }
                 />
                 <Counter
                   name={y.label + ' Regular'}
@@ -181,6 +261,9 @@ export default function MaitriRegistration({
                   sold={live ? live.regular.sold : null}
                 />
               </div>
+              {usable && maitri.earlyBirdSalesClosed && !__RUBARU_FIXTURES__ && (
+                <p class="meta">REGULAR PASSES AVAILABLE</p>
+              )}
               <button
                 type="button"
                 class="rb-btn rb-btn--accent rb-btn--block"
@@ -188,13 +271,21 @@ export default function MaitriRegistration({
                 aria-expanded={open?.year === y.year}
                 aria-controls="maitri-form-slot"
                 onClick={(e) => {
-                  if (live?.earlySoldOut) {
+                  if (maitri.earlyBirdSalesClosed && !__RUBARU_FIXTURES__) {
+                    show(y.year, 'regular');
+                  } else if (live?.earlySoldOut) {
                     opener.current = e.currentTarget;
                     setSoldOut(y);
                   } else show(y.year, 'early');
                 }}
               >
-                <span>{usable ? 'Register now' : state || 'Register now'}</span>
+                <span>
+                  {usable
+                    ? maitri.earlyBirdSalesClosed && !__RUBARU_FIXTURES__
+                      ? 'Register for ' + rupees(live?.regular.price ?? y.regular.price)
+                      : 'Register now'
+                    : state || 'Register now'}
+                </span>
               </button>
             </article>
           );
@@ -214,13 +305,13 @@ export default function MaitriRegistration({
         A pass counts as sold only after the organizers confirm your offline payment.
       </p>
       <div id="maitri-form-slot" ref={formSlot}>
-        {active && endpoint && googleClientId && (
+        {active && endpoint && clientId && (
           <YearForm
             key={active.year}
             option={active}
             live={counts?.years[active.year]}
             endpoint={endpoint}
-            googleClientId={googleClientId}
+            googleClientId={clientId}
             termsHref={termsHref}
             ticket={open!.ticket}
             onEarlySoldOut={() => setSoldOut(active)}
@@ -246,8 +337,8 @@ export default function MaitriRegistration({
             </h2>
             <p class="body-lg">
               All {counts?.years[soldOut.year].early.capacity ?? soldOut.early.capacity}{' '}
-              {soldOut.label} Early Bird passes are sold out. You can still register for a Regular
-              Pass at {rupees(counts?.years[soldOut.year].regular.price ?? soldOut.regular.price)}.
+              {soldOut.label} Early Bird passes are sold out. You can continue with a Regular Pass
+              for {rupees(counts?.years[soldOut.year].regular.price ?? soldOut.regular.price)}.
             </p>
             <div class="maitri-dialog-actions">
               <button

@@ -3,10 +3,22 @@ import { assertStop, flick, open, state, swipe } from './helpers';
 
 test('T1 one wheel gesture completes exactly one stop', async ({ page }) => {
   await open(page);
+  await page.evaluate(() => {
+    const home = document.getElementById('home') as any;
+    home.addEventListener(
+      'rubaru:transition',
+      () => {
+        home.dataset.testTransitionPhase = home.__rubaru.state();
+      },
+      { once: true },
+    );
+  });
   await page.mouse.move(700, 450);
   await page.mouse.wheel(0, 100);
-  await page.waitForTimeout(150);
-  expect((await state(page)).phase).toBe('TRANSITIONING');
+  await expect(page.locator('#home')).toHaveAttribute(
+    'data-test-transition-phase',
+    'TRANSITIONING',
+  );
   await assertStop(page, 1);
 });
 test('T2 input during transition is discarded without a queue', async ({ page }) => {
@@ -31,12 +43,14 @@ for (const [name, start, decay] of [
   ['T3c long inertia', 4, 3200],
 ] as const)
   test(name, async ({ page }) => {
+    await page.clock.install();
     await open(page, start);
     await page.mouse.move(700, 450);
     await flick(page, 1, decay);
     await assertStop(page, start + 1);
   });
 test('T3b a fresh flick after settling is accepted', async ({ page }) => {
+  await page.clock.install();
   await open(page, 2);
   await flick(page, 1, 900);
   await assertStop(page, 3);
@@ -332,19 +346,6 @@ test('FOOTER next deliberate upward gesture returns a stop', async ({ page }) =>
   await page.waitForTimeout(1300);
   await page.mouse.wheel(0, -100);
   await assertStop(page, 11);
-});
-test('LIGHTBOX browse locks story and Escape restores focus', async ({ page }) => {
-  await open(page, 9);
-  await page.locator('.rb-world:not([hidden]) [data-mem="1"]').click();
-  expect((await state(page)).modal).toBe(true);
-  await page.mouse.wheel(0, 120);
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowRight');
-  await expect(page.locator('.rb-lightbox figcaption')).toContainText('3 / 4');
-  expect((await state(page)).index).toBe(9);
-  await page.keyboard.press('Escape');
-  expect((await state(page)).modal).toBe(false);
-  await expect(page.locator('.rb-world:not([hidden]) [data-mem="1"]')).toBeFocused();
 });
 test('HISTORY each stop supports back and forward', async ({ page }) => {
   await open(page);

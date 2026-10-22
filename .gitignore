@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 .wrangler/
+/apps/worker/worker-configuration.d.ts
 .dev.vars
 .env
 .env.*
@@ -29,3 +30,11 @@ docs/verification/followup/design/
 !/config/private/*.example.json
 !/config/private/README.md
 !**/.dev.vars.example
+
+# Local dependency cache (Windows sandbox installs)
+.pnpm-store/
+apps/web/dist-production/
+reg-worker-build/
+reg-admin-worker-build/
+reg-production-worker-build/
+

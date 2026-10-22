@@ -30,6 +30,11 @@ export type RegisterResult =
         | 'invalid'
         | 'auth'
         | 'not_college'
+        | 'not_eligible'
+        | 'already_registered'
+        | 'number_registered'
+        | 'idempotency_conflict'
+        | 'unavailable'
         | 'rate_limited'
         | 'closed'
         | 'sold_out'
@@ -59,9 +64,7 @@ export function readCredential(credential: string): GoogleIdentity | null {
 }
 
 /**
- * POST to the Apps Script web app as text/plain JSON: a "simple" CORS request, so the browser sends
- * no preflight (Apps Script cannot answer OPTIONS). Apps Script redirects to
- * script.googleusercontent.com, which allows any origin for the JSON reply.
+ * Same-origin Worker verifies Google identity and signs the server-to-server intake request.
  */
 export async function submitRegistration(
   endpoint: string,
@@ -74,15 +77,22 @@ export async function submitRegistration(
   },
 ): Promise<RegisterResult> {
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch(endpoint + '/registrations', {
       method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'register', ...body }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...body,
+        requestId: body.submissionId,
+        year: body.year.toUpperCase(),
+      }),
       credentials: 'omit',
       signal: AbortSignal.timeout(45000),
     });
     const data = await response.json();
-    if (data && typeof data.ok === 'boolean') return data as RegisterResult;
+    if (data && typeof data.ok === 'boolean') {
+      if (!data.ok) data.code = String(data.code || 'error').toLowerCase();
+      return data as RegisterResult;
+    }
   } catch {
     // Fall through: unreachable, timed out or not JSON.
   }

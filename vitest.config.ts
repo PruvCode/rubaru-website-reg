@@ -1,9 +1,10 @@
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: {
     alias: {
-      valibot: path.resolve('packages/contracts/node_modules/valibot/dist/index.mjs'),
+      valibot: createRequire(path.resolve('packages/contracts/package.json')).resolve('valibot'),
       ...Object.fromEntries(
         ['art', 'ui', 'stage', 'tokens', 'contracts'].map((n) => [
           '@rubaru/' + n,

@@ -1,54 +1,40 @@
-# RUBARU — website registration edition
+# RUBARU — native registration staging
 
-IIIT Kalyani’s student-led freshers community website (the approved SVG/canvas story stage and static Astro pages), with **RUBARU: MAITRI** registration on the site itself: a First Year and a Second Year form, saved to a private Google Sheet by Google Apps Script. Organisers coordinate payments **offline**; the website never collects or starts a payment.
+Claude's private-repository baseline `ff44822` is preserved. This branch connects the existing premium Astro UI to a separate stateless Cloudflare Worker. No online payments, Google Forms embeds, or production resources are used.
 
-This repository was created from `PruvCode/Rubaru-website` at commit `5977339` (main, 13 October 2026) with a fresh history. The original repository, its Worker, D1 databases and its Razorpay/Cashfree work (`fix/cashfree-payment-migration`) are untouched; to restore online payments, work from that repository.
+## Registration flow
 
-## How registration works
+Native First/Second Year form → Google ID token → `/api/registrations` Worker → signed HMAC envelope → Script C `WebsiteIntake` → private Script A importer → `Registrations`.
 
-```
-Student ─► website form (Google sign-in) ─► Apps Script doPost ─► Sheet ─┬─► public counters (doGet, counts only)
-            First Year 1613–1852 · Second Year 1401–1612                     │
-Organiser ─► Sheet → MAITRI → Admin dashboard (approve, confirm offline payment, cancel)
-```
+Only Script A confirms eligibility, verifies offline payments and allocates tickets. Its existing private **MAITRI Admin → View Dashboard** remains the admin interface. A submitted request never increments sold counts.
 
-- A submitted form is a **request**; the student sees a registration ID such as `MAITRI-FY-0042`. A pass counts as **SOLD** only when an organiser confirms the offline payment in the dashboard, which writes a row to the `Allocations` sheet under a script lock.
-- Four inventories: First Year Early Bird ₹489 (25) and Regular ₹639 (75); Second Year Early Bird ₹689 (10) and Regular ₹839 (65). 175 passes in total.
-- The website shows live SOLD/remaining counters (refreshed every 20 s), and an Early Bird sold-out popup that continues on the same page with the Regular pass.
+The independent A/C locks do not coordinate. Therefore C never writes A's `Registrations` or `Audit`: C owns the append-only `WebsiteIntake` and `WebsiteAudit` tabs. The importer is installed in A and uses A's existing `withLock`. It rechecks email, number and request ID before appending, and repairs a missing import audit on retry. Neither importer nor admin functions are deployed publicly.
 
-Read [docs/REGISTRATION.md](docs/REGISTRATION.md) for the design, status model, recovery and limits, and [docs/GOOGLE-SETUP.md](docs/GOOGLE-SETUP.md) for the one-time organiser setup.
+## Rules
 
-## Repository
+| Year | Registration numbers | Early Bird | Regular |
+| --- | --- | --- | --- |
+| First | 1613–1852 | ₹489 × 25 | ₹639 × 75 |
+| Second | 1401–1612 | ₹689 × 10 | ₹839 × 65 |
 
-- `apps/web/`: the static website. The registration page is `src/pages/events/[slug]/register/` with the `MaitriRegistration` and `YearForm` islands.
-- `integrations/google-apps-script/`: the backend: registration endpoint (`doPost`, with Google sign-in verification), ledger, offline-payment confirmation, reconciliation, public counters (`doGet`) and the organiser dashboard (`Admin.html`).
-- `packages/`: contracts, art, UI, stage and generated design tokens.
-- `tests/unit/maitri-apps-script.test.ts`: runs the real `.gs` files against in-memory Sheets and a fake Google token check.
-- `tests/e2e/registration.spec.ts`: the registration page and dashboard in a browser.
+Deadline: **Tuesday, 20 October 2026, 11:59 PM IST**. Event: **25 October 2026, 12:00–20:00 IST, UTSAV BANQUET HALL**.
 
-## Local start and checks
+Public mode fails closed until the exact email serial ranges for both batches are verified. Staging also requires an explicit allowlist in BOTH the Worker and C, a college hosted-domain Google identity, and the matching year/batch. An empty list permits nobody. The authorized test account is configured server-side; it is never sent in public configuration responses.
 
-Use Node 24 LTS and pnpm 10.28.0.
+## Setup and verification
+
+Read [docs/GOOGLE-SETUP.md](docs/GOOGLE-SETUP.md) for exact account steps and [docs/REGISTRATION.md](docs/REGISTRATION.md) for architecture and limits.
+
+Use Node 24 and pnpm **10.28.0**:
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm dev
-pnpm verify:fast   # lint, typecheck, unit tests, production build, size budgets
-pnpm e2e           # browser suite (production and fixture builds)
+pnpm verify:fast
+pnpm exec playwright test tests/e2e/registration.spec.ts
+pnpm check:worker
+pnpm deploy:preview
 ```
 
-`pnpm build` writes `apps/web/dist` and audits it: no private planning data, and no payment-gateway code or payment API may ship. Preview with `node scripts/serve.mjs` at http://127.0.0.1:4321.
+The only deploy target is `rubaru-reg-preview`, without routes, databases or existing Worker bindings. Registration defaults to `closed`. Never deploy to `rubaru`, `rubaru-staging`, the original domain, or the original repository.
 
-## Configuration
-
-After the Google setup (docs/GOOGLE-SETUP.md), set in `apps/web/src/content/events/freshers-party.json` → `registration`:
-
-- `endpoint`: the Apps Script web app `/exec` URL;
-- `googleClientId`: the Google sign-in OAuth client ID;
-- `adminUrl` (optional): the organiser spreadsheet link shown on `/admin/registrations/`.
-
-Until `endpoint` and `googleClientId` are set, the event shows “Up next” and the register page shows “Opening soon”.
-
-## Deployment
-
-Hosting is not decided yet. The repository contains no deployment configuration on purpose, so nothing here can overwrite the original `rubaru` / `rubaru-staging` Workers or the production domain. Any static host works for `apps/web/dist`; ask the project owner before creating one.
+The old `integrations/google-apps-script` implementation is retained as historical code/test coverage. Its schema differs from the live 22-column Script A. **Do not install or deploy it over A.** The active integration is `integrations/apps-script-intake/Code.gs` plus `PrivateImport.gs` in A.

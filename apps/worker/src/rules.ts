@@ -55,8 +55,7 @@ function text(value: unknown, max: number): string {
 }
 
 /**
- * Batch eligibility from the verified college email. The pattern and batches are provisional until
- * config.eligibility.confirmed is true; the Worker refuses public ("open") registration until then.
+ * Organizer-confirmed prefix, batch and serial eligibility from the verified college email.
  */
 export function checkEmail(email: string, year: Year): { ok: true } | Refusal {
   const { domain, localPart } = config.eligibility;
@@ -93,17 +92,18 @@ export function checkAnswers(year: Year, a: Partial<FormAnswers>): { ok: true; v
   if (!/^\d{4}$/.test(number) || +number < min || +number > max)
     return bad(`Enter your ${rule.label} registration number (${min}–${max}).`);
   if (!branch) return bad('Enter your branch or department.');
-  const food = FOOD[String(a.food)];
-  const residency = RESIDENCE[String(a.residence)];
+  const food = Object.hasOwn(FOOD, String(a.food)) ? FOOD[String(a.food)] : undefined;
+  const residency = Object.hasOwn(RESIDENCE, String(a.residence)) ? RESIDENCE[String(a.residence)] : undefined;
   if (!food) return bad('Choose a food preference.');
   if (!residency) return bad('Choose hostel or day scholar.');
   const tier = a.ticket === 'early' ? 'EARLY' : a.ticket === 'regular' ? 'REGULAR' : null;
   if (!tier) return bad('Choose a pass.');
   if (a.terms !== true || a.privacy !== true) return bad('Accept the Terms & Conditions and the privacy notice.');
-  const whatsappConsent = a.whatsapp === true;
+  // WhatsApp number: required for every registration (event coordination).
+  // WhatsApp group consent: optional and separate; declining it never drops the number.
   const phone = normalizePhone(a.phone);
-  if (whatsappConsent && !phone) return bad('Enter a valid 10-digit WhatsApp number, or untick WhatsApp consent.');
-  if (!whatsappConsent && text(a.phone, 20) && !phone) return bad('Enter a valid 10-digit WhatsApp number, or leave it empty.');
+  if (!phone) return bad('Please enter a valid 10-digit WhatsApp number.');
+  const whatsappConsent = a.whatsapp === true;
   return {
     ok: true,
     value: {
@@ -114,19 +114,21 @@ export function checkAnswers(year: Year, a: Partial<FormAnswers>): { ok: true; v
       residency,
       tier,
       whatsappConsent,
-      // Kept only with consent: the number is collected for WhatsApp contact.
-      whatsappNumber: whatsappConsent ? phone : '',
+      whatsappNumber: phone,
     },
   };
 }
 
 export type Mode = 'closed' | 'staging' | 'open';
 /**
- * REGISTRATION_MODE: "closed" (default), "staging" (only STAGING_TEST_EMAILS, if set), or "open".
- * "open" is refused until the batch-email rule is confirmed, and everything closes at the deadline.
+ * REGISTRATION_MODE: "closed" (default), "staging" (explicit STAGING_TEST_EMAILS only), or "open".
+ * "open" permits the shared administrator state to open registration; deadline and eligibility remain enforced.
  */
 export function registrationMode(setting: string | undefined, now: number): Mode {
   if (now > Date.parse(config.deadline)) return 'closed';
-  if (setting === 'open') return config.eligibility.confirmed ? 'open' : 'closed';
+  if (setting === 'open') return config.eligibility.confirmed && YEARS.every((year) => {
+    const range = config.years[year].emailSerials as number[] | null;
+    return range?.length === 2 && range.every(Number.isInteger) && range[0] >= 0 && range[1] <= 999 && range[0] <= range[1];
+  }) ? 'open' : 'closed';
   return setting === 'staging' ? 'staging' : 'closed';
 }

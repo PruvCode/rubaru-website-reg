@@ -118,37 +118,39 @@ async function frame(page: Page, dialog: Locator, name: string) {
 }
 
 for (const [width, height] of viewports) {
-  test('Memories all media fit and clip ' + width + 'x' + height, async ({ page }) => {
-    await page.setViewportSize({ width, height });
-    const errors: string[] = [];
-    page.on('pageerror', (e) => errors.push(e.message));
-    page.on('console', (m) => {
-      if (m.type() === 'error') errors.push(m.text());
-    });
-    await open(page, 9, false, '/?quality=high');
-    await page.addStyleTag({ content: FREEZE });
-    await expect(
-      page.locator('.rb-world:not([hidden]) [data-mem="1"] figcaption .meta'),
-    ).toHaveText('');
-    const opener = page.locator('.rb-world:not([hidden]) [data-mem="0"]');
-    await opener.focus();
-    await page.keyboard.press('Enter');
-    const dialog = page.getByRole('dialog', { name: 'Photos', exact: true });
-    for (let index = 0; index < 4; index++) {
-      await expect(dialog.locator('figcaption')).toContainText(index + 1 + ' / 4');
-      await expect(dialog.locator('.rb-lb-img > svg')).toHaveCount(1);
-      await expect(dialog.locator('svg').first()).toHaveAttribute(
-        'preserveAspectRatio',
-        'xMidYMid slice',
-      );
-      await frame(page, dialog, 'memories-' + width + 'x' + height + '-' + index);
-      await page.keyboard.press('ArrowRight');
-    }
-    expect((await state(page)).index).toBe(9);
-    await page.keyboard.press('Escape');
-    await expect(opener).toBeFocused();
-    expect(errors).toEqual([]);
-  });
+  test(
+    'Moments stop shows honest gallery cards, never a photo lightbox ' + width + 'x' + height,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('console', (m) => {
+        // Chromium logs an aborted cross-document view transition as an error; it is not the page's.
+        if (m.type() === 'error' && !m.text().startsWith('Transition was aborted'))
+          errors.push(m.text());
+      });
+      await open(page, 9, false, '/?quality=high');
+      await page.addStyleTag({ content: FREEZE });
+      const cards = page.locator('.rb-world:not([hidden]) .rb-memcard--gallery');
+      await expect(cards).toHaveCount(3);
+      for (const [i, id, title, status] of [
+        [0, 'maitri', 'MAITRI 2026', 'Photos coming soon'],
+        // The test build carries two approved test images for Jamming Session: the card counts them.
+        [1, 'jamming-session', 'Jamming Session', '2 photos'],
+        [2, 'sports-event', 'Sports Event', 'Gallery coming soon'],
+      ] as const) {
+        await expect(cards.nth(i)).toHaveAttribute('href', '/media/#gallery-' + id);
+        await expect(cards.nth(i).locator('.rb-gallery-title')).toHaveText(title);
+        await expect(cards.nth(i).locator('.rb-gallery-status')).toHaveText(status);
+      }
+      await expect(page.locator('.rb-world:not([hidden]) .rb-memcard img')).toHaveCount(0);
+      await cards.nth(1).focus();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(/\/media\/#gallery-jamming-session$/);
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      expect(errors).toEqual([]);
+    },
+  );
   test('Media gallery all items fit and clip ' + width + 'x' + height, async ({ page }) => {
     await page.setViewportSize({ width, height });
     const errors: string[] = [];
@@ -175,7 +177,8 @@ for (const [width, height] of viewports) {
   });
 }
 
-for (const route of ['/', '/media/?event=jamming-session'])
+// The homepage no longer has a photo lightbox (its memories stop links to the galleries).
+for (const route of ['/media/?event=jamming-session'])
   test('lightbox swipe and focus containment ' + route, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     if (route === '/') await open(page, 9);
